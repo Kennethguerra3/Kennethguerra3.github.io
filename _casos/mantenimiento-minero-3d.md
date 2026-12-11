@@ -6,7 +6,7 @@ resumen: Una escena 3D de la mina y la planta concentradora que lee el mismo mod
 herramientas: [Power BI, DAX, JavaScript, three.js]
 portada: /media/casos/mantenimiento-minero-3d/portada.jpg
 video: /media/casos/mantenimiento-minero-3d/demo.mp4
-embed: ""
+embed: "https://app.powerbi.com/view?r=eyJrIjoiOWY1NDY1ZjQtYjlkNS00YjVjLThkOTItYTU2MWFiZTRhYzFjIiwidCI6IjJhZTA0YzQ4LTVjMmQtNGU1Yy04YWFhLTNjZjU0ZGQ5NDIzOSIsImMiOjR9"
 leyenda: Simulación 3D sobre el modelo de Power BI. Cada equipo toma el color que le da la regla DAX del reporte.
 cita: Lo difícil no fue el 3D, sino lograr que dijera exactamente lo mismo que el tablero. Si un color no coincide con la regla del negocio, la visual pierde la confianza del usuario.
 pasos:
