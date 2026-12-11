@@ -6,7 +6,6 @@ baseurl: ""
 lang: es
 
 agenda: https://l.resumlo.com/meeting
-correo: kenneth.guerra@outlook.com
 
 markdown: kramdown
 
