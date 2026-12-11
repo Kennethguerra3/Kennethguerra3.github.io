@@ -165,10 +165,10 @@ a:hover { text-decoration-color: var(--accent); }
 
 /* Lista de casos: el primero ocupa todo el ancho con la imagen a un lado */
 .case-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 2.5rem); }
-.case-card--wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 4rem); align-items: center; }
+.case-card.case-card--wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 4rem); align-items: center; }
 .case-card--wide h3 { font-size: var(--step-2); }
 .case-card--wide .case-card__summary { font-size: var(--step-1); line-height: 1.5; max-width: 46ch; }
-@media (max-width: 820px) { .case-card--wide { grid-template-columns: 1fr; } }
+@media (max-width: 820px) { .case-card.case-card--wide { grid-template-columns: 1fr; } }
 @media (max-width: 720px) { .case-list { grid-template-columns: 1fr; } }
 
 .case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 2.5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
