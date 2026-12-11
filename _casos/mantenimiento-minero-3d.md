@@ -6,8 +6,8 @@ resumen: Un visual propio de Power BI que recorre en 3D la flota, la planta conc
 herramientas: [Power BI, DAX, JavaScript, TypeScript, three.js]
 portada: /media/casos/mantenimiento-minero-3d/portada.jpg
 video: /media/casos/mantenimiento-minero-3d/demo.mp4
-embed: "https://app.powerbi.com/view?r=eyJrIjoiOWY1NDY1ZjQtYjlkNS00YjVjLThkOTItYTU2MWFiZTRhYzFjIiwidCI6IjJhZTA0YzQ4LTVjMmQtNGU1Yy04YWFhLTNjZjU0ZGQ5NDIzOSIsImMiOjR9"
-leyenda: El tablero de indicadores de mantenimiento publicado en Power BI.
+embed: "https://app.powerbi.com/view?r=eyJrIjoiOWY1NDY1ZjQtYjlkNS00YjVjLThkOTItYTU2MWFiZTRhYzFjIiwidCI6IjJhZTA0YzQ4LTVjMmQtNGU1Yy04YWFhLTNjZjU0ZGQ5NDIzOSIsImMiOjR9&pageName=e3a4b5c6d7e8f9a0b1c2"
+leyenda: La simulación 3D publicada en Power BI, con la flota, la planta y las bombas de mina.
 cita: Lo difícil no fue el 3D, sino lograr que dijera exactamente lo mismo que el tablero. Si un color no coincide con la regla del negocio, la visual pierde la confianza del usuario.
 escenas:
   - titulo: Planta concentradora
