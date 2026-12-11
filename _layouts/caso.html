@@ -10,16 +10,16 @@ layout: default
     <dl class="case-page__meta">
       <div><dt>Sector</dt><dd>{{ page.sector }}</dd></div>
       <div><dt>Herramientas</dt><dd>{{ page.herramientas | join: ", " }}</dd></div>
-      <div><dt>Formato</dt><dd>{% if page.embed %}Tablero interactivo{% else %}Video del tablero{% endif %}</dd></div>
+      <div><dt>Formato</dt><dd>{% if page.embed.size > 0 %}Tablero interactivo{% else %}Video del tablero{% endif %}</dd></div>
     </dl>
   </header>
 
   <figure class="screen wrap-wide">
     {% include media.html caso=page interactivo=true %}
-    {%- if page.leyenda %}<figcaption>{{ page.leyenda }}{% if page.embed %} Puedes filtrar y navegar el tablero aquí mismo.{% endif %}</figcaption>{% endif %}
+    {%- if page.leyenda %}<figcaption>{{ page.leyenda }}{% if page.embed.size > 0 %} Puedes filtrar y navegar el tablero aquí mismo.{% endif %}</figcaption>{% endif %}
   </figure>
 
-  {%- if page.embed and page.video %}
+  {%- if page.embed.size > 0 and page.video %}
   <div class="wrap case-page__alt">
     <details>
       <summary>Ver el recorrido en video</summary>

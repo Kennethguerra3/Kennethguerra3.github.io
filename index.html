@@ -31,7 +31,7 @@ layout: default
     </figure>
     <div class="wrap featured__body">
       <div>
-        <p class="pills"><span>{{ destacado.sector }}</span><span>{% if destacado.embed %}Tablero interactivo{% else %}Video{% endif %}</span></p>
+        <p class="pills"><span>{{ destacado.sector }}</span><span>{% if destacado.embed.size > 0 %}Tablero interactivo{% else %}Video{% endif %}</span></p>
         <h3 class="featured__title"><a href="{{ destacado.url | relative_url }}">{{ destacado.title }}</a></h3>
       </div>
       <div>

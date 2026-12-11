@@ -4,7 +4,7 @@
   Parámetros: caso (obligatorio), interactivo (true/false).
 {%- endcomment -%}
 {%- assign c = include.caso -%}
-{%- if c.embed and include.interactivo -%}
+{%- if c.embed.size > 0 and include.interactivo -%}
 <div class="screen__frame screen__frame--embed">
   <iframe class="screen__embed" title="Tablero de Power BI: {{ c.title | escape }}" src="{{ c.embed }}" loading="lazy" allowfullscreen></iframe>
 </div>
