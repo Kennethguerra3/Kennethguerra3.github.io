@@ -1,0 +1,22 @@
+{%- comment -%}
+  Muestra el medio de un caso: el tablero de Power BI embebido si hay enlace
+  y se pidió la versión interactiva; si no, el video; si no, la portada.
+  Parámetros: caso (obligatorio), interactivo (true/false).
+{%- endcomment -%}
+{%- assign c = include.caso -%}
+{%- if c.embed and include.interactivo -%}
+<div class="screen__frame screen__frame--embed">
+  <iframe class="screen__embed" title="Tablero de Power BI: {{ c.title | escape }}" src="{{ c.embed }}" loading="lazy" allowfullscreen></iframe>
+</div>
+{%- elsif c.video -%}
+<div class="screen__frame">
+  <video class="screen__video js-video" muted loop playsinline preload="none" poster="{{ c.portada | relative_url }}" aria-label="Video del caso: {{ c.title | escape }}">
+    <source src="{{ c.video | relative_url }}" type="video/mp4">
+  </video>
+  <button class="screen__toggle js-video-toggle" type="button">Reproducir</button>
+</div>
+{%- elsif c.portada -%}
+<div class="screen__frame">
+  <img class="screen__img" src="{{ c.portada | relative_url }}" alt="" loading="lazy">
+</div>
+{%- endif -%}

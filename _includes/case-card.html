@@ -1,0 +1,16 @@
+{%- comment -%}
+  Tarjeta de un caso en la lista. Parámetro: caso.
+  Toda la tarjeta lleva al caso (el enlace del título se estira sobre ella).
+{%- endcomment -%}
+{%- assign c = include.caso -%}
+<article class="case-card">
+  <div class="case-card__thumb">
+    {%- if c.portada -%}<img src="{{ c.portada | relative_url }}" alt="" loading="lazy">{%- endif -%}
+  </div>
+  <div class="case-card__body">
+    <p class="pills"><span>{{ c.sector }}</span><span>{% if c.embed %}Tablero interactivo{% else %}Video{% endif %}</span></p>
+    <h3><a class="case-card__link" href="{{ c.url | relative_url }}">{{ c.title }}</a></h3>
+    <p class="case-card__summary">{{ c.resumen }}</p>
+    <span class="case-card__more" aria-hidden="true">Ver el caso</span>
+  </div>
+</article>

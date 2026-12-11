@@ -1,0 +1,29 @@
+title: Jhon Guerra
+tagline: Business Intelligence e inteligencia comercial
+description: Tableros en Power BI, modelos de datos, analítica comercial e inteligencia territorial para empresas en Perú. Agenda 30 minutos y revisamos tu caso.
+url: https://kennethguerra3.github.io
+baseurl: ""
+lang: es
+
+agenda: https://l.resumlo.com/meeting
+correo: kenneth.guerra@outlook.com
+
+markdown: kramdown
+
+collections:
+  casos:
+    output: true
+    permalink: /casos/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: casos
+    values:
+      layout: caso
+
+exclude:
+  - README.md
+  - PLANTILLA-CASO.md
+  - Gemfile
+  - Gemfile.lock

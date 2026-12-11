@@ -1,0 +1,71 @@
+---
+layout: default
+---
+{%- assign casos = site.casos | sort: "orden" -%}
+<article class="case-page">
+  <header class="wrap case-page__head">
+    <p class="crumb"><a href="{{ '/#casos' | relative_url }}">Casos de Power BI</a></p>
+    <h1 class="case-page__title">{{ page.title }}</h1>
+    <p class="case-page__lead">{{ page.resumen }}</p>
+    <dl class="case-page__meta">
+      <div><dt>Sector</dt><dd>{{ page.sector }}</dd></div>
+      <div><dt>Herramientas</dt><dd>{{ page.herramientas | join: ", " }}</dd></div>
+      <div><dt>Formato</dt><dd>{% if page.embed %}Tablero interactivo{% else %}Video del tablero{% endif %}</dd></div>
+    </dl>
+  </header>
+
+  <figure class="screen wrap-wide">
+    {% include media.html caso=page interactivo=true %}
+    {%- if page.leyenda %}<figcaption>{{ page.leyenda }}{% if page.embed %} Puedes filtrar y navegar el tablero aquí mismo.{% endif %}</figcaption>{% endif %}
+  </figure>
+
+  {%- if page.embed and page.video %}
+  <div class="wrap case-page__alt">
+    <details>
+      <summary>Ver el recorrido en video</summary>
+      <figure class="screen">
+        {% include media.html caso=page interactivo=false %}
+      </figure>
+    </details>
+  </div>
+  {%- endif %}
+
+  <div class="wrap case-page__grid">
+    <div class="prose">
+      {{ content }}
+      {%- if page.cita %}
+      <blockquote class="quote"><p>{{ page.cita }}</p></blockquote>
+      {%- endif %}
+    </div>
+
+    <aside class="case-page__aside">
+      {%- if page.pasos %}
+      <section class="panel">
+        <h2>Cómo lo construí</h2>
+        <ol class="steps">
+          {%- for paso in page.pasos %}
+          <li><strong>{{ paso.titulo }}</strong> {{ paso.texto }}</li>
+          {%- endfor %}
+        </ol>
+      </section>
+      {%- endif %}
+      <section class="panel panel--cta">
+        <h2>¿Quieres algo así con tus datos?</h2>
+        <p>Cuéntame qué necesitas ver y con qué datos cuentas. En 30 minutos vemos si encaja.</p>
+        <a class="btn" href="{{ site.agenda }}">Agendar 30 minutos</a>
+      </section>
+    </aside>
+  </div>
+
+  {%- assign otros = casos | where_exp: "c", "c.url != page.url" -%}
+  {%- if otros.size > 0 %}
+  <section class="wrap more-cases" aria-labelledby="otros-casos">
+    <h2 id="otros-casos">Otros casos</h2>
+    <div class="case-grid">
+      {%- for c in otros limit: 4 %}
+      {% include case-card.html caso=c %}
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+</article>

@@ -1,203 +1,146 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jhon Guerra · Business Intelligence e inteligencia comercial</title>
-  <meta name="description" content="Tableros en Power BI, modelos de datos, analítica comercial e inteligencia territorial para empresas en Perú. Agenda 30 minutos y revisamos tu caso.">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#170F49">
-  <link rel="canonical" href="https://kennethguerra3.github.io/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+---
+layout: default
+---
+{%- assign casos = site.casos | sort: "orden" -%}
+{%- assign destacado = casos.first -%}
 
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_PE">
-  <meta property="og:title" content="Jhon Guerra · Business Intelligence e inteligencia comercial">
-  <meta property="og:description" content="Convierto los datos de tu operación en tableros que se entienden de un vistazo. Caso: un dashboard de mantenimiento minero llevado a 3D.">
-  <meta property="og:url" content="https://kennethguerra3.github.io/">
-  <meta property="og:image" content="https://kennethguerra3.github.io/media/og.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <a class="skip" href="#contenido">Saltar al contenido</a>
-
-  <header class="nav">
-    <div class="wrap nav__inner">
-      <a class="nav__name" href="#inicio">Jhon Guerra</a>
-      <nav aria-label="Secciones">
-        <ul class="nav__links">
-          <li><a href="#caso">Caso</a></li>
-          <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#productos">Productos</a></li>
-        </ul>
-      </nav>
-      <a class="btn btn--small" href="https://l.resumlo.com/meeting">Agendar 30 minutos</a>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <p class="hero__who">Jhon Guerra, analista de Business Intelligence en Lima</p>
+    <h1 class="hero__title">Tu operación ya tiene los datos. Yo hago que se entiendan de un vistazo.</h1>
+    <div class="hero__row">
+      <p class="hero__lead">Construyo tableros en Power BI, modelos de datos y herramientas a medida para equipos comerciales, logísticos y de mantenimiento. Desde 2010 trabajo con ventas, inventarios, rutas y equipos de planta.</p>
+      <div class="hero__actions">
+        <a class="btn" href="{{ site.agenda }}">Agendar 30 minutos</a>
+        <a class="btn btn--ghost" href="#casos">Ver los casos</a>
+      </div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <main id="contenido">
-    <section class="hero" id="inicio">
-      <div class="wrap">
-        <p class="hero__who">Jhon Guerra, analista de Business Intelligence en Lima</p>
-        <h1 class="hero__title">Tu operación ya tiene los datos. Yo hago que se entiendan de un vistazo.</h1>
-        <div class="hero__row">
-          <p class="hero__lead">Construyo tableros en Power BI, modelos de datos y herramientas a medida para equipos comerciales, logísticos y de mantenimiento. Desde 2010 trabajo con ventas, inventarios, rutas y equipos de planta.</p>
-          <div class="hero__actions">
-            <a class="btn" href="https://l.resumlo.com/meeting">Agendar 30 minutos</a>
-            <a class="btn btn--ghost" href="#caso">Ver el caso</a>
-          </div>
-        </div>
+<section class="cases" id="casos" aria-labelledby="casos-titulo">
+  <div class="wrap cases__head">
+    <h2 id="casos-titulo">Casos de Power BI</h2>
+    <p class="section-lead">Tableros que construí para operaciones reales: qué resolvían, cómo los armé y cómo se ven funcionando.</p>
+  </div>
+
+  {%- if destacado %}
+  <article class="featured">
+    <figure class="screen wrap-wide">
+      {% include media.html caso=destacado interactivo=false %}
+    </figure>
+    <div class="wrap featured__body">
+      <div>
+        <p class="pills"><span>{{ destacado.sector }}</span><span>{% if destacado.embed %}Tablero interactivo{% else %}Video{% endif %}</span></p>
+        <h3 class="featured__title"><a href="{{ destacado.url | relative_url }}">{{ destacado.title }}</a></h3>
       </div>
-
-      <figure class="screen wrap-wide">
-        <div class="screen__frame">
-          <video class="screen__video" id="demo" muted loop playsinline preload="none"
-                 poster="media/powerbi-3d.jpg" aria-describedby="demo-cap">
-            <source src="media/powerbi-3d.mp4" type="video/mp4">
-          </video>
-          <button class="screen__toggle" type="button" aria-controls="demo" data-state="paused">Reproducir</button>
-        </div>
-        <figcaption id="demo-cap">Simulación 3D sobre un modelo de Power BI de mantenimiento minero. Cada equipo toma el color que le da la regla DAX del reporte.</figcaption>
-      </figure>
-    </section>
-
-    <section class="case" id="caso" aria-labelledby="caso-titulo">
-      <div class="wrap case__grid">
-        <div class="case__intro">
-          <h2 id="caso-titulo">Un tablero de mantenimiento minero, llevado a 3D</h2>
-          <p>Le di una tercera dimensión a un dashboard de Power BI de mantenimiento minero. No es un render ni un video animado: es una escena 3D de la mina y la planta concentradora que lee los mismos datos del modelo semántico y aplica las mismas reglas DAX del reporte.</p>
-          <p>Ahora mueves un control, sumas horas a la flota o subes la vibración de una bomba, y ves al instante qué equipo pasa a crítico.</p>
-          <blockquote class="case__quote">
-            <p>Lo difícil no fue el 3D, sino lograr que dijera exactamente lo mismo que el tablero. Si un color no coincide con la regla del negocio, la visual pierde la confianza del usuario.</p>
-          </blockquote>
-        </div>
-
-        <div class="case__steps">
-          <h3>Cómo lo construí</h3>
-          <ol class="steps">
-            <li><strong>Exporté los datos</strong> del modelo de Power BI.</li>
-            <li><strong>Pasé a JavaScript cada regla</strong> del tablero: vida restante de los componentes y límites de vibración, temperatura y caudal de las bombas.</li>
-            <li><strong>Armé la escena con three.js</strong> en un solo archivo HTML, sin servidor y sin instalar nada.</li>
-            <li><strong>La comparé con el modelo</strong> hasta que cada equipo mostró el mismo color que en el reporte.</li>
-          </ol>
-          <p class="case__note">El reporte sigue siendo el lugar del análisis. La escena es otra forma de entregar el mismo modelo a quien necesita ver la operación de un vistazo.</p>
-          <p class="tags"><span>Power BI</span><span>DAX</span><span>three.js</span><span>Mantenimiento</span><span>Minería</span></p>
-        </div>
+      <div>
+        <p class="featured__summary">{{ destacado.resumen }}</p>
+        <a class="btn btn--ghost" href="{{ destacado.url | relative_url }}">Ver el caso completo</a>
       </div>
-    </section>
-
-    <section class="services" id="servicios" aria-labelledby="servicios-titulo">
-      <div class="wrap">
-        <h2 id="servicios-titulo">En qué te puedo ayudar</h2>
-        <div class="services__list">
-          <article class="service">
-            <h3>Tableros que se actualizan solos</h3>
-            <p>Conecto tus fuentes (SAP HANA, SQL Server, Excel, APIs), modelo los datos y entrego tableros en Power BI con los KPIs que tu equipo revisa cada día, sin armar reportes a mano.</p>
-          </article>
-          <article class="service">
-            <h3>Analítica comercial</h3>
-            <p>Sell-in y sell-out, rotación de stock, planificación de la demanda, precios e inventarios. Te ayudo a saber qué vender, dónde y cuánto reponer.</p>
-          </article>
-          <article class="service">
-            <h3>Inteligencia territorial</h3>
-            <p>Geolocalización de clientes, segmentación de cartera y rutas de venta a nivel nacional con QGIS, ArcGIS y MapInfo. He geolocalizado más de 15 000 negocios.</p>
-          </article>
-          <article class="service">
-            <h3>Visualizaciones a medida</h3>
-            <p>Cuando un tablero no basta, construyo vistas web, mapas o escenas 3D sobre tu mismo modelo de datos, con las mismas reglas de negocio, como en el caso de arriba.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="facts" aria-label="Trayectoria en cifras">
-      <div class="wrap">
-        <dl class="facts__list">
-          <div><dt>Año en que empecé en analítica comercial</dt><dd>2010</dd></div>
-          <div><dt>Negocios geolocalizados</dt><dd>+15 000</dd></div>
-          <div><dt>Productos propios en producción</dt><dd>5</dd></div>
-          <div><dt>Despliegues de mis plantillas en Railway</dt><dd>65</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="products" id="productos" aria-labelledby="productos-titulo">
-      <div class="wrap">
-        <h2 id="productos-titulo">Productos que construí y opero</h2>
-        <p class="section-lead">No solo hago tableros: también diseño, programo y mantengo software en la nube para negocios peruanos.</p>
-        <ul class="products__list">
-          <li>
-            <a href="https://statdeck.lat/">StatDeck</a>
-            <span class="products__kind">BI y optimización logística</span>
-            <span class="products__desc">Visualización geoespacial y de rutas, pipelines ETL y telemetría.</span>
-          </li>
-          <li>
-            <a href="https://www.warypos.com/">WaryPos</a>
-            <span class="products__kind">Punto de venta y gestión</span>
-            <span class="products__desc">POS para restaurantes, bodegas y farmacias, con inventarios y facturación electrónica SUNAT.</span>
-          </li>
-          <li>
-            <a href="https://wabaomni.com/">WabaOmni</a>
-            <span class="products__kind">Omnicanal con WhatsApp</span>
-            <span class="products__desc">Bandeja compartida sobre WhatsApp Business API, con respuestas automáticas y flujos de venta.</span>
-          </li>
-          <li>
-            <a href="https://resumlo.com/">Resumlo</a>
-            <span class="products__kind">SaaS para profesionales</span>
-            <span class="products__desc">Agenda, pagos y venta de infoproductos, con asesorías, ebooks y un CRM simple.</span>
-          </li>
-          <li>
-            <a href="https://finanzaspe.up.railway.app/">Finanzas PE</a>
-            <span class="products__kind">Finanzas personales y de empresa</span>
-            <span class="products__desc">Indicadores semáforo en tiempo real, presupuestos, proyecciones y un dashboard empresarial.</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="stack" aria-labelledby="stack-titulo">
-      <div class="wrap">
-        <h2 id="stack-titulo">Con qué trabajo</h2>
-        <dl class="stack__list">
-          <div><dt>BI y analítica</dt><dd>Power BI, DAX, Power Query, Looker, Python, Pandas</dd></div>
-          <div><dt>Datos</dt><dd>SQL, ETL y ELT, SAP HANA, SQL Server, PostgreSQL, MySQL, MongoDB</dd></div>
-          <div><dt>Territorio</dt><dd>QGIS, ArcGIS, MapInfo, Google Maps API</dd></div>
-          <div><dt>Web</dt><dd>TypeScript, React, Next.js, Node.js, three.js, Tailwind</dd></div>
-          <div><dt>Infraestructura</dt><dd>Docker, Railway, Tailscale</dd></div>
-          <div><dt>Automatización</dt><dd>n8n, Power Automate, Stripe, WhatsApp API</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="contact" id="contacto" aria-labelledby="contacto-titulo">
-      <div class="wrap contact__inner">
-        <h2 id="contacto-titulo">¿Tienes un reto de datos, territorio u operación comercial?</h2>
-        <p>Cuéntame qué decisión necesitas tomar y con qué datos cuentas. En 30 minutos vemos si puedo ayudarte y cómo.</p>
-        <div class="contact__actions">
-          <a class="btn" href="https://l.resumlo.com/meeting">Agendar 30 minutos</a>
-          <a class="btn btn--ghost" href="mailto:kenneth.guerra@outlook.com">kenneth.guerra@outlook.com</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <p>Jhon Guerra, Lima, Perú</p>
-      <ul class="footer__links">
-        <li><a href="https://www.linkedin.com/in/kennethguerras">LinkedIn</a></li>
-        <li><a href="https://github.com/Kennethguerra3">GitHub</a></li>
-        <li><a href="https://x.com/JhonkGuerra">X</a></li>
-        <li><a href="https://l.resumlo.com/jhonguerra">Todos mis enlaces</a></li>
-      </ul>
     </div>
-  </footer>
+  </article>
+  {%- endif %}
 
-  <script src="main.js" defer></script>
-</body>
-</html>
+  {%- if casos.size > 1 %}
+  <div class="wrap case-grid">
+    {%- for c in casos offset: 1 %}
+    {% include case-card.html caso=c %}
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</section>
+
+<section class="services" id="servicios" aria-labelledby="servicios-titulo">
+  <div class="wrap">
+    <h2 id="servicios-titulo">En qué te puedo ayudar</h2>
+    <div class="services__list">
+      <article class="service">
+        <h3>Tableros que se actualizan solos</h3>
+        <p>Conecto tus fuentes (SAP HANA, SQL Server, Excel, APIs), modelo los datos y entrego tableros en Power BI con los KPIs que tu equipo revisa cada día, sin armar reportes a mano.</p>
+      </article>
+      <article class="service">
+        <h3>Analítica comercial</h3>
+        <p>Sell-in y sell-out, rotación de stock, planificación de la demanda, precios e inventarios. Te ayudo a saber qué vender, dónde y cuánto reponer.</p>
+      </article>
+      <article class="service">
+        <h3>Inteligencia territorial</h3>
+        <p>Geolocalización de clientes, segmentación de cartera y rutas de venta a nivel nacional con QGIS, ArcGIS y MapInfo. He geolocalizado más de 15 000 negocios.</p>
+      </article>
+      <article class="service">
+        <h3>Visualizaciones a medida</h3>
+        <p>Cuando un tablero no basta, construyo vistas web, mapas o escenas 3D sobre tu mismo modelo de datos, con las mismas reglas de negocio.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="facts" aria-label="Trayectoria en cifras">
+  <div class="wrap">
+    <dl class="facts__list">
+      <div><dt>Año en que empecé en analítica comercial</dt><dd>2010</dd></div>
+      <div><dt>Negocios geolocalizados</dt><dd>+15 000</dd></div>
+      <div><dt>Productos propios en producción</dt><dd>5</dd></div>
+      <div><dt>Despliegues de mis plantillas en Railway</dt><dd>65</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="products" id="productos" aria-labelledby="productos-titulo">
+  <div class="wrap">
+    <h2 id="productos-titulo">Productos que construí y opero</h2>
+    <p class="section-lead">No solo hago tableros: también diseño, programo y mantengo software en la nube para negocios peruanos.</p>
+    <ul class="products__list">
+      <li>
+        <a href="https://statdeck.lat/">StatDeck</a>
+        <span class="products__kind">BI y optimización logística</span>
+        <span class="products__desc">Visualización geoespacial y de rutas, pipelines ETL y telemetría.</span>
+      </li>
+      <li>
+        <a href="https://www.warypos.com/">WaryPos</a>
+        <span class="products__kind">Punto de venta y gestión</span>
+        <span class="products__desc">POS para restaurantes, bodegas y farmacias, con inventarios y facturación electrónica SUNAT.</span>
+      </li>
+      <li>
+        <a href="https://wabaomni.com/">WabaOmni</a>
+        <span class="products__kind">Omnicanal con WhatsApp</span>
+        <span class="products__desc">Bandeja compartida sobre WhatsApp Business API, con respuestas automáticas y flujos de venta.</span>
+      </li>
+      <li>
+        <a href="https://resumlo.com/">Resumlo</a>
+        <span class="products__kind">SaaS para profesionales</span>
+        <span class="products__desc">Agenda, pagos y venta de infoproductos, con asesorías, ebooks y un CRM simple.</span>
+      </li>
+      <li>
+        <a href="https://finanzaspe.up.railway.app/">Finanzas PE</a>
+        <span class="products__kind">Finanzas personales y de empresa</span>
+        <span class="products__desc">Indicadores semáforo en tiempo real, presupuestos, proyecciones y un dashboard empresarial.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="stack" aria-labelledby="stack-titulo">
+  <div class="wrap">
+    <h2 id="stack-titulo">Con qué trabajo</h2>
+    <dl class="stack__list">
+      <div><dt>BI y analítica</dt><dd>Power BI, DAX, Power Query, Looker, Python, Pandas</dd></div>
+      <div><dt>Datos</dt><dd>SQL, ETL y ELT, SAP HANA, SQL Server, PostgreSQL, MySQL, MongoDB</dd></div>
+      <div><dt>Territorio</dt><dd>QGIS, ArcGIS, MapInfo, Google Maps API</dd></div>
+      <div><dt>Web</dt><dd>TypeScript, React, Next.js, Node.js, three.js, Tailwind</dd></div>
+      <div><dt>Infraestructura</dt><dd>Docker, Railway, Tailscale</dd></div>
+      <div><dt>Automatización</dt><dd>n8n, Power Automate, Stripe, WhatsApp API</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="contact" id="contacto" aria-labelledby="contacto-titulo">
+  <div class="wrap contact__inner">
+    <h2 id="contacto-titulo">¿Tienes un reto de datos, territorio u operación comercial?</h2>
+    <p>Cuéntame qué decisión necesitas tomar y con qué datos cuentas. En 30 minutos vemos si puedo ayudarte y cómo.</p>
+    <div class="contact__actions">
+      <a class="btn" href="{{ site.agenda }}">Agendar 30 minutos</a>
+      <a class="btn btn--ghost" href="mailto:{{ site.correo }}">{{ site.correo }}</a>
+    </div>
+  </div>
+</section>

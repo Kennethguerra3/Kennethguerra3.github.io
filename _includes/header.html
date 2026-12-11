@@ -1,0 +1,14 @@
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="nav__name" href="{{ '/' | relative_url }}">Jhon Guerra</a>
+    <nav aria-label="Secciones">
+      <ul class="nav__links">
+        <li><a href="{{ '/#casos' | relative_url }}"{% if page.layout == "caso" %} aria-current="true"{% endif %}>Casos</a></li>
+        <li><a href="{{ '/#servicios' | relative_url }}">Servicios</a></li>
+        <li><a href="{{ '/#productos' | relative_url }}">Productos</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--small" href="{{ site.agenda }}">Agendar 30 minutos</a>
+  </div>
+</header>

@@ -1,0 +1,30 @@
+{%- if page.layout == "caso" -%}
+  {%- assign titulo = page.title | append: " · Casos de Power BI · " | append: site.title -%}
+  {%- assign descripcion = page.resumen | default: site.description -%}
+  {%- if page.portada -%}{%- assign imagen = page.portada | absolute_url -%}{%- else -%}{%- assign imagen = "/media/og.jpg" | absolute_url -%}{%- endif -%}
+{%- else -%}
+  {%- assign titulo = site.title | append: " · " | append: site.tagline -%}
+  {%- assign descripcion = site.description -%}
+  {%- assign imagen = "/media/og.jpg" | absolute_url -%}
+{%- endif -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ titulo }}</title>
+<meta name="description" content="{{ descripcion | strip_html | strip_newlines | escape }}">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#170F49">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="{{ titulo | escape }}">
+<meta property="og:description" content="{{ descripcion | strip_html | strip_newlines | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ imagen }}">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
