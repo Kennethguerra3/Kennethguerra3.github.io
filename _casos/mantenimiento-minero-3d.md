@@ -9,19 +9,6 @@ video: /media/casos/mantenimiento-minero-3d/demo.mp4
 embed: "https://app.powerbi.com/view?r=eyJrIjoiOWY1NDY1ZjQtYjlkNS00YjVjLThkOTItYTU2MWFiZTRhYzFjIiwidCI6IjJhZTA0YzQ4LTVjMmQtNGU1Yy04YWFhLTNjZjU0ZGQ5NDIzOSIsImMiOjR9&pageName=e3a4b5c6d7e8f9a0b1c2"
 leyenda: La simulación 3D publicada en Power BI, con la flota, la planta y las bombas de mina.
 cita: Lo difícil no fue el 3D, sino lograr que dijera exactamente lo mismo que el tablero. Si un color no coincide con la regla del negocio, la visual pierde la confianza del usuario.
-escenas:
-  - titulo: Planta concentradora
-    imagen: /media/casos/mantenimiento-minero-3d/escena-planta.jpg
-    alt: Escena 3D de la planta con sus cuatro áreas unidas por tuberías y un panel que compara la condición actual y la simulada de los equipos.
-    texto: 72 equipos en chancado, molienda, flotación y espesamiento. Subes la vibración de −30 % a +100 % y la escena recalcula la condición de cada punto con sus límites; los equipos que cambian destellan.
-  - titulo: Flota trackless
-    imagen: /media/casos/mantenimiento-minero-3d/escena-flota.jpg
-    alt: Escena 3D de un equipo de la flota con sus componentes coloreados según la vida útil restante y una línea de tiempo de un año.
-    texto: Jumbos y scoops con la vida útil de cada componente. Avanzas los días hasta un año o cambias las horas de operación, y las piezas cambian de color al vencer.
-  - titulo: Bombas de mina
-    imagen: /media/casos/mantenimiento-minero-3d/escena-mina.jpg
-    alt: Escena 3D de las estaciones de bombeo, los winches de los piques y los ventiladores, con controles de límites de tolerancia.
-    texto: Bombas con vibración, temperatura y caudal, más winches y ventiladores. Mueves los límites de tolerancia y un anillo rojo marca las bombas que quedan fuera.
 pasos:
   - titulo: Preparé los datos en DAX.
     texto: Cinco medidas entregan las filas de cada tabla en JSON, ya filtradas por la página.
