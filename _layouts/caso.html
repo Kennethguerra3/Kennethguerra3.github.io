@@ -30,6 +30,20 @@ layout: default
   </div>
   {%- endif %}
 
+  {%- if page.escenas %}
+  <section class="scenes" aria-labelledby="escenas">
+    <h2 id="escenas" class="wrap scenes__title">Las escenas</h2>
+    <div class="wrap-wide scenes__grid">
+      {%- for e in page.escenas %}
+      <figure class="scene">
+        <a class="scene__img" href="{{ e.imagen | relative_url }}"><img src="{{ e.imagen | relative_url }}" alt="{{ e.alt | escape }}" loading="lazy" width="1366" height="712"></a>
+        <figcaption><strong>{{ e.titulo }}.</strong> {{ e.texto }}</figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
   <div class="wrap case-page__grid">
     <div class="prose">
       {{ content }}

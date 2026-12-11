@@ -16,6 +16,13 @@ video: /media/casos/nombre-del-caso/demo.mp4          # opcional
 embed: ""                     # enlace "Publicar en la web" de Power BI (https://app.powerbi.com/view?r=...)
 leyenda: Qué se ve en el tablero o en el video.
 cita: Opcional. Una frase sobre lo más difícil o lo que más valoró el cliente.
+# Opcional. Capturas de 1366 × 712 px en media/casos/<nombre>/, sin logos ni nombres del cliente.
+# La primera va a todo el ancho y las demás en pares.
+escenas:
+  - titulo: Nombre de la pantalla
+    imagen: /media/casos/<nombre>/pantalla-1.jpg
+    alt: Qué se ve en la imagen, para quien no la ve.
+    texto: Qué muestra y qué puede hacer quien la usa.
 pasos:
   - titulo: Primer paso
     texto: en qué consistió.
