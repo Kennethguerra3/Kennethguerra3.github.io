@@ -20,14 +20,13 @@ layout: default
   </figure>
 
   {%- if page.embed.size > 0 and page.video %}
-  <div class="wrap case-page__alt">
-    <details>
-      <summary>Ver el recorrido en video</summary>
-      <figure class="screen">
-        {% include media.html caso=page interactivo=false %}
-      </figure>
-    </details>
-  </div>
+  <section class="wrap case-page__video" aria-labelledby="video-titulo">
+    <h2 id="video-titulo">Recorrido en video</h2>
+    <figure class="screen">
+      {% include media.html caso=page interactivo=false %}
+      <figcaption>La simulación grabada en Power BI Desktop.</figcaption>
+    </figure>
+  </section>
   {%- endif %}
 
   {%- if page.escenas %}

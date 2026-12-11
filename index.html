@@ -2,7 +2,6 @@
 layout: default
 ---
 {%- assign casos = site.casos | sort: "orden" -%}
-{%- assign destacado = casos.first -%}
 
 <section class="hero" id="inicio">
   <div class="wrap">
@@ -23,31 +22,11 @@ layout: default
     <p class="section-lead">Tableros que construí para operaciones reales: qué resolvían, cómo los armé y cómo se ven funcionando.</p>
   </div>
 
-  {%- if destacado %}
-  <article class="featured">
-    <figure class="screen wrap-wide">
-      {% include media.html caso=destacado interactivo=false %}
-    </figure>
-    <div class="wrap featured__body">
-      <div>
-        <p class="pills"><span>{{ destacado.sector }}</span><span>{% if destacado.embed.size > 0 %}Tablero interactivo{% else %}Video{% endif %}</span></p>
-        <h3 class="featured__title"><a href="{{ destacado.url | relative_url }}">{{ destacado.title }}</a></h3>
-      </div>
-      <div>
-        <p class="featured__summary">{{ destacado.resumen }}</p>
-        <a class="btn btn--ghost" href="{{ destacado.url | relative_url }}">Ver el caso completo</a>
-      </div>
-    </div>
-  </article>
-  {%- endif %}
-
-  {%- if casos.size > 1 %}
-  <div class="wrap case-grid">
-    {%- for c in casos offset: 1 %}
-    {% include case-card.html caso=c %}
+  <div class="wrap case-list">
+    {%- for c in casos %}
+    {% include case-card.html caso=c ancho=forloop.first %}
     {%- endfor %}
   </div>
-  {%- endif %}
 </section>
 
 <section class="services" id="servicios" aria-labelledby="servicios-titulo">

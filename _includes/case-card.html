@@ -1,9 +1,9 @@
 {%- comment -%}
-  Tarjeta de un caso en la lista. Parámetro: caso.
+  Tarjeta de un caso en la lista. Parámetros: caso, ancho (true en el primero de la portada).
   Toda la tarjeta lleva al caso (el enlace del título se estira sobre ella).
 {%- endcomment -%}
 {%- assign c = include.caso -%}
-<article class="case-card">
+<article class="case-card{% if include.ancho %} case-card--wide{% endif %}">
   <div class="case-card__thumb">
     {%- if c.portada -%}<img src="{{ c.portada | relative_url }}" alt="" loading="lazy">{%- endif -%}
   </div>
