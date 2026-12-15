@@ -54,13 +54,13 @@
 document.querySelectorAll(".js-cine").forEach((marco) => {
   const abrir = marco.parentElement.querySelector(".js-cine-abrir");
   const salir = marco.querySelector(".js-cine-salir");
-  const paginas = marco.querySelector(".js-cine-paginas");
+  const paginas = marco.parentElement.querySelectorAll(".js-cine-paginas");
   if (!abrir || !salir) return;
   let altura = 0;
 
   const verBarra = (si) => {
     marco.classList.toggle("con-barra", si);
-    if (paginas) paginas.setAttribute("aria-pressed", String(si));
+    paginas.forEach((b) => b.setAttribute("aria-pressed", String(si)));
   };
 
   const mostrar = (activo, fija = false) => {
@@ -90,7 +90,14 @@ document.querySelectorAll(".js-cine").forEach((marco) => {
     else mostrar(false);
   });
 
-  if (paginas) paginas.addEventListener("click", () => verBarra(!marco.classList.contains("con-barra")));
+  paginas.forEach((b) => {
+    b.hidden = false;
+    b.addEventListener("click", () => {
+      verBarra(!marco.classList.contains("con-barra"));
+      // Fuera de la pantalla completa la barra sale debajo del tablero: se trae a la vista.
+      if (marco.matches(".con-barra:not(.is-cine)") && marco.getBoundingClientRect().bottom > innerHeight) marco.scrollIntoView({ block: "end" });
+    });
+  });
 
   document.addEventListener("fullscreenchange", () => mostrar(document.fullscreenElement === marco));
   document.addEventListener("keydown", (e) => {
