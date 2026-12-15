@@ -19,12 +19,16 @@ layout: default
 <section class="cases" id="casos" aria-labelledby="casos-titulo">
   <div class="wrap cases__head">
     <h2 id="casos-titulo">Casos de Power BI</h2>
-    <p class="section-lead">Tableros que construí para operaciones reales: qué resolvían, cómo los armé y cómo se ven funcionando.</p>
+    <p class="section-lead">Tableros que construí con datos reales: qué resuelven, cómo los armé y cómo se ven funcionando.</p>
   </div>
 
   <div class="wrap case-list">
+    {%- assign sobra = casos.size | modulo: 2 -%}
     {%- for c in casos %}
-    {% include case-card.html caso=c ancho=forloop.first %}
+    {%- comment -%} Con un número par de casos, el último también va a todo el ancho para no dejar un hueco. {%- endcomment -%}
+    {%- assign ancho = forloop.first -%}
+    {%- if forloop.last and sobra == 0 -%}{%- assign ancho = true -%}{%- endif %}
+    {% include case-card.html caso=c ancho=ancho %}
     {%- endfor %}
   </div>
 </section>

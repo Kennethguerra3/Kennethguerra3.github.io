@@ -21,6 +21,7 @@ cita: Opcional. Una frase sobre lo más difícil o lo que más valoró el client
 escenas:
   - titulo: Nombre de la pantalla
     imagen: /media/casos/<nombre>/pantalla-1.jpg
+    alto: 712                 # opcional; pon 768 si la captura es 16:9
     alt: Qué se ve en la imagen, para quien no la ve.
     texto: Qué muestra y qué puede hacer quien la usa.
 pasos:

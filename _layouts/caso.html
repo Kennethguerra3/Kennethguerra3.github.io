@@ -35,7 +35,7 @@ layout: default
     <div class="wrap-wide scenes__grid">
       {%- for e in page.escenas %}
       <figure class="scene">
-        <a class="scene__img" href="{{ e.imagen | relative_url }}"><img src="{{ e.imagen | relative_url }}" alt="{{ e.alt | escape }}" loading="lazy" width="1366" height="712"></a>
+        <a class="scene__img" href="{{ e.imagen | relative_url }}"><img src="{{ e.imagen | relative_url }}" alt="{{ e.alt | escape }}" loading="lazy" width="1366" height="{{ e.alto | default: 712 }}"></a>
         <figcaption><strong>{{ e.titulo }}.</strong> {{ e.texto }}</figcaption>
       </figure>
       {%- endfor %}
@@ -75,8 +75,10 @@ layout: default
   <section class="wrap more-cases" aria-labelledby="otros-casos">
     <h2 id="otros-casos">Otros casos</h2>
     <div class="case-grid">
+      {%- assign unico = false -%}
+      {%- if otros.size == 1 -%}{%- assign unico = true -%}{%- endif %}
       {%- for c in otros limit: 4 %}
-      {% include case-card.html caso=c %}
+      {% include case-card.html caso=c ancho=unico %}
       {%- endfor %}
     </div>
   </section>
