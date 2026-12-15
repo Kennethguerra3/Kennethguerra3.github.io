@@ -128,8 +128,52 @@ a:hover { text-decoration-color: var(--accent); }
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent), 0 40px 90px -40px color-mix(in srgb, #4CBFFF 45%, transparent);
   aspect-ratio: 16 / 9;
 }
-/* Power BI agrega una barra de 36 px bajo una página 16:9 */
-.screen__frame--embed { aspect-ratio: auto; height: calc(100cqi * 9 / 16 + 36px); background: #FFFFFF; }
+/* Power BI agrega 60 px bajo la página: la barra de zoom (24) y la de navegación (36) */
+.screen__frame--embed { --barras: 60px; aspect-ratio: auto; height: calc(100cqi / var(--proporcion) + var(--barras)); background: #FFFFFF; }
+.cine__pagina { height: 100%; }
+.cine__controles { display: none; }
+
+/* Modo cine: la página del tablero llena la pantalla y las barras de Power BI quedan fuera del marco */
+.cine-abrir { display: flex; justify-content: flex-end; margin-bottom: 0.9rem; }
+.cine-abrir .btn { gap: 0.55rem; }
+.cine-abrir svg, .cine__btn svg { flex: none; width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.screen__frame--embed.is-cine {
+  width: 100%; height: 100%;
+  display: grid; place-items: center;
+  border: 0; border-radius: 0; box-shadow: none; background: #0D1417;
+}
+.is-cine .cine__pagina {
+  position: relative; overflow: hidden;
+  width: min(100vw, 100vh * var(--proporcion)); width: min(100vw, 100dvh * var(--proporcion));
+  aspect-ratio: var(--proporcion); height: auto;
+}
+/* El píxel extra evita una línea blanca cuando el alto no es entero */
+.is-cine .screen__embed { height: calc(100% + var(--barras) + 1px); }
+/* Con "Páginas" la barra de Power BI entra en la pantalla, oscurecida para que no deslumbre */
+.is-cine.con-barra .screen__embed { height: 100%; }
+.is-cine.con-barra .cine__pagina::after {
+  content: ""; position: absolute; inset: auto 0 0; height: var(--barras); pointer-events: none;
+  -webkit-backdrop-filter: invert(0.92) hue-rotate(180deg); backdrop-filter: invert(0.92) hue-rotate(180deg);
+}
+.is-cine .cine__controles { position: absolute; top: 0.5rem; right: max(0.75rem, env(safe-area-inset-right)); display: flex; gap: 0.4rem; }
+.cine__btn {
+  display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2rem; padding: 0.25rem 0.75rem;
+  font: inherit; font-size: var(--step--1); font-weight: 600; line-height: 1.2; cursor: pointer;
+  color: #EBF4FE; background: rgb(13 20 23 / 0.88); border: 1px solid rgb(235 244 254 / 0.4); border-radius: 999px;
+}
+.cine__btn:hover { background: #2A363C; }
+.cine__btn[aria-pressed="true"] { color: #0D1417; background: #EBF4FE; }
+.cine__btn:focus-visible { outline: 2px solid #4CBFFF; outline-offset: 2px; border-radius: 999px; }
+/* Celular echado: los controles van en la franja libre de la derecha, solo con icono */
+@media (max-height: 520px) and (min-aspect-ratio: 19/10) {
+  .is-cine .cine__controles { flex-direction: column; }
+  .cine__btn { min-height: 2.5rem; padding: 0.5rem; }
+  .cine__btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* Donde el navegador no da pantalla completa a un elemento (iPhone), se cubre la ventana */
+.screen:has(.is-fija) { container-type: normal; }
+.screen__frame--embed.is-fija { position: fixed; inset: 0; z-index: 100; height: 100dvh; }
+html:has(.is-fija) { overflow: hidden; }
 .screen__video, .screen__img, .screen__embed { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; }
 .screen__toggle {
   position: absolute; right: 1rem; bottom: 1rem;
@@ -146,7 +190,7 @@ a:hover { text-decoration-color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
   .hero__title, .hero__row, .case-page__head { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
   .hero__row { animation-delay: .08s; }
-  main > :is(.cases, .case-page) .screen:first-of-type .screen__frame { animation: rise-screen 1s cubic-bezier(.2,.7,.2,1) .2s both; }
+  main > :is(.cases, .case-page) .screen:first-of-type .screen__frame { animation: rise-screen 1s cubic-bezier(.2,.7,.2,1) .2s backwards; }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
   @keyframes rise-screen { from { opacity: 0; transform: translateY(40px) scale(.98); } }
 }
@@ -188,9 +232,7 @@ a:hover { text-decoration-color: var(--accent); }
 .case-card:hover .case-card__thumb img { transform: scale(1.03); }
 .case-card:hover .case-card__more { text-decoration: underline; text-underline-offset: 0.2em; }
 .case-card:focus-within { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: var(--radius); }
-.case-card__link:root { accent-color: var(--accent); caret-color: var(--accent); scrollbar-color: var(--line) var(--bg); }
-::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); color: var(--ink); }
-:focus-visible { outline: none; }
+.case-card__link:focus-visible { outline: none; }
 @media (prefers-reduced-motion: reduce) { .case-card__thumb img { transition: none; } }
 
 /* Página de un caso */

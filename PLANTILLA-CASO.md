@@ -14,6 +14,8 @@ herramientas: [Power BI, DAX, Power Query, SQL Server]
 portada: /media/casos/nombre-del-caso/portada.jpg     # captura 16:9, unos 1600 px de ancho
 video: /media/casos/nombre-del-caso/demo.mp4          # opcional
 embed: ""                     # enlace "Publicar en la web" de Power BI (https://app.powerbi.com/view?r=...)
+proporcion: 1.7778            # ancho ÷ alto de la página del informe; 1.7778 es 16:9
+paginas: 1                    # páginas visibles del informe; con 2 o más aparece "Páginas" en pantalla completa
 leyenda: Qué se ve en el tablero o en el video.
 cita: Opcional. Una frase sobre lo más difícil o lo que más valoró el cliente.
 # Opcional. Capturas de 1366 × 712 px en media/casos/<nombre>/, sin logos ni nombres del cliente.

@@ -5,8 +5,29 @@
 {%- endcomment -%}
 {%- assign c = include.caso -%}
 {%- if c.embed.size > 0 and include.interactivo -%}
-<div class="screen__frame screen__frame--embed">
-  <iframe class="screen__embed" title="Tablero de Power BI: {{ c.title | escape }}" src="{{ c.embed }}" loading="lazy" allowfullscreen></iframe>
+<div class="cine-abrir">
+  <button class="btn btn--ghost btn--small js-cine-abrir" type="button" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+    Ver en pantalla completa
+  </button>
+</div>
+{%- comment %} Sin allowfullscreen a propósito: la pantalla completa de Power BI deja barras blancas. {% endcomment %}
+<div class="screen__frame screen__frame--embed js-cine" style="--proporcion: {{ c.proporcion | default: 1.7778 }}">
+  <div class="cine__pagina">
+    <iframe class="screen__embed" title="Tablero de Power BI: {{ c.title | escape }}" src="{{ c.embed }}" loading="lazy"></iframe>
+  </div>
+  <div class="cine__controles">
+    {%- if c.paginas > 1 %}
+    <button class="cine__btn js-cine-paginas" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v14H4zM18 7h2v10h-2"/></svg>
+      <span>Páginas</span>
+    </button>
+    {%- endif %}
+    <button class="cine__btn js-cine-salir" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+      <span>Salir</span>
+    </button>
+  </div>
 </div>
 {%- elsif c.video -%}
 <div class="screen__frame">

@@ -8,7 +8,7 @@ GitHub Pages compila el sitio con Jekyll al subir cambios a `main`; no hay que i
 
 1. Copia `PLANTILLA-CASO.md` en `_casos/` con un nombre corto, por ejemplo `_casos/ventas-retail.md`.
 2. Pon la portada y el video en `media/casos/ventas-retail/`.
-3. Si el tablero está publicado en la web, pega su enlace en `embed`. La página del caso lo mostrará interactivo y dejará el video como alternativa.
+3. Si el tablero está publicado en la web, pega su enlace en `embed`. La página del caso lo mostrará interactivo, con un botón de pantalla completa, y dejará el video como alternativa. Si la página del informe no es 16:9 o tiene varias páginas, indica `proporcion` y `paginas`.
 4. Sube el cambio. El caso aparece en la sección "Casos de Power BI" y tiene su propia página en `/casos/ventas-retail/`.
 
 Para ocultar un caso sin borrarlo, agrega `published: false` en su encabezado.
