@@ -1,0 +1,176 @@
+# Textos del inicio en los dos idiomas. "es" es la página principal y "en" la de /en/.
+# Los textos por sector están en sectores.json, los del diagnóstico en diagnostico.json y los de cada caso en _casos/.
+es:
+  idioma: es
+  otro: { texto: English, url: /en/, lang: en }
+  menu: { casos: Casos, servicios: Servicios, productos: Productos, sobre: Sobre mí, diagnostico: Diagnóstico, nombre: Secciones, abrir: Menú, inicio: inicio }
+  saltar: Saltar al contenido
+  tema_oscuro: Cambiar a tema oscuro
+  tema_claro: Cambiar a tema claro
+  agendar: Agendar 30 minutos
+  agendar_corto: Agendar
+  arriba: Volver arriba
+  accesos: Accesos rápidos
+  pausar: Pausar animaciones
+  activar: Activar animaciones
+  enlaces: Todos mis enlaces
+  whatsapp: Escríbeme por WhatsApp
+  whatsapp_texto: Hola, Kenneth. Vi tu portafolio y quiero hacerte una consulta.
+  asistente:
+    abrir: Pregúntale a mi asistente
+    titulo: Asistente de Kenneth Guerra
+    aviso: Asistente con IA, entrenado con mi información. Para algo específico, agenda conmigo.
+    cerrar: Cerrar
+  portada:
+    titulo: Tu operación ya tiene los datos. Yo hago que se entiendan de un vistazo.
+    prueba: BI desde 2010. Minería, FMCG, retail y distribución.
+  mapa:
+    cifra: "230 000"
+    miles: "\\2009 000"
+    que: comercios geocodificados en el Perú
+    repetir: Repetir
+    nota: Cada punto representa 1 000 comercios. La ubicación es ilustrativa.
+    nota_real: Cada punto representa 1 000 comercios, agrupados por departamento.
+    lectura: Mapa del Perú con 230 puntos. Cada punto representa 1 000 comercios; la ubicación es ilustrativa
+    lectura_real: Mapa del Perú con 230 puntos agrupados por departamento. Cada punto representa 1 000 comercios
+    teclado: Departamentos, de norte a sur. Recórrelos con las flechas
+  estrella:
+    titulo: Del desorden al tablero
+    saltar: Saltar a los casos
+    ver: Ver la animación
+    pasos:
+      - "Así suele llegar: tres versiones del mismo archivo y un total que no sale."
+      - Cada dato encuentra su tabla. Zona, producto y fecha significan lo mismo para todos.
+      - El total cuadra, se lee de un vistazo y se actualiza solo.
+    firma: Esto es lo que hago.
+    abrir: Abrir un caso
+    descripcion: "Ejemplo con datos ficticios: doce ventas de una hoja de Excel desordenada, con fechas y zonas escritas de varias maneras y un total en error, pasan a un modelo de datos y terminan en un tablero que suma S/ 12 140."
+    ejemplo: Datos de ejemplo
+  casos:
+    titulo: Casos que puedes abrir y usar
+    entrada: Son tableros de Power BI publicados. Entra, filtra y compruébalo.
+    problema: Problema
+    construi: Qué construí
+    prueba: Comprobación
+    impacto: Resultado
+    ver: Ver el caso
+    pausar: Pausar el video
+    reproducir: Reproducir el video
+  servicios:
+    titulo: Primero la decisión, después el tablero
+    quiero: Quiero esto
+    lista:
+      - { id: tablero-nuevo, dibujo: barras, titulo: Tableros que se actualizan solos, texto: "Tu equipo deja de armar el mismo reporte cada semana. Conecto SAP HANA, SQL Server, Excel y APIs." }
+      - { id: analitica-comercial, dibujo: lineas, titulo: Analítica comercial, texto: "Qué se vende, dónde y cuánto reponer. Sell-in, sell-out, precios e inventario en un solo modelo." }
+      - { id: mapas, dibujo: zonas, titulo: Inteligencia territorial, texto: "Clientes en el mapa, zonas por potencial y rutas de venta para todo el país." }
+      - { id: visual-a-medida, dibujo: bloques, titulo: Visualizaciones a medida, texto: "Una planta, una flota o un territorio en 3D, con las mismas reglas de tu tablero." }
+  formatos:
+    titulo: Tú decides cuánto me necesitas
+    plazo: Plazo típico
+    desde: Desde S/
+    lista:
+      - { titulo: Proyecto cerrado, texto: "Un tablero nuevo de punta a punta: diagnóstico, modelo, tablero y actualización programada." }
+      - { titulo: Soporte mensual, texto: "Tus tableros al día, con mantenimiento y vistas nuevas." }
+      - { titulo: Capacitación a tu equipo, texto: "Sesiones prácticas para que tu equipo use y mantenga sus propios tableros." }
+  productos:
+    titulo: Si la herramienta no existe, la construyo
+    khipu: "En desarrollo: Khipu, un modelo de lenguaje en español que entreno desde cero."
+  quien:
+    titulo: Vengo del negocio, no del código
+    retrato: Retrato de Kenneth Guerra, analista de BI en Lima
+    lineas:
+      - Empecé en 2010 como analista comercial en una distribuidora. Hoy hago tableros para operación y mantenimiento en minería.
+      - Junto en un solo modelo lo que está repartido entre sistemas y archivos de Excel.
+      - Entrego tableros que tu equipo entiende sin ayuda.
+    cifra: comercios geocodificados
+    linea: Línea de tiempo, de 2010 a 2026
+    hitos: [Analista comercial, WaryPos, StatDeck, Wharton y Python, Resumlo, Minería]
+    ver: Ver herramientas
+    ocultar: Ocultar herramientas
+en:
+  idioma: en
+  otro: { texto: Español, url: /, lang: es }
+  menu: { casos: Cases, servicios: Services, productos: Products, sobre: About, diagnostico: Check-up, nombre: Sections, abrir: Menu, inicio: home }
+  saltar: Skip to content
+  tema_oscuro: Switch to dark theme
+  tema_claro: Switch to light theme
+  agendar: Book 30 minutes
+  agendar_corto: Book
+  arriba: Back to top
+  accesos: Quick links
+  pausar: Pause animations
+  activar: Turn on animations
+  enlaces: All my links
+  whatsapp: Message me on WhatsApp
+  whatsapp_texto: Hi Kenneth, I saw your portfolio and I have a question.
+  asistente:
+    abrir: Ask my assistant
+    titulo: Kenneth Guerra’s assistant
+    aviso: AI assistant trained on my information. For anything specific, book a call with me.
+    cerrar: Close
+  portada:
+    titulo: Your operation already has the data. I make it clear at a glance.
+    prueba: In BI since 2010. Mining, FMCG, retail and distribution.
+  mapa:
+    cifra: "230,000"
+    miles: ",000"
+    que: retail outlets geocoded across Peru
+    repetir: Replay
+    nota: Each dot stands for 1,000 outlets. Positions are illustrative.
+    nota_real: Each dot stands for 1,000 outlets, grouped by region.
+    lectura: Map of Peru with 230 dots. Each dot stands for 1,000 outlets; positions are illustrative
+    lectura_real: Map of Peru with 230 dots grouped by region. Each dot stands for 1,000 outlets
+    teclado: Regions, north to south. Use the arrow keys
+  estrella:
+    titulo: From spreadsheet chaos to dashboard
+    saltar: Skip to the cases
+    ver: Play the animation
+    pasos:
+      - "How it usually arrives: three versions of the same file and a total that won’t add up."
+      - Every value finds its table. Region, product and date mean the same thing to everyone.
+      - The total adds up, reads at a glance and refreshes on its own.
+    firma: This is what I do.
+    abrir: Open a case
+    descripcion: "Example with made-up data: twelve sales from a messy Excel sheet, with dates and regions written in different ways and a total showing an error, move into a data model and end up in a dashboard that adds up to S/ 12,140."
+    ejemplo: Sample data
+  casos:
+    titulo: Case studies you can open and use
+    entrada: They’re live Power BI dashboards. Open them, filter them, see for yourself.
+    problema: Problem
+    construi: What I built
+    prueba: How I checked it
+    impacto: Result
+    ver: See the case (in Spanish)
+    pausar: Pause the video
+    reproducir: Play the video
+  servicios:
+    titulo: Decision first, dashboard second
+    quiero: I need this
+    lista:
+      - { id: tablero-nuevo, dibujo: barras, titulo: Dashboards that refresh themselves, texto: "Your team stops rebuilding the same report every week. I connect SAP HANA, SQL Server, Excel and APIs." }
+      - { id: analitica-comercial, dibujo: lineas, titulo: Sales analytics, texto: "What sells, where, and how much to restock. Sell-in, sell-out, prices and inventory in one model." }
+      - { id: mapas, dibujo: zonas, titulo: Location intelligence, texto: "Customers on the map, territories ranked by potential and sales routes for the whole country." }
+      - { id: visual-a-medida, dibujo: bloques, titulo: Custom visuals, texto: "A plant, a fleet or a territory in 3D, following the same rules as your dashboard." }
+  formatos:
+    titulo: You decide how much of me you need
+    plazo: Typical timeline
+    desde: From S/
+    lista:
+      - { titulo: Fixed-scope project, texto: "A new dashboard end to end: discovery, data model, dashboard and scheduled refresh." }
+      - { titulo: Monthly support, texto: "Your dashboards kept current, with maintenance and new views." }
+      - { titulo: Team training, texto: "Hands-on sessions so your team can use and maintain its own dashboards." }
+  productos:
+    titulo: If the tool doesn’t exist, I build it
+    khipu: "In development: Khipu, a Spanish language model I’m training from scratch."
+  quien:
+    titulo: I come from the business side, not from code
+    retrato: Portrait of Kenneth Guerra, BI analyst in Lima
+    lineas:
+      - I started in 2010 as a sales analyst at a distributor. Today I build dashboards for mining operations and maintenance.
+      - I bring what’s scattered across systems and Excel files into a single model.
+      - I deliver dashboards your team understands without help.
+    cifra: retail outlets geocoded
+    linea: Timeline, 2010 to 2026
+    hitos: [Sales analyst, WaryPos, StatDeck, Wharton and Python, Resumlo, Mining]
+    ver: See my tools
+    ocultar: Hide my tools

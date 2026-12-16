@@ -1,0 +1,40 @@
+---
+layout: null
+permalink: /llms.txt
+---
+{%- assign tx = site.data.textos.es -%}
+# {{ site.title }}
+
+> {{ site.data.sectores.es.lista[0].entrada }} {{ tx.portada.prueba }}
+
+Agenda una llamada de 30 minutos: {{ site.agenda }} (hora de Lima, Perú, UTC−5). WhatsApp: +{{ site.whatsapp }}.
+
+## Servicios
+{% for s in tx.servicios.lista %}
+- {{ s.titulo }}: {{ s.texto }}
+{%- endfor %}
+
+## Formatos de trabajo
+{% for f in tx.formatos.lista %}
+- {{ f.titulo }}: {{ f.texto }}
+{%- endfor %}
+
+## Casos
+{% assign casos = site.casos | sort: "orden" %}{% for c in casos %}
+- [{{ c.title }}]({{ c.url | absolute_url }}): {{ c.resumen | strip_html | strip_newlines }}
+{%- endfor %}
+
+## Productos propios
+{% for p in site.data.productos %}
+- [{{ p.nombre }}]({{ p.url }}): {{ p.es }}
+{%- endfor %}
+- [Khipu]({{ '/khipu/' | absolute_url }}): modelo de lenguaje en español entrenado desde cero. Está en desarrollo; no es un producto.
+
+## Páginas
+- [Inicio]({{ '/' | absolute_url }}), en español
+- [Home]({{ '/en/' | absolute_url }}), in English
+- [LinkedIn]({{ site.linkedin }})
+
+## Para tener en cuenta
+- Las cifras de la portada por sector y de la secuencia de la hoja de Excel son de ejemplo. No son resultados de clientes.
+- El tablero de sismos del Perú no predice cuándo ni dónde ocurrirá un sismo. Los avisos oficiales son del IGP.

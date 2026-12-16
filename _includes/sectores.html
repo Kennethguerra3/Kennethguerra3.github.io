@@ -1,0 +1,28 @@
+{%- comment -%}
+  Portada por sector. Los textos y las cifras de ejemplo se editan en _data/sectores.json. El primero ("todos") es el mapa.
+  Sin JavaScript se ve solo el mapa. inicio.js mueve los puntos, cambia los textos de la portada y recuerda la elección en la pestaña.
+{%- endcomment -%}
+{%- assign sectores = site.data.sectores[idioma] -%}
+<div class="tablero js-sectores">
+  <div class="pestanas" role="tablist" aria-label="{{ sectores.pestanas }}">
+    {%- for s in sectores.lista %}
+    <button type="button" role="tab" id="tab-{{ s.id }}" aria-controls="panel-{{ s.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %} data-sector="{{ s.id }}">{{ s.nombre }}</button>
+    {%- endfor %}
+  </div>
+  <div class="tablero__paneles">
+    {%- for s in sectores.lista %}
+    {%- if forloop.first %}
+    <div class="tablero__panel tablero__panel--mapa" role="tabpanel" id="panel-{{ s.id }}" aria-labelledby="tab-{{ s.id }}">{% include mapa-comercios.html %}</div>
+    {%- else %}
+    <div class="tablero__panel kpi" role="tabpanel" id="panel-{{ s.id }}" aria-labelledby="tab-{{ s.id }}" tabindex="0" hidden>
+      <p class="kpi__nombre">{{ s.indicador }}</p>
+      <p class="kpi__cifra"><span class="js-kpi">{{ s.valor }}</span> <span class="kpi__detalle">{{ s.detalle }}</span></p>
+      <div class="kpi__malla js-malla"></div>
+      <p class="kpi__pie"><strong>{{ sectores.aviso }}</strong> <span>{{ s.clave }}</span></p>
+    </div>
+    {%- endif %}
+    {%- endfor %}
+    <canvas class="tablero__puntos js-viaje" aria-hidden="true"></canvas>
+  </div>
+  <script type="application/json" class="js-sectores-datos">{{ sectores.lista | jsonify }}</script>
+</div>

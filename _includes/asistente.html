@@ -1,0 +1,32 @@
+{%- comment -%}
+  Lanzador del asistente con IA. Está apagado: default.html lo usa en lugar del botón de WhatsApp solo con asistente: true y una
+  dirección en asistente_url (_config.yml). Abre un panel propio con la conversación adentro, que se pide al abrirlo, y deja a mano
+  la agenda y WhatsApp. Lo que debe cumplir esa dirección está en docs/asistente.md.
+{%- endcomment -%}
+<button type="button" class="asistente__abrir" popovertarget="asistente">{{ tx.asistente.abrir }}</button>
+<div class="asistente" id="asistente" popover role="dialog" aria-labelledby="asistente-titulo">
+  <div class="asistente__cabeza">
+    <h2 id="asistente-titulo">{{ tx.asistente.titulo }}</h2>
+    <button type="button" popovertarget="asistente" popovertargetaction="hide" autofocus>{{ tx.asistente.cerrar }}</button>
+  </div>
+  <p>{{ tx.asistente.aviso }}</p>
+  <iframe src="{{ site.asistente_url }}?idioma={{ idioma }}" title="{{ tx.asistente.titulo }}" loading="lazy" referrerpolicy="strict-origin" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+  <p class="asistente__salidas"><a href="{{ site.agenda }}" data-evento="click_agendar" data-lugar="asistente">{{ tx.agendar }}</a>{% if site.whatsapp %} <a href="https://wa.me/{{ site.whatsapp }}?text={{ tx.whatsapp_texto | url_encode }}">{{ tx.whatsapp }}</a>{% endif %}</p>
+</div>
+<style>
+  .asistente__abrir { position: fixed; right: calc(1rem + env(safe-area-inset-right)); bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 40; min-height: 3rem; padding: 0.5rem 1.25rem; color: var(--texto); font-weight: 600; background: var(--panel); border: 1px solid var(--control); border-radius: 1.5rem; cursor: pointer; }
+  .asistente__abrir:active { transform: scale(0.97); }
+  .asistente { position: fixed; inset: auto 1rem 5rem auto; width: min(24rem, 100vw - 2rem); height: min(38rem, 100dvh - 6rem); padding: 1.25rem; color: var(--texto); background: var(--fondo); border: 1px solid var(--control); border-radius: var(--radio); }
+  .asistente:popover-open { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 0.75rem; }
+  .asistente h2 { font-size: 1.25rem; line-height: 1.2; }
+  .asistente p { font-size: var(--t-nota); line-height: 1.5; color: var(--texto-2); }
+  .asistente iframe { width: 100%; height: 100%; border: 1px solid var(--linea); border-radius: var(--radio); }
+  .asistente__cabeza { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .asistente__cabeza button { min-height: 2.75rem; padding: 0 0.25rem; color: inherit; background: none; border: 0; text-decoration: underline; cursor: pointer; }
+  .asistente__salidas { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  .asistente__salidas a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--texto); }
+  .arriba { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  @media (max-width: 52.49rem) { .asistente { bottom: 1rem; height: min(38rem, 100dvh - 2rem); } .asistente__abrir { bottom: calc(5rem + env(safe-area-inset-bottom)); } .barra { padding-right: var(--margen); } .arriba { display: none; } }
+  html:has(.is-cine, .is-fija) .asistente__abrir { display: none; }
+  @media print { .asistente__abrir { display: none; } }
+</style>

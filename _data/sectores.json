@@ -1,0 +1,60 @@
+{
+  "es": {
+    "pestanas": "Elige tu sector",
+    "aviso": "Datos de ejemplo",
+    "lista": [
+      { "id": "todos", "nombre": "Todos",
+        "entrada": "Soy Kenneth Guerra, analista de BI en Lima. Construyo tableros en Power BI, modelos de datos y mapas para gerentes de operaciones y comerciales.",
+        "boton": "Diagnosticar mis reportes", "casos": ["Minería", "Riesgos y clima"] },
+      { "id": "mineria", "nombre": "Minería",
+        "entrada": "Qué equipos están en estado crítico y cuál conviene revisar primero.",
+        "boton": "Diagnosticar mis reportes de flota", "casos": ["Minería", "Riesgos y clima"],
+        "indicador": "Equipos en estado crítico", "valor": "7", "detalle": "de 84 equipos",
+        "clave": "Cada punto es un equipo. En naranja, los críticos.", "puntos": 84, "marcados": 7, "columnas": 12 },
+      { "id": "fmcg", "nombre": "FMCG",
+        "entrada": "A cuántas tiendas llega tu producto y en cuáles todavía falta.",
+        "boton": "Diagnosticar mis reportes de cobertura", "casos": ["Riesgos y clima", "Minería"],
+        "indicador": "Cobertura numérica", "valor": "62 %", "detalle": "de 100 tiendas tienen el producto",
+        "clave": "Cada punto es una tienda. En naranja, las 38 donde falta.", "puntos": 100, "marcados": 38, "columnas": 10 },
+      { "id": "retail", "nombre": "Retail",
+        "entrada": "Qué se agotó, en qué tienda y desde cuándo.",
+        "boton": "Diagnosticar mis reportes de stock", "casos": ["Riesgos y clima", "Minería"],
+        "indicador": "Quiebres de stock", "valor": "18", "detalle": "de 240 productos",
+        "clave": "Cada punto es un producto. En naranja, los agotados.", "puntos": 240, "marcados": 18, "columnas": 20 },
+      { "id": "distribucion", "nombre": "Distribución",
+        "entrada": "Cuántas rutas salen hoy y cuáles no completan sus visitas.",
+        "boton": "Diagnosticar mis reportes de ruta", "casos": ["Riesgos y clima", "Minería"],
+        "indicador": "Rutas por día", "valor": "24", "detalle": "3 no completan sus visitas",
+        "clave": "Cada línea es una ruta de 10 visitas. En naranja, las incompletas.", "puntos": 240, "rutas": 24, "incompletas": { "5": 6, "13": 8, "20": 4 }, "columnas": 2 }
+    ]
+  },
+  "en": {
+    "pestanas": "Pick your industry",
+    "aviso": "Sample data",
+    "lista": [
+      { "id": "todos", "nombre": "All",
+        "entrada": "I’m Kenneth Guerra, a BI analyst in Lima, Peru. I build Power BI dashboards, data models and maps for operations and sales managers.",
+        "boton": "Check my reporting", "casos": ["Minería", "Riesgos y clima"] },
+      { "id": "mineria", "nombre": "Mining",
+        "entrada": "Which machines are in critical condition, and which one to check first.",
+        "boton": "Check my fleet reporting", "casos": ["Minería", "Riesgos y clima"],
+        "indicador": "Machines in critical condition", "valor": "7", "detalle": "out of 84 machines",
+        "clave": "Each dot is a machine. Critical ones are orange.", "puntos": 84, "marcados": 7, "columnas": 12 },
+      { "id": "fmcg", "nombre": "FMCG",
+        "entrada": "How many stores carry your product, and which ones still don’t.",
+        "boton": "Check my coverage reporting", "casos": ["Riesgos y clima", "Minería"],
+        "indicador": "Numeric distribution", "valor": "62%", "detalle": "of 100 stores carry the product",
+        "clave": "Each dot is a store. The 38 without it are orange.", "puntos": 100, "marcados": 38, "columnas": 10 },
+      { "id": "retail", "nombre": "Retail",
+        "entrada": "What ran out, in which store and since when.",
+        "boton": "Check my stock reporting", "casos": ["Riesgos y clima", "Minería"],
+        "indicador": "Stockouts", "valor": "18", "detalle": "out of 240 products",
+        "clave": "Each dot is a product. Out-of-stock ones are orange.", "puntos": 240, "marcados": 18, "columnas": 20 },
+      { "id": "distribucion", "nombre": "Distribution",
+        "entrada": "How many routes go out today, and which ones miss their stops.",
+        "boton": "Check my route reporting", "casos": ["Riesgos y clima", "Minería"],
+        "indicador": "Routes per day", "valor": "24", "detalle": "3 miss some of their stops",
+        "clave": "Each line is a route with 10 stops. Incomplete ones are orange.", "puntos": 240, "rutas": 24, "incompletas": { "5": 6, "13": 8, "20": 4 }, "columnas": 2 }
+    ]
+  }
+}

@@ -15,16 +15,22 @@ Para ocultar un caso sin borrarlo, agrega `published: false` en su encabezado.
 
 ## Estructura
 
-- `index.html`: la portada y sus secciones.
+- `index.html` y `en/index.html`: el inicio en español y en inglés. Las dos usan `_includes/inicio.html`; solo cambia el idioma.
+- `_data/textos.yml`: los textos del inicio en los dos idiomas. Si cambias uno, cambia su traducción.
+- `_data/sectores.json`: qué dice la portada en cada sector: entrada, cifra, dibujo, botón y orden de los casos. Las cifras por sector son de ejemplo y así lo dice la página. `/?sector=mineria` abre la portada en ese sector.
+- `_data/hoja.json`: los datos de ejemplo de "Del desorden al tablero", que suman 12 140.
+- `_data/diagnostico.json`: preguntas, puntos, niveles y "Lo primero que haría yo".
+- `inicio.js`: sectores, secuencia y diagnóstico. Solo se carga en el inicio.
 - `_casos/`: un archivo por caso.
 - `khipu.html`: la página del modelo Khipu, en `/khipu/`. El inicio solo muestra su tarjeta en Productos.
-- `_data/productos.yml`, `_data/stack.yml`, `_data/testimonios.yml`, `_data/clientes.yml`, `_data/formatos.yml`, `_data/preguntas.yml` y `_data/trayectoria.yml`: productos, herramientas, citas, logos, formatos de trabajo, preguntas frecuentes e hitos de la línea de tiempo. Para cambiar esas secciones se edita solo el dato.
-- `_includes/formulario.html` y `_data/necesidades.yml`: el formulario "Cuéntame tu reto" y las opciones de "¿Qué necesitas?". `/?servicio=mapas#reto` lo abre con una opción marcada; el valor es el `id` de la opción.
+- `_data/productos.yml`, `_data/stack.yml`, `_data/testimonios.yml`, `_data/clientes.yml`, `_data/formatos.yml`, `_data/preguntas.yml` y `_data/trayectoria.yml`: productos, herramientas, citas, logos, plazo y precio de los formatos de trabajo, preguntas frecuentes y años de la línea de tiempo. Testimonios, logos y preguntas salen solo en español.
+- `_includes/asistente.html`: lanzador del asistente con IA, apagado (`asistente: false` en `_config.yml`). Lo que falta para encenderlo está en `docs/asistente.md`.
+- `_includes/datos-buscadores.html` y `llms.txt`: resumen del sitio para buscadores y asistentes de IA. Salen de los mismos datos que la página.
 - `_includes/flotantes.html`: el botón "volver arriba" y, en celular, la barra con "Agendar 30 minutos".
-- `docs/medicion.md`: eventos que se miden, cómo activar Plausible y enlaces con UTM. No se publica.
+- `docs/`: eventos que se miden, cómo activar Plausible, enlaces con UTM y especificación del asistente. No se publica.
 - `_layouts/` e `_includes/`: plantillas de las páginas y piezas reutilizables.
 - `404.html`: página de error.
-- `styles.css` y `main.js`: estilos, tema claro y oscuro, videos, pantalla completa de los tableros y visor de imágenes.
+- `styles.css` y `main.js`: estilos, tema claro y oscuro, pausa de animaciones, videos, pantalla completa de los tableros y visor de imágenes.
 - `sismos.js` y `media/inicio/sismos.bin`: el mapa 3D del caso de riesgos y sus datos (25 949 sismos del catálogo del tablero, hasta el 13/12/2026). No se actualizan solos. `media/inicio/sismos.jpg` es la imagen fija para navegadores sin WebGL.
 - `_includes/mapa-comercios.html` y `_data/comercios.yml`: el mapa de la portada, un punto por cada 1 000 comercios. Los datos los escribe `_herramientas/comercios_mapa.py`; no se editan a mano.
 - `mapa-sismos.js`, `media/inicio/portada.json` e `_includes/panel-sismos.html`: el mapa de sismos del caso de riesgos, con su línea de tiempo, filtro y notas. Sale en la tarjeta del inicio y en la página del caso, que lo pide con `mapa_sismos: true`. Se carga al acercarse; si falla, queda el dibujo fijo. Los datos son un resumen de `sismos.bin` por celda y año (813 celdas con sismos, unos 30 KB comprimidos).
@@ -42,18 +48,17 @@ Los huecos marcados entre corchetes se ven solo al trabajar en local y nunca se 
 
 - Comercios por departamento: prepara un CSV con las columnas `departamento,cantidad` y corre `python _herramientas/comercios_mapa.py comercios.csv`. Mientras falte, los puntos se reparten por igual en todo el país y la nota de cada departamento no muestra cantidad.
 - Impacto de cada caso: agrega `impacto` en su archivo de `_casos/`. Con él, la tarjeta dice "Resultado"; mientras falte, dice "Comprobación" y muestra `prueba`.
-- Foto: guarda `img/kenneth.jpg` (vertical 4:5, 960 × 1200 px) y, para que cargue rápido, sus versiones `kenneth-960` y `kenneth-480` en `.avif` y `.webp`. Mientras falte, "Sobre mí" muestra tres cifras en su lugar.
+- Foto: guarda `img/kenneth.jpg` (vertical 4:5, 960 × 1200 px) y, para que cargue rápido, sus versiones `kenneth-960` y `kenneth-480` en `.avif` y `.webp`. Mientras falte, "Sobre mí" muestra solo el texto.
 - Testimonios: agrégalos en `_data/testimonios.yml`, con permiso de quien los dijo. Con la lista vacía, la sección no aparece.
 - Logos de clientes: agrégalos en `_data/clientes.yml`. Solo se publican los que llevan `permiso: true`.
 - Plazo y precio de cada formato de trabajo: campos `plazo` y `desde` de `_data/formatos.yml`. Vacíos, no se muestran.
 - Preguntas frecuentes: en `_data/preguntas.yml`, corrige cada respuesta y borra su línea `validar`. La sección se publica cuando hay tres o más listas.
-- Formulario: crea una clave (Access Key) en web3forms.com con el correo donde quieres recibir los mensajes y ponla en `web3forms` de `_config.yml`. Es pública y no muestra tu correo. Mientras falte, el formulario abre WhatsApp con el mensaje escrito.
 - Medición: pon la dirección del script de Plausible en `plausible` de `_config.yml`. Los pasos están en `docs/medicion.md`.
 
 ## Diseño
 
 - Los colores están al inicio de `styles.css`, cada uno con su versión clara y oscura. La base es `#170F49`; el cian se usa en los gráficos y el naranja, en la acción principal y en los datos que hay que mirar.
 - El sitio sigue el tema del sistema hasta que la persona elige otro con el botón del encabezado.
-- Los gráficos se dibujan una vez al entrar en pantalla: `main.js` les pone la clase `.is-repite` y la animación está en `styles.css`. Los videos y el mapa de sismos arrancan con la mitad a la vista y se pausan al salir. Si la persona pide menos movimiento, nada arranca solo, todo se ve completo y los botones siguen funcionando.
+- Los gráficos se dibujan una vez al entrar en pantalla: `main.js` les pone la clase `.is-repite` y la animación está en `styles.css`. Los videos y el mapa de sismos arrancan con la mitad a la vista y se pausan al salir. Las animaciones están activas para todos. Quien no las quiera las pausa con "Pausar animaciones", en el pie y en la secuencia; la elección se recuerda, todo se ve completo y los botones siguen funcionando.
 - Una imagen con versiones `-<ancho>.avif` o `-<ancho>.webp` en su misma carpeta las usa sola.
 - Los enlaces a CSS y JavaScript llevan la fecha de publicación (`?v=`) para que el navegador no mezcle una página nueva con estilos guardados. Cualquier archivo nuevo debe llevarla.

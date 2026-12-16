@@ -1,3 +1,6 @@
+{%- assign idioma = page.lang | default: site.lang -%}
+{%- assign tx = site.data.textos[idioma] -%}
+{%- if idioma == "en" %}{% assign raiz = "/en/" %}{% else %}{% assign raiz = "/" %}{% endif -%}
 <footer class="pie marca">
   <div class="wrap pie__cuerpo">
     <div class="pie__marca">{% include logo.html %}<p>{{ site.title }}<br>Lima, Perú</p></div>
@@ -5,7 +8,8 @@
       <li><a href="{{ site.linkedin }}">LinkedIn</a></li>
       <li><a href="https://github.com/Kennethguerra3">GitHub</a></li>
       <li><a href="https://x.com/JhonkGuerra">X</a></li>
-      <li><a href="https://l.resumlo.com/jhonguerra">Todos mis enlaces</a></li>
+      <li><a href="https://l.resumlo.com/jhonguerra">{{ tx.enlaces }}</a></li>
+      <li><button type="button" class="js-movimiento" data-pausar="{{ tx.pausar }}" data-activar="{{ tx.activar }}" hidden>{{ tx.pausar }}</button></li>
     </ul>
   </div>
 </footer>

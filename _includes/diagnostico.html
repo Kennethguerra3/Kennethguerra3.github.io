@@ -1,0 +1,25 @@
+{%- comment -%}
+  Cierre del inicio: cinco preguntas de un clic y un mini-tablero con las respuestas. Preguntas, puntos, niveles y consejos se editan
+  en _data/diagnostico.json. Nada sale del navegador hasta que la persona envía el WhatsApp o abre la agenda.
+  Sin JavaScript queda el botón para agendar.
+{%- endcomment -%}
+{%- assign dx = site.data.diagnostico[idioma] -%}
+<section class="diag marca js-diag" id="diagnostico" aria-labelledby="diag-titulo" data-agenda="{{ site.agenda }}" data-whatsapp="{{ site.whatsapp }}">
+  <div class="wrap diag__cuerpo" id="contacto">
+    <div class="diag__intro js-diag-intro">
+      <h2 id="diag-titulo" tabindex="-1">{{ dx.titulo }}</h2>
+      <p class="entrada">{{ dx.entrada }}</p>
+      <p class="diag__sin"><a href="{{ site.agenda }}" data-evento="click_agendar" data-lugar="contacto">{{ dx.sin }}</a></p>
+    </div>
+    <div class="diag__pregunta js-diag-pregunta">
+      <div class="diag__avance">
+        <p class="js-diag-paso"></p>
+        <div class="diag__barra" aria-hidden="true">{% for p in dx.preguntas %}<i></i>{% endfor %}</div>
+      </div>
+      <div class="js-diag-caja diag__caja"></div>
+      <button type="button" class="diag__atras js-diag-atras" hidden>{{ dx.atras }}</button>
+    </div>
+    <div class="diag__resultado js-diag-resultado" hidden></div>
+  </div>
+  <script type="application/json" class="js-diag-datos">{{ dx | jsonify }}</script>
+</section>

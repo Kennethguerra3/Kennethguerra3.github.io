@@ -1,0 +1,63 @@
+{%- comment -%}
+  "Del desorden al tablero": las mismas doce ventas pasan de una hoja desordenada a un modelo y a un tablero. Los datos de ejemplo
+  están en _data/hoja.json y suman 12 140. inicio.js coloca las piezas y las liga al scroll con animaciones del navegador, sin librerías.
+  Con las animaciones pausadas se ven cuatro cuadros fijos, uno debajo de otro. Sin JavaScript quedan los textos.
+{%- endcomment -%}
+{%- assign hoja = site.data.hoja[idioma] -%}
+<section class="estrella marca js-estrella" id="proceso" aria-labelledby="estrella-titulo">
+  <div class="estrella__pista js-pista">
+    <div class="estrella__lienzo js-lienzo">
+      <div class="wrap estrella__cuerpo js-estrella-cuerpo">
+        <div class="estrella__texto js-estrella-texto">
+          <h2 id="estrella-titulo">{{ tx.estrella.titulo }}</h2>
+          <div class="estrella__pasos">
+            {%- for p in tx.estrella.pasos %}
+            <p class="js-paso">{{ p }}</p>
+            {%- endfor %}
+            <div class="estrella__firma js-paso">
+              <p>{{ tx.estrella.firma }}</p>
+              <div class="acciones">
+                <a class="btn" href="{{ site.agenda }}" data-evento="click_agendar" data-lugar="proceso">{{ tx.agendar }}</a>
+                <a class="btn btn--linea" href="#casos">{{ tx.estrella.abrir }}</a>
+              </div>
+            </div>
+          </div>
+          <div class="estrella__mandos">
+            <a href="#casos">{{ tx.estrella.saltar }}</a>
+            <button type="button" class="js-movimiento" data-pausar="{{ tx.pausar }}" data-activar="{{ tx.estrella.ver }}" hidden>{{ tx.pausar }}</button>
+          </div>
+        </div>
+        <p class="solo-lector">{{ tx.estrella.descripcion }}</p>
+        <div class="escena-marco js-escena-viva">
+          <div class="escena js-escena" aria-hidden="true">
+            <div class="hoja" data-p="hoja">
+              {%- for a in hoja.archivos %}<span class="hoja__archivo" data-p="archivo">{{ a }}</span>{% endfor %}
+              <i class="hoja__papel"></i>
+              {%- assign letras = "A B C D E" | split: " " %}{% for l in letras %}<span class="hoja__letra" data-p="letra">{{ l }}</span>{% endfor %}
+              {%- for n in (1..14) %}<span class="hoja__numero" data-p="numero">{{ n }}</span>{% endfor %}
+              {%- for c in hoja.columnas %}<b class="hoja__titulo" data-p="cabeza">{{ c }}</b>{% endfor %}
+              <b class="hoja__titulo hoja__titulo--total" data-p="total-nombre">{{ hoja.total }}</b>
+              <span class="hoja__nota" data-p="nota">{{ hoja.nota }}</span>
+            </div>
+            <div class="modelo" data-p="modelo">
+              <svg class="modelo__lazos" data-p="lazos"><path/><circle r="5"/><circle r="5"/><circle r="5"/></svg>
+              <div class="tabla" data-p="tabla-calendario"><b>{{ hoja.tablas.calendario }}</b>{% for x in hoja.semanas %}<span>{{ x }}</span>{% endfor %}</div>
+              <div class="tabla" data-p="tabla-zona"><b>{{ hoja.tablas.zona }}</b>{% for x in hoja.zonas %}<span>{{ x }}</span>{% endfor %}</div>
+              <div class="tabla" data-p="tabla-producto"><b>{{ hoja.tablas.producto }}</b>{% for x in hoja.productos %}<span>{{ x }}</span>{% endfor %}</div>
+              <div class="tabla" data-p="tabla-ventas"><b>{{ hoja.tablas.ventas }}</b></div>
+            </div>
+            <div class="panel-c" data-p="panel">
+              {%- for k in hoja.kpis %}<div class="tarjeta" data-p="kpi"><span>{{ k[0] }}</span>{% unless forloop.first %}<strong>{{ k[1] }}</strong>{% endunless %}</div>{% endfor %}
+              <i class="panel-c__eje" data-p="eje"></i>
+              {%- for x in hoja.semanas %}<span class="panel-c__semana" data-p="semana">{{ x }}</span>{% endfor %}
+            </div>
+            <canvas class="vuelo" data-p="vuelo" data-filas="{{ hoja.filas | jsonify | escape }}" data-error="{{ hoja.error }}"></canvas>
+            {%- for z in hoja.zonas %}<span class="panel-c__zona" data-p="nombre-zona">{{ z }}</span>{% endfor %}
+            <span class="suma" data-p="suma"><span class="suma__antes">{{ hoja.error }}</span><strong>{{ hoja.kpis[0][1] }}</strong></span>
+          </div>
+          <p class="estrella__ejemplo">{{ tx.estrella.ejemplo }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

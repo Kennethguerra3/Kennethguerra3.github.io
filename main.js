@@ -94,125 +94,44 @@ document.addEventListener("click", (e) => {
   const barra = document.querySelector(".js-barra"), arriba = document.querySelector(".js-arriba"), mitad = document.querySelector(".js-mitad");
   const portada = document.querySelector(".portada, .ficha > header, .khipu"), cierre = document.querySelector("#contacto");
   if (!("IntersectionObserver" in window) || !barra) return;
-  let paso = false, fin = false;
-  const ver = () => barra.classList.toggle("se-ve", paso && !fin);
+  let paso = false, fin = false, enEstrella = false;
+  const ver = () => { barra.classList.toggle("se-ve", paso && !fin && !enEstrella); arriba.classList.toggle("en-cierre", fin); };
   const pasada = (e) => !e.isIntersecting && e.boundingClientRect.top < 0;
   if (portada && cierre) {
     new IntersectionObserver((es) => { paso = pasada(es.at(-1)); ver(); }).observe(portada);
     new IntersectionObserver((es) => { fin = es.at(-1).isIntersecting || pasada(es.at(-1)); ver(); }).observe(cierre);
   }
+  // La secuencia ocupa toda la ventana y termina con su propio botón de agendar
+  const estrella = document.querySelector(".js-estrella");
+  if (estrella) new IntersectionObserver((es) => { enEstrella = es.at(-1).isIntersecting; ver(); }, { rootMargin: "-45% 0px -45% 0px" }).observe(estrella);
   new IntersectionObserver((es) => arriba.classList.toggle("se-ve", es.at(-1).isIntersecting), { rootMargin: "-50% 0px -50% 0px" }).observe(mitad);
 })();
 
-// ---------- Formulario "Cuéntame tu reto" ----------
-// Con clave de Web3Forms envía sin salir de la página. Sin clave, o si el envío falla, lo escrito se puede mandar por WhatsApp.
-(() => {
-  const form = document.querySelector(".js-reto");
-  if (!form) return;
-  const { servicio, access_key: clave } = form.elements;
-  const boton = form.querySelector("[type=submit]"), estado = form.querySelector(".js-reto-estado");
-  const campos = [...form.querySelectorAll("[data-error]")];
-  const rotulo = boton.textContent;
-
-  // El error que se ve y el que se lee en voz alta aparecen a la vez, cuando la persona ya pasó por el campo
-  const ayudas = new Map(campos.map((c) => [c, c.getAttribute("aria-describedby")]));
-  const revisar = (c) => {
-    const mal = c.matches(":user-invalid");
-    c.setAttribute("aria-invalid", String(mal));
-    const ids = [ayudas.get(c), mal && c.dataset.error].filter(Boolean).join(" ");
-    ids ? c.setAttribute("aria-describedby", ids) : c.removeAttribute("aria-describedby");
-  };
-  campos.forEach((c) => {
-    revisar(c);
-    for (const tipo of ["input", "change", "blur"]) c.addEventListener(tipo, () => revisar(c));
-  });
-  // Al enviar con errores: en vez del globo del navegador, el foco va al primer campo por corregir
-  form.addEventListener("invalid", (e) => {
-    e.preventDefault();
-    if (e.target !== campos.find((c) => !c.validity.valid)) return;
-    e.target.focus();
-    requestAnimationFrame(() => campos.forEach(revisar));
-  }, true);
-
-  // "Quiero esto" y los enlaces con ?servicio= llegan con la opción ya elegida
-  const elegir = (id) => { if (id && [...servicio.options].some((o) => o.value === id)) { servicio.value = id; revisar(servicio); } };
-  elegir(new URLSearchParams(location.search).get("servicio"));
-  document.querySelectorAll(".js-quiero").forEach((a) => a.addEventListener("click", (e) => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    listo(false);
-    elegir(a.dataset.servicio);
-    history.pushState(null, "", a.href);
-    form.scrollIntoView();
-    form.querySelector("#reto-titulo").focus({ preventScroll: true });
-  }));
-
-  form.addEventListener("input", () => medir("form_start", {}), { once: true });
-
-  const crear = (tag, texto, extra = {}) => Object.assign(document.createElement(tag), { textContent: texto }, extra);
-  const listo = (si) => { form.classList.toggle("reto--listo", si); if (!si) estado.replaceChildren(); };
-  const porWhatsapp = (d) => {
-    const filas = [["Empresa", d.empresa], ["Cargo", d.cargo], ["Necesito", d.servicio], ["Contacto", d.contacto]];
-    const texto = [`Hola, Kenneth. Soy ${d.nombre}.`, ...filas.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`), "", d.mensaje].join("\n");
-    return `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(texto)}`;
-  };
-
-  let enviando = false;
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const datos = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
-    if (enviando || datos.botcheck) return;
-    const id = datos.servicio;
-    datos.servicio = servicio.selectedOptions[0].textContent;
-    listo(false);
-
-    if (!clave) {
-      medir("form_submit", { servicio: id, medio: "whatsapp" });
-      const url = porWhatsapp(datos), ventana = window.open(url, "_blank");
-      if (ventana) ventana.opener = null; else location.href = url;
-      estado.replaceChildren(crear("p", "Abrí WhatsApp con tu mensaje. Falta que lo envíes desde ahí."));
-      return;
-    }
-
-    enviando = true;
-    boton.setAttribute("aria-disabled", "true");
-    boton.textContent = "Enviando…";
-    try {
-      // Con un correo como contacto, responder el aviso le escribe directo a la persona
-      const cuerpo = { ...datos, ...(datos.contacto.includes("@") && { email: datos.contacto }) };
-      const r = await fetch(form.action, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(cuerpo),
-        signal: AbortSignal.timeout(15000),
-      });
-      if (!r.ok || !(await r.json()).success) throw new Error(r.status);
-      medir("form_submit", { servicio: id, medio: "formulario" });
-      const otro = crear("button", "Enviar otro mensaje", { type: "button", className: "btn btn--linea btn--chico" });
-      otro.addEventListener("click", () => { listo(false); form.elements.nombre.focus(); });
-      const titulo = crear("p", `Recibí tu mensaje, ${datos.nombre}.`, { className: "reto__titular", tabIndex: -1 });
-      form.reset();
-      campos.forEach(revisar);
-      listo(true);
-      estado.replaceChildren(titulo, crear("p", `Te respondo a ${datos.contacto}. Si quieres adelantar, agenda los 30 minutos.`), otro);
-      titulo.focus();
-    } catch {
-      const p = crear("p", "No se pudo enviar y tu mensaje sigue aquí. Vuelve a intentarlo");
-      if (form.dataset.whatsapp) p.append(" o ", crear("a", "mándalo por WhatsApp", { href: porWhatsapp(datos), target: "_blank", rel: "noopener" }));
-      p.append(".");
-      p.className = "reto__fallo";
-      estado.replaceChildren(p);
-    } finally {
-      enviando = false;
-      boton.removeAttribute("aria-disabled");
-      boton.textContent = rotulo;
-    }
-  });
-})();
-
 // ---------- Movimiento automático ----------
-// Si la persona pide menos movimiento, nada arranca solo: todo se ve completo y los botones siguen funcionando.
-const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window);
+// Las animaciones están activas para todos. Quien no las quiera las pausa con un botón (.js-movimiento, en el pie y en la
+// secuencia de la hoja al tablero); la elección se recuerda y head.html la aplica antes de pintar. Pausadas, todo se ve completo.
+const quieto = () => document.documentElement.dataset.mov === "no" || !("IntersectionObserver" in window);
+(() => {
+  const botones = document.querySelectorAll(".js-movimiento");
+  const rotular = () => botones.forEach((b) => { b.textContent = quieto() ? b.dataset.activar : b.dataset.pausar; });
+  botones.forEach((b) => {
+    b.hidden = false;
+    b.addEventListener("click", () => {
+      const activar = quieto(), antes = b.getBoundingClientRect().top;
+      try { activar ? localStorage.removeItem("animaciones") : localStorage.setItem("animaciones", "no"); } catch {}
+      document.documentElement.dataset.mov = activar ? "si" : "no";
+      if (!activar) document.querySelectorAll(".is-repite").forEach((el) => { el.classList.remove("is-repite", "en-espera"); el.classList.add("ya-visto"); });
+      rotular();
+      document.dispatchEvent(new CustomEvent("movimiento", { detail: { activar } }));
+      // La página cambia de alto: el botón usado sigue en su sitio, y el de la secuencia lleva a su comienzo
+      const seccion = b.closest(".js-estrella");
+      if (seccion) seccion.scrollIntoView({ behavior: "instant" });
+      else scrollBy({ top: b.getBoundingClientRect().top - antes, behavior: "instant" });
+      b.focus({ preventScroll: true });
+    });
+  });
+  rotular();
+})();
 
 // Dibuja un gráfico desde cero con las animaciones de .is-repite. También lo usan el mouse y los botones.
 const relojes = new WeakMap();
@@ -227,66 +146,30 @@ const dibujar = (el) => {
 // Gráficos, pasos, línea de tiempo y mapa: cada uno se dibuja solo, una vez, al entrar en pantalla.
 // Mientras no llega su turno queda detenido en el primer cuadro (.en-espera), para que no se vea completo y luego salte.
 (() => {
-  if (quieto) return;
+  if (!("IntersectionObserver" in window)) return;
   let primera = true;
   const ojo = new IntersectionObserver((entradas) => {
     for (const { target: el, isIntersecting } of entradas) {
       if (isIntersecting) {
         ojo.unobserve(el);
+        if (quieto()) continue;
         // El mapa de la portada ya arrancó con el CSS de la página si estaba a la vista al abrir
         // Si no (celular), se dibuja al entrar, con su contador a la par
         const total = el.closest(".js-comercios")?.querySelector(".js-total");
         if (!(primera && total)) [el, total].forEach((x) => x && dibujar(x));
-      } else if (primera) el.classList.add("is-repite", "en-espera");
+      } else if (primera && !quieto()) el.classList.add("is-repite", "en-espera");
     }
     primera = false;
   }, { threshold: 0.35 });
   document.querySelectorAll(".js-repite").forEach((el) => ojo.observe(el));
 })();
 
-// Los gráficos de servicios y el khipu se dibujan otra vez al pasar el mouse o tocarlos, también con movimiento reducido
+// Los gráficos de servicios y el khipu se dibujan otra vez al pasar el mouse o tocarlos, también con las animaciones pausadas
 document.querySelectorAll(".servicio.js-repite, .khipu__figura").forEach((el) => {
   const otra = () => { if (!el.classList.contains("is-repite")) dibujar(el); };
   el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") otra(); });
   el.addEventListener("click", (e) => { if (e.target.closest("svg")) otra(); });
 });
-
-// Cifras: cuentan una sola vez al aparecer. El número final ya está en el HTML y es el que se lee en voz alta.
-(() => {
-  if (quieto) return;
-  const DURACION = 1600;
-  const partida = new Map();
-  const preparar = (el) => {
-    const final = el.textContent;
-    const lectura = document.createElement("span");
-    lectura.className = "solo-lector";
-    lectura.textContent = final;
-    el.before(lectura);
-    el.setAttribute("aria-hidden", "true");
-    const desde = Number(el.dataset.desde ?? 0);
-    // Un año no lleva separador de miles
-    const escribir = (n) => (el.dataset.desde ? String(n) : String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0"));
-    partida.set(el, { final, desde, escribir, total: Number(final.replace(/\D/g, "")) });
-    el.textContent = escribir(desde);
-  };
-  const contar = (el) => {
-    const { final, desde, escribir, total } = partida.get(el);
-    const inicio = performance.now();
-    const paso = (ahora) => {
-      const p = Math.min(1, Math.max(0, (ahora - inicio) / DURACION));
-      el.textContent = p < 1 ? escribir(Math.round(desde + (total - desde) * (1 - (1 - p) ** 4))) : final;
-      if (p < 1) requestAnimationFrame(paso);
-    };
-    requestAnimationFrame(paso);
-  };
-  const ojo = new IntersectionObserver((entradas) => {
-    for (const e of entradas) {
-      if (!partida.has(e.target)) preparar(e.target);
-      if (e.isIntersecting) { ojo.unobserve(e.target); contar(e.target); }
-    }
-  }, { threshold: 0.6 });
-  document.querySelectorAll(".js-cuenta").forEach((el) => ojo.observe(el));
-})();
 
 // Mapa de comercios de la portada: nota de cada departamento con mouse, toque o teclado, y botón para repetir la entrada
 (() => {
@@ -394,16 +277,16 @@ document.querySelectorAll(".js-sismos").forEach((seccion) => {
   ojo.observe(seccion);
 });
 
-// Videos de los casos: arrancan solos con la mitad a la vista y se pausan al salir, salvo que la persona
-// pida menos movimiento o ahorro de datos. Si los pausa con su botón, no vuelven a arrancar solos.
+// Videos de los casos: arrancan solos con la mitad a la vista y se pausan al salir, salvo con las
+// animaciones pausadas o con ahorro de datos. Si los pausa con su botón, no vuelven a arrancar solos.
 (() => {
-  const detenidos = quieto || Boolean(navigator.connection?.saveData);
+  const ahorro = Boolean(navigator.connection?.saveData);
   document.querySelectorAll(".js-video").forEach((video) => {
     const boton = video.parentElement.querySelector(".js-video-toggle");
-    let manual = detenidos;
+    let manual = quieto() || ahorro, visto = false;
     const rotular = () => {
       boton.classList.toggle("esta-andando", !video.paused);
-      boton.setAttribute("aria-label", `${video.paused ? "Reproducir" : "Pausar"} video: ${boton.dataset.titulo}`);
+      boton.setAttribute("aria-label", `${video.paused ? boton.dataset.reproducir : boton.dataset.pausar}: ${boton.dataset.titulo}`);
     };
     const andar = () => video.play()?.catch(rotular);
     video.addEventListener("play", rotular);
@@ -412,10 +295,15 @@ document.querySelectorAll(".js-sismos").forEach((seccion) => {
       manual = !video.paused;
       manual ? video.pause() : andar();
     });
+    document.addEventListener("movimiento", ({ detail: { activar } }) => {
+      manual = !activar || ahorro;
+      if (!activar) video.pause();
+      else if (visto && !manual) andar();
+    });
     rotular();
     if (!("IntersectionObserver" in window)) return;
     new IntersectionObserver((entradas) => {
-      const visto = entradas.at(-1).intersectionRatio >= 0.5;
+      visto = entradas.at(-1).intersectionRatio >= 0.5;
       if (visto && !manual) andar();
       else if (!visto && !video.paused) video.pause();
     }, { threshold: [0, 0.5] }).observe(video);

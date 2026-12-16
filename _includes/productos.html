@@ -1,0 +1,15 @@
+{%- comment -%} Franja de productos propios, de _data/productos.yml. Khipu va aparte porque está en desarrollo. {%- endcomment -%}
+<section class="seccion seccion--corta" id="productos" aria-labelledby="productos-titulo">
+  <div class="wrap">
+    <h2 id="productos-titulo">{{ tx.productos.titulo }}</h2>
+    <ul class="productos">
+      {%- for p in site.data.productos %}
+      <li class="producto">
+        <h3><img{% if p.logo_claro %} class="logo--claro"{% endif %} src="{{ p.logo | relative_url }}" alt="" width="40" height="40" loading="lazy" decoding="async"><a href="{{ p.url }}">{{ p.nombre }}{% include externo.html %}</a></h3>
+        <p>{{ p[idioma] }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="khipu-linea"><svg viewBox="0 0 56 56" aria-hidden="true" focusable="false"><path d="M14 10v36M28 10v40M42 10v32"/><path class="khipu-linea__nudo" d="M14 22h0M14 29h0M28 20h0M28 27h0M28 34h0M42 25h0"/><path class="khipu-linea__cuerda" d="M5 10q12-5 23 0t23 0"/></svg><a href="{{ '/khipu/' | relative_url }}">{{ tx.productos.khipu }}</a></p>
+  </div>
+</section>

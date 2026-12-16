@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang }}">
+{%- assign idioma = page.lang | default: site.lang -%}
+{%- assign tx = site.data.textos[idioma] %}
+<html lang="{{ idioma }}">
 <head>
 {% include head.html %}
 </head>
@@ -9,11 +11,14 @@
 {{ content }}
 </main>
 {% include footer.html %}
-<aside aria-label="Accesos rápidos">
-{% include whatsapp.html %}
+<aside aria-label="{{ tx.accesos }}">
+{% if site.asistente and site.asistente_url %}{% include asistente.html %}{% else %}{% include whatsapp.html %}{% endif %}
 {% include flotantes.html %}
 </aside>
 {%- comment %} El número cambia en cada publicación: así nadie ve la página nueva con los estilos viejos. {% endcomment %}
 <script src="{{ '/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- if page.url == "/" or page.url == "/en/" %}
+<script src="{{ '/inicio.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- endif %}
 </body>
 </html>

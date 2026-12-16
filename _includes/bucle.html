@@ -4,14 +4,16 @@
   y no respeta a quien pide menos movimiento, que aquí ve la imagen fija y el botón.
 {%- endcomment -%}
 {%- assign c = include.caso -%}
-{%- assign tema = c.bucle_titulo | default: c.title -%}
+{%- assign ci = c.inicio[idioma] -%}
+{%- assign tema = ci.bucle_titulo | default: c.bucle_titulo | default: c.title -%}
+{%- assign btx = site.data.textos[idioma] | default: site.data.textos.es -%}
 {%- if c.bucle -%}
 {%- assign cartel = c.bucle | replace: ".mp4", "-960.webp" -%}
 <div class="bucle">
-  <video class="js-video" muted loop playsinline preload="none" loading="lazy" width="960" height="540" poster="{{ cartel | relative_url }}" aria-label="{{ c.bucle_descripcion | escape }}">
+  <video class="js-video" muted loop playsinline preload="none" loading="lazy" width="960" height="540" poster="{{ cartel | relative_url }}" aria-label="{{ ci.bucle_descripcion | default: c.bucle_descripcion | escape }}">
     <source src="{{ c.bucle | relative_url }}" type="video/mp4">
   </video>
-  <button class="bucle__boton js-video-toggle" type="button" data-titulo="{{ tema | escape }}" aria-label="Reproducir video: {{ tema | escape }}">
+  <button class="bucle__boton js-video-toggle" type="button" data-titulo="{{ tema | escape }}" data-pausar="{{ btx.casos.pausar }}" data-reproducir="{{ btx.casos.reproducir }}" aria-label="{{ btx.casos.reproducir }}: {{ tema | escape }}">
     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="ico-play" d="M4 2.5v11l9-5.5z"/><path class="ico-pausa" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>
   </button>
 </div>

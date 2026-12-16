@@ -1,0 +1,134 @@
+{
+  "es": {
+    "titulo": "¿Cuántas horas se te van en reportes?",
+    "entrada": "Cinco preguntas de un clic. No te pido nombre ni correo.",
+    "sin": "Agendar 30 minutos sin diagnóstico",
+    "paso": "Pregunta {n} de {total}",
+    "atras": "Atrás",
+    "preguntas": [
+      { "id": "horas", "corta": "Horas por semana", "texto": "¿Cuántas horas a la semana arma tu equipo los reportes, sumando a todos?",
+        "opciones": [
+          { "texto": "Menos de 3", "puntos": 3, "hasta": 3 },
+          { "texto": "De 3 a 10", "puntos": 2, "desde": 3, "hasta": 10 },
+          { "texto": "De 11 a 20", "puntos": 1, "desde": 11, "hasta": 20 },
+          { "texto": "Más de 20", "puntos": 0, "desde": 20 }
+        ] },
+      { "id": "fuentes", "corta": "Fuentes", "texto": "¿De cuántas fuentes salen los datos? Cuenta el ERP, SAP, Excel y otras.",
+        "opciones": [ { "texto": "Una" }, { "texto": "2 o 3" }, { "texto": "De 4 a 6" }, { "texto": "Más de 6" } ] },
+      { "id": "actualizacion", "corta": "Actualización", "texto": "¿Cada cuánto se actualizan tus indicadores?",
+        "opciones": [
+          { "texto": "Cada mes o cuando alguien los pide", "puntos": 0 },
+          { "texto": "Cada semana", "puntos": 1 },
+          { "texto": "Cada día", "puntos": 2 },
+          { "texto": "Solos, varias veces al día", "puntos": 3 }
+        ] },
+      { "id": "numeros", "corta": "Mismos números", "texto": "¿Tus áreas usan los mismos números?",
+        "opciones": [
+          { "texto": "No, cada una tiene los suyos", "puntos": 0, "tope": 2 },
+          { "texto": "Coinciden después de conciliar", "puntos": 1 },
+          { "texto": "Casi siempre", "puntos": 2 },
+          { "texto": "Sí, salen de la misma fuente", "puntos": 3 }
+        ] },
+      { "id": "sector", "corta": "Sector", "texto": "¿En qué sector estás y cuántas personas usan los reportes?",
+        "opciones": [
+          { "texto": "Minería", "sector": "mineria" }, { "texto": "FMCG", "sector": "fmcg" }, { "texto": "Retail", "sector": "retail" }, { "texto": "Distribución", "sector": "distribucion" }, { "texto": "Otro" }
+        ],
+        "corta2": "Personas que los usan",
+        "opciones2": [ { "texto": "Hasta 10" }, { "texto": "De 11 a 50" }, { "texto": "Más de 50" } ] }
+    ],
+    "resultado": {
+      "titulo": "Tu diagnóstico",
+      "cambiar": "Cambiar mis respuestas",
+      "horas": "Horas al mes armando reportes",
+      "menos": "menos de {b} h",
+      "rango": "{a} a {b} h",
+      "mas": "más de {a} h",
+      "formula": "{horas} horas por semana × 52 ÷ 12",
+      "puntos": "Cada punto es una hora. Es el tiempo que declaraste, no una medición.",
+      "nivel": "Nivel {n} de 4",
+      "calculo": "Cómo se calcula",
+      "calculo_texto": "Sumaste {p} de 9 puntos: hasta 3 por las horas, 3 por la actualización y 3 por usar los mismos números. Si cada área tiene los suyos, el nivel no pasa de 2. Es una escala mía, orientativa.",
+      "primero": "Lo primero que haría yo",
+      "agendar": "Ver horarios y agendar",
+      "whatsapp": "Enviar mi diagnóstico por WhatsApp",
+      "agenda": "Agenda de 30 minutos con Kenneth Guerra",
+      "hora": "Atiendo en horario de Lima, Perú (UTC−5).",
+      "nueva": "Abrir la agenda en otra pestaña",
+      "mensaje": "Hola, Kenneth. Hice el diagnóstico de tu página.",
+      "interes": "Me interesa",
+      "horasmes": "Horas al mes"
+    },
+    "niveles": [
+      { "hasta": 2, "nombre": "A mano", "que": "Cada reporte se arma desde cero.", "primero": "Elegiría el reporte que más horas consume y lo conectaría a su fuente." },
+      { "hasta": 5, "nombre": "Por partes", "que": "Hay reportes estables, pero los números se discuten.", "primero": "Acordaría con tus áreas los cinco indicadores que más usan, con una sola fórmula para cada uno." },
+      { "hasta": 7, "nombre": "Conectado", "que": "Los datos comparten modelo, pero todavía hay trabajo manual.", "primero": "Programaría la actualización y pondría un aviso para cuando falle una fuente." },
+      { "hasta": 9, "nombre": "Al día", "que": "Los tableros se actualizan solos y todos miran lo mismo.", "primero": "Buscaría la siguiente decisión importante que todavía se toma sin datos." }
+    ]
+  },
+  "en": {
+    "titulo": "How many hours do your reports eat up?",
+    "entrada": "Five one-click questions. No name or email needed.",
+    "sin": "Skip this and book 30 minutes",
+    "paso": "Question {n} of {total}",
+    "atras": "Back",
+    "preguntas": [
+      { "id": "horas", "corta": "Hours per week", "texto": "How many hours a week does your whole team spend building reports?",
+        "opciones": [
+          { "texto": "Under 3", "puntos": 3, "hasta": 3 },
+          { "texto": "3 to 10", "puntos": 2, "desde": 3, "hasta": 10 },
+          { "texto": "11 to 20", "puntos": 1, "desde": 11, "hasta": 20 },
+          { "texto": "Over 20", "puntos": 0, "desde": 20 }
+        ] },
+      { "id": "fuentes", "corta": "Sources", "texto": "How many sources does the data come from? Count your ERP, SAP, Excel and others.",
+        "opciones": [ { "texto": "One" }, { "texto": "2 or 3" }, { "texto": "4 to 6" }, { "texto": "Over 6" } ] },
+      { "id": "actualizacion", "corta": "Updates", "texto": "How often are your metrics updated?",
+        "opciones": [
+          { "texto": "Monthly or on request", "puntos": 0 },
+          { "texto": "Weekly", "puntos": 1 },
+          { "texto": "Daily", "puntos": 2 },
+          { "texto": "Automatically, several times a day", "puntos": 3 }
+        ] },
+      { "id": "numeros", "corta": "Same numbers", "texto": "Do your teams work from the same numbers?",
+        "opciones": [
+          { "texto": "No, each has its own", "puntos": 0, "tope": 2 },
+          { "texto": "They match after reconciling", "puntos": 1 },
+          { "texto": "Nearly always", "puntos": 2 },
+          { "texto": "Yes, from a single source", "puntos": 3 }
+        ] },
+      { "id": "sector", "corta": "Industry", "texto": "What’s your industry, and how many people use the reports?",
+        "opciones": [
+          { "texto": "Mining", "sector": "mineria" }, { "texto": "FMCG", "sector": "fmcg" }, { "texto": "Retail", "sector": "retail" }, { "texto": "Distribution", "sector": "distribucion" }, { "texto": "Other" }
+        ],
+        "corta2": "People using them",
+        "opciones2": [ { "texto": "Up to 10" }, { "texto": "11 to 50" }, { "texto": "Over 50" } ] }
+    ],
+    "resultado": {
+      "titulo": "Your results",
+      "cambiar": "Change my answers",
+      "horas": "Hours a month spent building reports",
+      "menos": "under {b} h",
+      "rango": "{a} to {b} h",
+      "mas": "over {a} h",
+      "formula": "{horas} hours per week × 52 ÷ 12",
+      "puntos": "Each dot is an hour. It’s the time you reported, not a measurement.",
+      "nivel": "Level {n} of 4",
+      "calculo": "How it’s calculated",
+      "calculo_texto": "You scored {p} out of 9: up to 3 for hours, 3 for updates and 3 for sharing the same numbers. If each team has its own numbers, the level is capped at 2. It’s my own scale, meant as a guide.",
+      "primero": "What I’d do first",
+      "agendar": "See times and book",
+      "whatsapp": "Send my results on WhatsApp",
+      "agenda": "Book 30 minutes with Kenneth Guerra",
+      "hora": "I work on Lima time, Peru (UTC−5).",
+      "nueva": "Open the calendar in a new tab",
+      "mensaje": "Hi Kenneth, I did the check-up on your website.",
+      "interes": "I’m interested in",
+      "horasmes": "Hours a month"
+    },
+    "niveles": [
+      { "hasta": 2, "nombre": "By hand", "que": "Every report is built from scratch.", "primero": "I’d pick the report that takes the most hours and connect it to its source." },
+      { "hasta": 5, "nombre": "Piecemeal", "que": "Some reports are stable, but people argue over the numbers.", "primero": "I’d agree with your teams on the five metrics they use most, with one formula for each." },
+      { "hasta": 7, "nombre": "Connected", "que": "The data shares a model, but some manual work remains.", "primero": "I’d schedule the refresh and add an alert for when a source fails." },
+      { "hasta": 9, "nombre": "Up to date", "que": "Dashboards refresh themselves and everyone sees the same thing.", "primero": "I’d look for the next big decision still being made without data." }
+    ]
+  }
+}

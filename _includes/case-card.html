@@ -1,27 +1,23 @@
 {%- comment -%}
   Tarjeta de un caso: video corto (o el mapa de sismos, con mapa_sismos: true) y la historia en tres partes. Parámetro: caso.
-  Sin "impacto", la última parte se llama "Comprobación" y muestra "prueba". Con "impacto" pasa a llamarse "Resultado".
+  Los textos salen de "inicio" en la cabecera del caso, por idioma. Sin "impacto", la última parte se llama "Comprobación" y muestra "prueba". Con "impacto" pasa a llamarse "Resultado".
 {%- endcomment -%}
 {%- assign c = include.caso -%}
-<article class="caso">
-  <div class="caso__medio">{% if c.mapa_sismos %}{% include panel-sismos.html %}{% else %}{% include bucle.html caso=c %}{% endif %}</div>
+{%- assign ci = c.inicio[idioma] -%}
+<article class="caso" data-sector="{{ c.sector | escape }}">
+  <div class="caso__medio">{% if c.mapa_sismos and idioma == "es" %}{% include panel-sismos.html %}{% else %}{% include bucle.html caso=c %}{% endif %}</div>
   <div class="caso__texto">
-    <h3>{{ c.title }}</h3>
-    <p class="caso__sector">{{ c.sector }}</p>
+    <h3>{{ ci.titulo | default: c.title }}</h3>
     <dl class="historia">
-      <div><dt>Problema</dt><dd>{{ c.problema | default: c.resumen }}</dd></div>
-      {%- if c.construi %}
-      <div><dt>Qué construí</dt><dd>{{ c.construi }}</dd></div>
-      {%- endif %}
-      <div class="historia__fin"><dt>{% if c.impacto %}Resultado{% else %}Comprobación{% endif %}</dt><dd>
-        {%- if c.impacto %}
-        <p class="impacto">{{ c.impacto }}</p>
+      <div><dt>{{ tx.casos.problema }}</dt><dd>{{ ci.problema | default: c.problema }}</dd></div>
+      <div><dt>{{ tx.casos.construi }}</dt><dd>{{ ci.construi | default: c.construi }}</dd></div>
+      <div class="historia__fin"><dt>{% if ci.impacto %}{{ tx.casos.impacto }}{% else %}{{ tx.casos.prueba }}{% endif %}</dt><dd>
+        {%- if ci.impacto %}
+        <p class="impacto">{{ ci.impacto }}</p>
         {%- endif %}
-        {%- if c.prueba %}
-        <p{% if c.impacto %} class="prueba"{% endif %}>{{ c.prueba }}</p>
-        {%- endif %}
+        <p{% if ci.impacto %} class="prueba"{% endif %}>{{ ci.prueba | default: c.prueba }}</p>
       </dd></div>
     </dl>
-    <a class="btn btn--linea" href="{{ c.url | relative_url }}" aria-label="Ver el caso: {{ c.title | escape }}" data-evento="abrir_caso" data-caso="{{ c.title | escape }}">Ver el caso</a>
+    <a class="btn btn--linea" href="{{ c.url | relative_url }}" aria-label="{{ tx.casos.ver }}: {{ ci.titulo | default: c.title | escape }}" data-evento="abrir_caso" data-caso="{{ c.title | escape }}">{{ tx.casos.ver }}</a>
   </div>
 </article>

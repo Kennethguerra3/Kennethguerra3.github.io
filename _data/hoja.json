@@ -1,0 +1,38 @@
+{
+  "es": {
+    "archivos": ["ventas_marzo.xlsx", "final_v3_ahora_sí.xlsx", "copia de final (2).xlsx"],
+    "columnas": ["Fecha", "ZONA", "producto", "Venta S/"],
+    "nota": "¿ya está esto?",
+    "total": "TOTAL",
+    "filas": [
+      ["3/3", "NORTE", "Agua", "1250", "1 250"], ["03-mar", "sur", "agua 625", "S/ 980", "980"], ["3.3.26", "Este", "Jugo", "640,00", "640"],
+      ["10-mar", "norte", "AGUA", "1.310", "1 310"], ["10/3", "SUR", "Jugo 1L", "1040", "1 040"], ["10/03/26", "E", "jugo", "S/.610", "610"],
+      ["17/3", "Nte.", "Agua", "1180 ", "1 180"], ["17.03", "Zona Sur", "Jugo", "1,125", "1 125"], ["sem 3", "este", "agua", "#¡REF!", "720"],
+      ["24/3", "Norte ", "Jugo", "1420", "1 420"], ["mar 24", "Sur", "AGUA 625", "1 090", "1 090"], ["24-03", "ESTE", "Agua", "775.0", "775"]
+    ],
+    "error": "#¡REF!",
+    "tablas": { "ventas": "Ventas", "calendario": "Calendario", "zona": "Zona", "producto": "Producto" },
+    "semanas": ["Semana 1", "Semana 2", "Semana 3", "Semana 4"],
+    "zonas": ["Norte", "Sur", "Este"],
+    "productos": ["Agua 625 ml", "Jugo 1 L"],
+    "kpis": [["Ventas del mes", "S/ 12 140"], ["La zona Norte aporta", "42,5 %"], ["Semana 4 frente a la 3", "+8,6 %"]]
+  },
+  "en": {
+    "archivos": ["sales_march.xlsx", "final_v3_this_one.xlsx", "copy of final (2).xlsx"],
+    "columnas": ["Date", "REGION", "product", "Sales S/"],
+    "nota": "is this done??",
+    "total": "TOTAL",
+    "filas": [
+      ["3/3", "NORTH", "Water", "1250", "1,250"], ["03-Mar", "south", "water 625", "S/ 980", "980"], ["3.3.26", "East", "Juice", "640,00", "640"],
+      ["10-Mar", "north", "WATER", "1.310", "1,310"], ["10/3", "SOUTH", "Juice 1L", "1040", "1,040"], ["10/03/26", "E", "juice", "S/.610", "610"],
+      ["17/3", "Nth.", "Water", "1180 ", "1,180"], ["17.03", "Reg. South", "Juice", "1,125", "1,125"], ["wk 3", "east", "water", "#REF!", "720"],
+      ["24/3", "North ", "Juice", "1420", "1,420"], ["Mar 24", "South", "WATER 625", "1 090", "1,090"], ["24-03", "EAST", "Water", "775.0", "775"]
+    ],
+    "error": "#REF!",
+    "tablas": { "ventas": "Sales", "calendario": "Calendar", "zona": "Region", "producto": "Product" },
+    "semanas": ["Week 1", "Week 2", "Week 3", "Week 4"],
+    "zonas": ["North", "South", "East"],
+    "productos": ["Water 625 ml", "Juice 1 L"],
+    "kpis": [["Sales this month", "S/ 12,140"], ["The North brings in", "42.5%"], ["Week 4 vs. week 3", "+8.6%"]]
+  }
+}

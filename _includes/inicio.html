@@ -1,0 +1,54 @@
+{%- comment -%}
+  El inicio, en español (/) y en inglés (/en/). Los textos salen de _data/textos.yml según "lang" de la página.
+  Orden: portada por sector, del desorden al tablero, casos, servicios, formatos, productos, quién está detrás y diagnóstico.
+{%- endcomment -%}
+{%- assign idioma = page.lang | default: site.lang -%}
+{%- assign tx = site.data.textos[idioma] -%}
+{%- assign sectores = site.data.sectores[idioma] -%}
+{%- assign general = sectores.lista[0] -%}
+{%- assign casos = site.casos | sort: "orden" -%}
+
+<section class="portada" id="inicio" aria-labelledby="titular">
+  <div class="wrap portada__cuerpo">
+    <div class="portada__texto">
+      <h1 id="titular">{{ tx.portada.titulo }}</h1>
+      <p class="entrada js-entrada">{{ general.entrada }}</p>
+      <div class="acciones">
+        <a class="btn" href="{{ site.agenda }}" data-evento="click_agendar" data-lugar="portada">{{ tx.agendar }}</a>
+        <a class="btn btn--linea js-diagnosticar" href="#diagnostico">{{ general.boton }}</a>
+      </div>
+      <p class="portada__prueba">{{ tx.portada.prueba }}</p>
+    </div>
+    {% include sectores.html %}
+  </div>
+</section>
+
+{% if idioma == "es" %}{% include clientes.html %}{% endif %}
+
+{% include estrella.html %}
+
+<section class="seccion" id="casos" aria-labelledby="casos-titulo">
+  <div class="wrap">
+    <h2 id="casos-titulo">{{ tx.casos.titulo }}</h2>
+    <p class="entrada">{{ tx.casos.entrada }}</p>
+    <div class="casos js-casos">
+      {%- for c in casos limit: 6 %}
+      {% include case-card.html caso=c %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{% if idioma == "es" %}{% include testimonios.html %}{% endif %}
+
+{% include servicios.html %}
+
+{% include formatos.html %}
+
+{% include productos.html %}
+
+{% include sobre-mi.html %}
+
+{% if idioma == "es" %}{% include preguntas.html %}{% endif %}
+
+{% include diagnostico.html %}

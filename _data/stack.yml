@@ -1,5 +1,6 @@
 # Herramientas por categoría. "logo" es el id del símbolo en media/stack.svg; sin logo sale solo el nombre.
 - categoria: BI y analítica
+  en: BI and analytics
   items:
     - {nombre: Power BI, logo: powerbi}
     - {nombre: DAX}
@@ -8,6 +9,7 @@
     - {nombre: Python, logo: python}
     - {nombre: Pandas, logo: pandas}
 - categoria: Datos
+  en: Data
   items:
     - {nombre: SAP HANA, logo: sap}
     - {nombre: SQL Server, logo: sqlserver}
@@ -16,6 +18,7 @@
     - {nombre: MongoDB, logo: mongodb}
     - {nombre: ETL y ELT}
 - categoria: Territorio
+  en: Mapping
   items:
     - {nombre: QGIS, logo: qgis}
     - {nombre: ArcGIS, logo: arcgis}
@@ -30,11 +33,13 @@
     - {nombre: three.js, logo: threejs}
     - {nombre: Tailwind, logo: tailwind}
 - categoria: Infraestructura
+  en: Infrastructure
   items:
     - {nombre: Docker, logo: docker}
     - {nombre: Railway, logo: railway}
     - {nombre: Tailscale}
 - categoria: Automatización
+  en: Automation
   items:
     - {nombre: Power Automate, logo: powerautomate}
     - {nombre: n8n}

@@ -11,7 +11,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <script>
-// Aplica el tema elegido antes de pintar, para que no parpadee. El resto está en main.js.
+// Aplica el tema elegido antes de pintar, para que no parpadee, y activa las animaciones salvo que la persona las haya pausado. El resto está en main.js.
+document.documentElement.dataset.mov = "si";
+try { if (localStorage.getItem("animaciones") === "no") document.documentElement.dataset.mov = "no"; } catch {}
 try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("tema") ?? "light dark"; } catch {}
 </script>
 <title>{{ titulo }}</title>
@@ -23,6 +25,11 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
 <meta name="robots" content="noindex">
 {%- else %}
 <link rel="canonical" href="{{ page.url | absolute_url }}">
+{%- if page.url == "/" or page.url == "/en/" %}
+<link rel="alternate" hreflang="es" href="{{ '/' | absolute_url }}">
+<link rel="alternate" hreflang="en" href="{{ '/en/' | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
+{%- endif %}
 {%- endif %}
 {%- comment %} Si cambia el logo, sube el número de ?v=: los navegadores guardan estos íconos por mucho tiempo. {% endcomment %}
 <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=2" sizes="32x32">
@@ -42,7 +49,7 @@ plausible.init()
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:locale" content="es_PE">
+<meta property="og:locale" content="{% if page.lang == 'en' %}en_US{% else %}es_PE{% endif %}">
 <meta property="og:title" content="{{ titulo | escape }}">
 <meta property="og:description" content="{{ descripcion | strip_html | strip_newlines | escape }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
@@ -51,14 +58,9 @@ plausible.init()
 <meta name="twitter:title" content="{{ titulo | escape }}">
 <meta name="twitter:description" content="{{ descripcion | strip_html | strip_newlines | escape }}">
 <meta name="twitter:image" content="{{ imagen }}">
-{%- if page.url == "/" %}
+{%- if page.url == "/" or page.url == "/en/" %}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo de {{ site.title }}, una K de puntos con un pin de mapa, junto al titular: Tu operación ya tiene los datos. Yo hago que se entiendan de un vistazo.">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"Person","@id":"{{ '/' | absolute_url }}#persona","name":"{{ site.title }}","url":"{{ '/' | absolute_url }}","jobTitle":"Analista de Business Intelligence","knowsAbout":["Power BI","DAX","Modelado de datos","Analítica comercial","Inteligencia territorial"],"address":{"@type":"PostalAddress","addressLocality":"Lima","addressCountry":"PE"},"sameAs":["{{ site.linkedin }}","https://github.com/Kennethguerra3"]},
-{"@type":"ProfessionalService","@id":"{{ '/' | absolute_url }}#servicio","name":"{{ site.title }}, consultoría en Power BI","url":"{{ '/' | absolute_url }}","logo":{"@type":"ImageObject","url":"{{ '/icon-512.png' | absolute_url }}","width":512,"height":512},"image":"{{ '/media/og.png' | absolute_url }}","description":{{ site.description | jsonify }},"address":{"@type":"PostalAddress","addressLocality":"Lima","addressCountry":"PE"},"areaServed":{"@type":"Country","name":"Perú"},"founder":{"@id":"{{ '/' | absolute_url }}#persona"},"potentialAction":{"@type":"ReserveAction","name":"Agendar 30 minutos","target":"{{ site.agenda }}"}}
-]}
-</script>
+<meta property="og:image:alt" content="Logo de {{ site.title }}, una K de puntos con un pin de mapa, junto al titular: {{ site.data.textos.es.portada.titulo }}">
+{% include datos-buscadores.html %}
 {%- endif %}

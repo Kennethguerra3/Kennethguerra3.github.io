@@ -11,6 +11,18 @@ bucle_titulo: sismos del Perú desde 1960
 bucle_descripcion: Mapa 3D del Perú donde aparecen, año por año desde 1960, los sismos registrados. Se concentran a lo largo de la costa, junto a la fosa Perú-Chile.
 mapa_sismos: true
 escena3d: true
+inicio:
+  es:
+    problema: Sismos, lluvias, dengue y temperatura del mar, cada uno en una institución distinta.
+    construi: Un solo tablero sobre un mapa 3D, con la fuente y la fecha de cada dato.
+    prueba: Más de 25 900 sismos desde 1960 y cuatro actualizaciones programadas al día.
+  en:
+    titulo: Peru’s natural hazards in 3D
+    problema: Earthquakes, rainfall, dengue and sea temperature, each held by a different agency.
+    construi: One dashboard on a 3D map, with the source and date of every figure.
+    prueba: Over 25,900 earthquakes since 1960 and four scheduled refreshes a day.
+    bucle_titulo: earthquakes in Peru since 1960
+    bucle_descripcion: 3D map of Peru where recorded earthquakes appear year by year since 1960. They cluster along the coast, next to the Peru-Chile trench.
 herramientas: [Power BI, DAX, Power Query, Python, PostgreSQL, TypeScript, three.js]
 portada: /media/casos/riesgos-peru-3d/portada.jpg
 embed: "https://app.powerbi.com/view?r=eyJrIjoiZTdhZTY2ZWEtNzVjYy00YTQ3LTg3NjktZmQ0ZjRhYzUzMDBlIiwidCI6IjJhZTA0YzQ4LTVjMmQtNGU1Yy04YWFhLTNjZjU0ZGQ5NDIzOSIsImMiOjR9"

@@ -361,8 +361,9 @@
       matchMedia("(prefers-color-scheme: dark)").addEventListener("change", colores);
 
       // Se reproduce sola una vez, de 1960 a 2026, con la mitad del mapa a la vista. Al salir se pausa y al volver sigue.
-      // Con movimiento reducido espera a que la persona pulse el botón.
-      espera = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // Con las animaciones pausadas espera a que la persona pulse el botón.
+      espera = document.documentElement.dataset.mov !== "no";
+      document.addEventListener("movimiento", ({ detail: { activar } }) => { if (!activar) { espera = false; if (andando) pausar(); } });
       let primera = true;
       new IntersectionObserver((entradas) => {
         const visto = entradas.at(-1).intersectionRatio >= 0.5;

@@ -1,25 +1,13 @@
 {%- comment -%}
-  Cierre de cada página: agendar 30 minutos o, con menos compromiso, escribir el reto. Parámetros: titulo, texto.
+  Cierre de los casos y de Khipu: agendar 30 minutos o hacer el diagnóstico del inicio. Parámetros: titulo, texto.
 {%- endcomment -%}
 <section class="cierre marca seccion" id="contacto" aria-labelledby="contacto-titulo">
-  <div class="wrap cierre__cuerpo">
-    <div class="cierre__agenda">
-      <h2 id="contacto-titulo">{{ include.titulo }}</h2>
-      <p class="entrada">{{ include.texto }}</p>
-      <div class="acciones">
-        <a class="btn" href="{{ site.agenda }}" data-evento="click_agendar" data-lugar="contacto">Agendar 30 minutos</a>
-        <a class="btn btn--linea" href="{{ site.linkedin }}">LinkedIn</a>
-      </div>
-      <div class="regla">
-        <p class="regla__titulo">Qué vemos en esos 30 minutos</p>
-        <ol>
-          <li>Qué decisión quieres tomar</li>
-          <li>Con qué datos cuentas hoy</li>
-          <li>Si puedo ayudarte y cómo</li>
-        </ol>
-        <div class="regla__marcas" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30 min</span></div>
-      </div>
+  <div class="wrap">
+    <h2 id="contacto-titulo">{{ include.titulo }}</h2>
+    <p class="entrada">{{ include.texto }}</p>
+    <div class="acciones">
+      <a class="btn" href="{{ site.agenda }}" data-evento="click_agendar" data-lugar="contacto">Agendar 30 minutos</a>
+      <a class="btn btn--linea" href="{{ '/#diagnostico' | relative_url }}">Diagnosticar mis reportes</a>
     </div>
-    {% include formulario.html %}
   </div>
 </section>

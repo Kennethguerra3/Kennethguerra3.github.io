@@ -6,15 +6,15 @@
 {%- assign m = site.data.comercios -%}
 <figure class="lamina js-comercios">
   <div class="lectura lectura--comercios">
-    <p class="total"><span class="total__n js-total" data-dura="2600" style="--meta: {{ m.puntos }}" aria-hidden="true"></span><span class="solo-lector">230&nbsp;000</span> <span class="total__que">comercios geocodificados en&nbsp;el&nbsp;Perú</span></p>
+    <p class="total"><span class="total__n js-total" data-dura="2600" style='--meta: {{ m.puntos }}; --miles-fin: "{{ tx.mapa.miles }}"' aria-hidden="true"></span><span class="solo-lector">{{ tx.mapa.cifra }}</span> <span class="total__que">{{ tx.mapa.que }}</span></p>
     <button class="btn btn--linea btn--chico js-repetir" type="button" data-evento="play_mapa" data-mapa="comercios" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12a7 7 0 1 1 2 5M5 20v-4h4"/></svg>
-      Repetir
+      {{ tx.mapa.repetir }}
     </button>
   </div>
   <div class="mapa js-repite" data-dura="2600">
     {%- comment -%} Primero todos los contornos y encima los puntos: así ningún contorno tapa los del vecino {%- endcomment %}
-    <svg class="mapa-comercios" viewBox="-12 -6 568 792" style="--grosor: {{ m.grosor }}" role="img" aria-label="Mapa del Perú con {{ m.puntos }} puntos{% if m.real %} agrupados por departamento{% endif %}. Cada punto representa 1 000 comercios{% unless m.real %}; la ubicación es ilustrativa{% endunless %}">
+    <svg class="mapa-comercios" viewBox="-12 -6 568 792" style="--grosor: {{ m.grosor }}" role="img" aria-label="{% if m.real %}{{ tx.mapa.lectura_real }}{% else %}{{ tx.mapa.lectura }}{% endif %}">
       {%- for d in m.departamentos %}
       <path class="dep__forma" d="{{ d.forma }}"/>
       {%- endfor %}
@@ -22,8 +22,8 @@
       <g class="dep" style="--i:{{ forloop.index0 }}" data-x="{{ d.x }}" data-y="{{ d.y }}" data-nombre="{{ d.nombre }}" data-cantidad="{{ d.cantidad }}"><path class="dep__puntos" d="{{ d.puntos }}"/></g>
       {%- endfor %}
     </svg>
-    <div class="mapa__puntos js-puntos" role="toolbar" aria-label="Departamentos, de norte a sur. Recórrelos con las flechas"></div>
+    <div class="mapa__puntos js-puntos" role="toolbar" aria-label="{{ tx.mapa.teclado }}"></div>
     <div class="mapa__nota js-nota"{% if jekyll.environment == "development" and m.real != true %} data-falta="[CANTIDAD: falta el CSV por departamento]"{% endif %} hidden><strong></strong><span></span></div>
   </div>
-  <figcaption class="leyenda-punto">Cada punto representa 1&nbsp;000 comercios{% if m.real %}, agrupados por departamento.{% else %}. La ubicación es ilustrativa.{% endif %}</figcaption>
+  <figcaption class="leyenda-punto">{% if m.real %}{{ tx.mapa.nota_real }}{% else %}{{ tx.mapa.nota }}{% endif %}</figcaption>
 </figure>

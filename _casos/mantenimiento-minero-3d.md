@@ -9,6 +9,18 @@ construi: Un visual propio de Power BI que recorre en 3D la flota, la planta y l
 bucle: /media/casos/mantenimiento-minero-3d/bucle.mp4
 bucle_titulo: flota minera en 3D dentro de Power BI
 bucle_descripcion: La cámara recorre una flota de perforadoras y un cargador en 3D, se acerca a un equipo y se abre su ficha con la vida útil del componente.
+inicio:
+  es:
+    problema: El tablero tenía los indicadores, pero no mostraba cada equipo en su lugar ni en qué condición estaba.
+    construi: Un visual propio de Power BI que recorre en 3D la flota, la planta y las bombas, y simula qué equipo pasaría a crítico.
+    prueba: 150 componentes, 148 puntos de medición y 11 bombas comparados con el modelo, sin diferencias.
+  en:
+    titulo: Mine maintenance in 3D
+    problema: The dashboard had the metrics, but it didn’t show each machine in its place or what condition it was in.
+    construi: A custom Power BI visual that tours the fleet, the plant and the pumps in 3D, and simulates which machine would turn critical.
+    prueba: 150 components, 148 measuring points and 11 pumps checked against the model, with no differences.
+    bucle_titulo: mining fleet in 3D inside Power BI
+    bucle_descripcion: The camera moves along a 3D fleet of drill rigs and a loader, gets close to one machine and opens its card with the component’s remaining life.
 herramientas: [Power BI, DAX, JavaScript, TypeScript, three.js]
 portada: /media/casos/mantenimiento-minero-3d/portada.jpg
 video: /media/casos/mantenimiento-minero-3d/demo.mp4

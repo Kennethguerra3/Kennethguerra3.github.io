@@ -1,0 +1,37 @@
+{%- comment -%} Servicios, de _data/textos.yml. "Quiero esto" lleva al diagnóstico y deja anotado el servicio para el mensaje de WhatsApp. {%- endcomment -%}
+<section class="seccion seccion--2 servicios" id="servicios" aria-labelledby="servicios-titulo">
+  <h2 class="servicios__titulo" id="servicios-titulo">{{ tx.servicios.titulo }}</h2>
+  <ul class="wrap servicios__lista">
+    {%- for s in tx.servicios.lista %}
+    <li class="servicio js-repite">
+      <h3>{{ s.titulo }}</h3>
+      <p>{{ s.texto }}</p>
+      <svg class="micro" viewBox="0 0 320 110" aria-hidden="true" focusable="false">
+        {%- case s.dibujo %}
+        {%- when "barras" %}
+        <path class="eje" d="M10 84H310M10 78v12M60 81v6M110 81v6M160 78v12M210 81v6M260 81v6M310 78v12"/>
+        <g class="barras"><path d="M97.5 84V24"/><path d="M160 84V24"/><path d="M222.500 84V24"/><path d="M285 84V24"/></g>
+        {%- when "lineas" %}
+        <path class="eje" d="M10 100H310"/>
+        <path class="falta" d="M172 55 205 60 240 62 300 64 300 24 240 36 205 44z"/>
+        <path class="traza traza--2" pathLength="1" d="M10 50 45 42 80 46 115 40 150 50 172 55 205 60 240 62 300 64"/>
+        <path class="traza" pathLength="1" d="M10 78 45 72 80 74 115 64 150 60 172 55 205 44 240 36 300 24"/>
+        {%- when "zonas" %}
+        <path class="malla" d="M20 14h0M20 34h0M20 54h0M20 74h0M20 94h0M40 14h0M40 34h0M40 54h0M40 74h0M40 94h0M60 14h0M60 34h0M60 94h0M80 14h0M80 94h0M100 14h0M100 34h0M100 94h0M120 14h0M120 74h0M120 94h0M140 14h0M140 34h0M140 54h0M140 74h0M140 94h0M160 34h0M160 54h0M160 74h0M160 94h0M180 74h0M180 94h0M200 94h0M220 14h0M220 94h0M240 14h0M240 74h0M240 94h0M260 14h0M260 34h0M260 74h0M260 94h0M280 14h0M280 34h0M280 54h0M280 94h0M300 14h0M300 34h0M300 54h0M300 74h0M300 94h0"/>
+        <path class="zona" d="M60 54h0M60 74h0M80 34h0M80 54h0M80 74h0M100 54h0M100 74h0M120 34h0M120 54h0M160 14h0M180 14h0M180 34h0M180 54h0M200 14h0M200 34h0M200 54h0M200 74h0M220 34h0M220 54h0M220 74h0M240 34h0M240 54h0M260 54h0M280 74h0"/>
+        <path class="traza traza--ruta" pathLength="1" d="M60 74 80 54 120 34 180 34 200 54 220 74 260 54"/>
+        {%- when "bloques" %}
+        <path class="eje" d="M40 78 160 106 280 78 160 50z"/>
+        <g class="bloques">
+          <path d="M140 44 160 49 180 44 160 39z M140 44v19l20 5V49z M180 44v19l-20 5V49z"/>
+          <path d="M78 46 98 51 118 46 98 41z M78 46v31l20 5V51z M118 46v31l-20 5V51z"/>
+          <path d="M202 26 222 31 242 26 222 21z M202 26v51l20 5V31z M242 26v51l-20 5V31z"/>
+          <path class="foco" d="M140 14 160 19 180 14 160 9z M140 14v77l20 5V19z M180 14v77l-20 5V19z"/>
+        </g>
+        {%- endcase %}
+      </svg>
+      <a class="servicio__quiero js-quiero" href="#diagnostico" data-evento="servicio_quiero_esto" data-servicio="{{ s.id }}" data-nombre="{{ s.titulo | escape }}" aria-label="{{ tx.servicios.quiero }}: {{ s.titulo | escape }}">{{ tx.servicios.quiero }}</a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>

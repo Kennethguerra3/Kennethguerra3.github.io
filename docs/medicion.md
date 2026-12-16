@@ -22,18 +22,24 @@ Los detalles de cada evento (por ejemplo, qué botón se usó) son propiedades p
 
 | Evento | Cuándo se envía | Detalles |
 |---|---|---|
-| `click_agendar` | Al pulsar un botón que abre la agenda | `lugar`: `encabezado`, `portada`, `contacto` o `barra` |
-| `servicio_quiero_esto` | Al pulsar "Quiero esto" en un servicio | `servicio`: el valor que queda marcado en el formulario |
-| `form_start` | La primera vez que se escribe o elige algo en el formulario | Ninguno |
-| `form_submit` | Al enviar el formulario | `servicio` y `medio`: `formulario` o `whatsapp` |
+| `click_agendar` | Al pulsar un botón que abre la agenda | `lugar`: `encabezado`, `portada`, `proceso`, `contacto`, `barra` o `asistente` |
+| `elegir_sector` | Al elegir un sector en la portada | `sector`: `todos`, `mineria`, `fmcg`, `retail` o `distribucion` |
+| `servicio_quiero_esto` | Al pulsar "Quiero esto" en un servicio, que lleva al diagnóstico | `servicio` y `nombre` |
+| `diag_start` | Con la primera respuesta del diagnóstico | Ninguno |
+| `diag_step_1` a `diag_step_5` | Al responder cada pregunta. Si la persona vuelve atrás y cambia su respuesta, se envía otra vez | Ninguno |
+| `diag_complete` | Al ver el resultado | Ninguno |
+| `diag_book` | La primera vez que se abre la agenda desde el resultado | Ninguno |
+| `diag_whatsapp` | Al pulsar "Enviar mi diagnóstico por WhatsApp" | Ninguno |
 | `abrir_caso` | Al pulsar "Ver el caso" | `caso`: título del caso |
 | `play_mapa` | Al pulsar Reproducir o Repetir en un mapa | `mapa`: `sismos` o `comercios` |
 
 Para leer bien los datos:
 
-- `form_submit` con `medio: formulario` se envía cuando Web3Forms confirma que recibió el mensaje. Con `medio: whatsapp` solo indica que se abrió la conversación; no confirma que la persona la envió.
+- `diag_book` y `click_agendar` indican que se abrió la agenda, no que se reservó. Las reservas se ven en Resumlo.
+- `diag_whatsapp` indica que se abrió la conversación; no confirma que la persona envió el mensaje.
+- Para saber en qué pregunta se va la gente, compara `diag_step_1` con los siguientes y con `diag_complete`.
 - `play_mapa` no cuenta las pausas ni el arranque automático.
-- Ningún evento lleva nombre, correo, teléfono ni el texto del mensaje.
+- Ningún evento lleva datos personales ni las respuestas del diagnóstico.
 
 ## Cómo agregar un evento
 
@@ -60,8 +66,8 @@ Cambia `TEMA` por una palabra corta en minúsculas y sin tildes, por ejemplo `ri
 
 `https://kennethguerra3.github.io/casos/riesgos-peru-3d/?utm_source=linkedin&utm_medium=publicacion&utm_campaign=riesgos-peru`
 
-Para abrir el formulario con un servicio ya marcado, los parámetros van antes de `#reto`:
+Para abrir la portada en un sector, agrega `sector`. Sirve para campañas dirigidas a un rubro:
 
-`https://kennethguerra3.github.io/?servicio=analitica-comercial&utm_source=linkedin&utm_medium=publicacion#reto`
+`https://kennethguerra3.github.io/?sector=mineria&utm_source=linkedin&utm_medium=publicacion&utm_campaign=TEMA`
 
-Los valores de `servicio` están en `_data/necesidades.yml`.
+Los valores son `mineria`, `fmcg`, `retail` y `distribucion`. Para llevar directo al diagnóstico, termina la dirección en `#contacto`. La versión en inglés está en `/en/` y acepta los mismos parámetros.

@@ -1,4 +1,5 @@
-# Línea de tiempo de "Trayectoria en cifras": seis hitos. De dónde sale cada fecha:
+# Línea de tiempo de "Sobre mí": seis hitos. La página muestra el año; el nombre de cada uno está en textos.yml (quien,
+# hitos), en el mismo orden y en los dos idiomas. De dónde sale cada fecha:
 #   trabajo     certificados laborales y CV (2016, 2018, 2022 y abril de 2026);
 #               2010 es el año de inicio que indica Kenneth y que figura en su LinkedIn
 #   productos   WaryPos (2016) y StatDeck (2019), año en que empecé cada uno, dicho por Kenneth;

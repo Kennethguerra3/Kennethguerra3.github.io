@@ -9,8 +9,9 @@ agenda: https://l.resumlo.com/meeting
 linkedin: https://www.linkedin.com/in/kennethguerras
 # Botón flotante de WhatsApp: código de país y número, sin signos. Si se borra, el botón no sale
 whatsapp: "51958304594"
-# Formulario "Cuéntame tu reto": clave pública (Access Key) de web3forms.com. Vacía, el formulario envía por WhatsApp
-web3forms:
+# Asistente con IA (fase 2, ver docs/asistente.md). Con "true" y una dirección, reemplaza al botón de WhatsApp
+asistente: false
+asistente_url:
 # Medición sin cookies: dirección del script de tu sitio en Plausible, https://plausible.io/js/pa-….js. Vacía, no se mide nada
 plausible:
 

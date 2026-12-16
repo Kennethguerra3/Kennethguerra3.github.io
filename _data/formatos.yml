@@ -1,4 +1,5 @@
-# Formatos de trabajo. Lo que falta completar sale marcado solo en local y nunca se publica.
+# Formatos de trabajo. La página toma de aquí el dibujo, el plazo y el precio, en este orden; los títulos y textos que se
+# ven están en textos.yml, en los dos idiomas. Lo que falta completar sale marcado solo en local y nunca se publica.
 #   plazo   plazo típico, por ejemplo "4 semanas". Vacío: no se muestra.
 #   desde   precio inicial, solo el número: 1500 se lee "Desde S/ 1500". Vacío: no se muestra.
 #   dibujo  ritmo del trabajo en el tiempo: cerrado, mensual o sesiones.

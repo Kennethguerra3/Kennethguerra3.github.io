@@ -1,44 +1,45 @@
 {%- comment -%}
-  Quién soy y con qué trabajo, a dos columnas. La foto sale sola cuando existe /img/kenneth.jpg (vertical 4:5, mínimo 960 x 1200 px);
-  mientras falte, su lugar lo ocupan tres cifras que ya están en "Trayectoria en cifras", nunca el logo ni un hueco.
+  Quién está detrás: foto, tres líneas y la línea de tiempo. La foto sale sola cuando existe /img/kenneth.jpg (vertical 4:5,
+  mínimo 960 x 1200 px); mientras falte queda solo el texto. Los años están en _data/trayectoria.yml y los nombres en textos.yml.
 {%- endcomment -%}
 {%- assign foto = site.static_files | where: "path", "/img/kenneth.jpg" -%}
-<section class="seccion" id="sobre-mi" aria-labelledby="sobre-titulo">
+<section class="seccion seccion--2" id="sobre-mi" aria-labelledby="sobre-titulo">
   <div class="wrap">
-    <div class="sobre">
+    <div class="quien{% if foto.size > 0 %} quien--foto{% endif %}">
       {%- if foto.size > 0 %}
-      <div class="sobre__foto">{% include imagen.html src="/img/kenneth.jpg" alt="Retrato de Kenneth Guerra, analista de BI en Lima" ancho=960 alto=1200 sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 22rem, 92vw" %}</div>
-      {%- else %}
-      <div class="sobre__cifras marca">
-        <dl>
-          <div><dt>comercios geocodificados en el Perú</dt><dd>230&nbsp;000</dd></div>
-          <div><dt>primer año en analítica comercial</dt><dd>2010</dd></div>
-          <div><dt>productos propios en producción</dt><dd>5</dd></div>
-        </dl>
-        {%- if jekyll.environment == "development" %}<p><mark class="pendiente">[FOTO: /img/kenneth.jpg, vertical 4:5]</mark></p>{% endif %}
-      </div>
+      <div class="quien__foto">{% include imagen.html src="/img/kenneth.jpg" alt=tx.quien.retrato ancho=960 alto=1200 sizes="(min-width: 60rem) 26vw, (min-width: 36rem) 20rem, 92vw" %}</div>
       {%- endif %}
-      <h2 id="sobre-titulo">Sobre mí</h2>
-      <div class="sobre__texto">
-        <p>Soy analista de BI en Lima. Llevo más de 15 años en analítica comercial para FMCG, distribución y retail, y hoy también trabajo en minería.</p>
-        <p>Lo que mejor resuelvo es la información repartida en varios sistemas y archivos de Excel. La junto en un solo modelo y en un tablero que tu equipo entiende sin ayuda.</p>
-      </div>
-      <div class="herramientas">
-        <h3>Con qué trabajo</h3>
-        <details>
-          <summary class="btn btn--linea"><span class="si-cerrado">Ver herramientas</span><span class="si-abierto">Ocultar herramientas</span></summary>
-          <dl class="stack">
-            {%- for g in site.data.stack %}
-            <div>
-              <dt>{{ g.categoria }}</dt>
-              {%- for i in g.items %}
-              <dd>{% if i.logo %}<svg aria-hidden="true" focusable="false"><use href="{{ '/media/stack.svg' | relative_url }}#{{ i.logo }}"/></svg>{% endif %}{{ i.nombre }}</dd>
-              {%- endfor %}
-            </div>
-            {%- endfor %}
-          </dl>
-        </details>
+      <h2 id="sobre-titulo">{{ tx.quien.titulo }}</h2>
+      <div class="quien__texto">
+        {%- for l in tx.quien.lineas %}
+        <p>{{ l }}</p>
+        {%- endfor %}
+        <p class="quien__cifra"><strong>{{ tx.mapa.cifra | replace: " ", "&nbsp;" }}</strong> {{ tx.quien.cifra }}</p>
+        {%- if foto.size == 0 and jekyll.environment == "development" %}
+        <p><mark class="pendiente">[FOTO: /img/kenneth.jpg, vertical 4:5]</mark></p>
+        {%- endif %}
       </div>
     </div>
+    <div class="linea js-repite" data-dura="2100">
+      <h3 class="solo-lector">{{ tx.quien.linea }}</h3>
+      <ol>
+        {%- for h in site.data.trayectoria %}
+        <li style="--i:{{ forloop.index0 }}"><p class="linea__anio">{{ h.anio }}</p><h4>{{ tx.quien.hitos[forloop.index0] }}</h4></li>
+        {%- endfor %}
+      </ol>
+    </div>
+    <details class="herramientas">
+      <summary class="btn btn--linea"><span class="si-cerrado">{{ tx.quien.ver }}</span><span class="si-abierto">{{ tx.quien.ocultar }}</span></summary>
+      <dl class="stack">
+        {%- for g in site.data.stack %}
+        <div>
+          <dt>{% if idioma == "en" and g.en %}{{ g.en }}{% else %}{{ g.categoria }}{% endif %}</dt>
+          {%- for i in g.items %}
+          <dd>{% if i.logo %}<svg aria-hidden="true" focusable="false"><use href="{{ '/media/stack.svg' | relative_url }}#{{ i.logo }}"/></svg>{% endif %}{{ i.nombre }}</dd>
+          {%- endfor %}
+        </div>
+        {%- endfor %}
+      </dl>
+    </details>
   </div>
 </section>

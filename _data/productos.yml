@@ -1,32 +1,37 @@
-# Productos propios. El primero sale grande. "imagen" es una captura en media/productos/.
+# Productos propios, en una franja. "es" y "en" son el texto de cada idioma. "imagen" es una captura en media/productos/: ya no sale en el inicio, la usan los buscadores.
 - nombre: StatDeck
   url: https://statdeck.lat/
   categoria: BI y logística
-  texto: Mapas de rutas y entregas, carga de datos y telemetría en un solo tablero.
+  es: Rutas, entregas y telemetría en un tablero.
+  en: Routes, deliveries and telemetry on one dashboard.
   imagen: /media/productos/statdeck.webp
   logo: /media/productos/logo-statdeck.png
   logo_claro: true # es blanco: se pone sobre fondo oscuro
 - nombre: WaryPos
   url: https://www.warypos.com/
   categoria: Punto de venta
-  texto: Ventas, inventario y facturación SUNAT para restaurantes, bodegas y farmacias.
+  es: Ventas, inventario y facturación SUNAT.
+  en: Sales, inventory and e-invoicing for Peru (SUNAT).
   imagen: /media/productos/warypos.webp
   logo: /media/productos/logo-warypos.webp
 - nombre: WabaOmni
   url: https://wabaomni.com/
   categoria: Atención por WhatsApp
-  texto: Bandeja compartida, respuestas automáticas y flujos de venta para equipos.
+  es: Un WhatsApp para todo el equipo de ventas.
+  en: One WhatsApp inbox for the whole sales team.
   imagen: /media/productos/wabaomni.webp
   logo: /media/productos/logo-wabaomni.svg
 - nombre: Resumlo
   url: https://resumlo.com/
   categoria: Profesionales
-  texto: Agenda, pagos, asesorías y venta de infoproductos desde un solo enlace.
+  es: Agenda, pagos y asesorías desde un enlace.
+  en: Bookings, payments and advisory sessions from one link.
   imagen: /media/productos/resumlo.webp
   logo: /media/productos/logo-resumlo.svg
 - nombre: Finanzas PE
   url: https://finanzaspe.up.railway.app/
   categoria: Finanzas
-  texto: Presupuestos, proyecciones e indicadores en semáforo, personales y de empresa.
+  es: Presupuestos y proyecciones en semáforo.
+  en: Budgets and forecasts with traffic-light alerts.
   imagen: /media/productos/finanzas-pe.webp
   logo: /media/productos/logo-finanzas-pe.webp
