@@ -415,8 +415,8 @@ h2 + .entrada { margin-top: var(--e2); }
   .cifra dt { min-height: 2.7em; }
 }
 
-/* Línea de tiempo: vertical en celular, horizontal con sitio. El eje se tiende y enciende cada hito al pasar */
-.linea { --hitos: 6; margin-top: var(--e5); }
+/* Línea de tiempo: vertical en celular, en filas de --hitos con sitio. El eje se tiende y enciende cada hito al pasar */
+.linea { --hitos: 5; margin-top: var(--e5); }
 .linea ol { position: relative; display: grid; }
 .linea ol::before { content: ""; position: absolute; left: 0.3125rem; top: 0.6rem; bottom: 0; width: 2px; background: var(--control); transform-origin: top left; }
 .linea li { position: relative; padding: 0 0 var(--e4) var(--e4); }
@@ -430,13 +430,15 @@ h2 + .entrada { margin-top: var(--e2); }
 .linea h4 + p { margin-top: 0.35rem; font-size: var(--t-chico); line-height: 1.45; color: var(--texto-2); max-width: 34ch; }
 .linea .pendiente { display: inline-block; margin-top: 0.5rem; font-size: var(--t-nota); line-height: 1.4; }
 @media (min-width: 60rem) {
-  .linea ol { grid-template-columns: repeat(var(--hitos), minmax(0, 1fr)); column-gap: var(--e3); padding-top: 2rem; }
-  .linea ol::before { left: 0; right: 0; top: 0.3125rem; bottom: auto; width: auto; height: 2px; }
-  .linea li { padding: 0; }
-  .linea li::before { top: -2rem; }
-  .linea li:last-child::after { display: none; }
-  .linea__anio span { display: block; margin: 0.15rem 0 0; min-height: 1.5em; }
-  .linea li:not(:has(.linea__anio span)) .linea__anio::after { content: ""; display: block; height: 1.5em; margin-top: 0.15rem; font-family: var(--letra); font-size: var(--t-chico); }
+  .linea ol { grid-template-columns: repeat(var(--hitos), minmax(0, 1fr)); column-gap: var(--e3); margin-bottom: calc(-1 * var(--e5)); }
+  .linea ol::before, .linea li:last-child::after { display: none; }
+  /* Año, título y texto comparten renglón en toda la fila */
+  .linea li, .linea li:last-child { display: grid; grid-row: span 4; grid-template-rows: subgrid; align-content: start; padding: 2rem 0 var(--e5); }
+  .linea li::before { top: 0; }
+  /* Cada hito lleva su tramo del eje hasta el siguiente; el último de la fila llega al borde */
+  .linea li:not(:last-child)::after { content: ""; position: absolute; left: 0; top: 0.3125rem; width: calc(100% + var(--e3)); height: 2px; background: var(--control); transform-origin: left; }
+  .linea li:nth-child(5n)::after { width: 100%; }
+  .linea__anio span { display: block; margin: 0.15rem 0 0; }
 }
 
 /* ---------- 10. Proceso ---------- */
@@ -572,10 +574,10 @@ h2 + .entrada { margin-top: var(--e2); }
 .proceso.is-repite li::after { animation: tender 450ms calc(150ms + var(--n, 0) * 450ms) linear backwards; }
 .proceso li:nth-child(2) { --n: 1; } .proceso li:nth-child(3) { --n: 2; } .proceso li:nth-child(4) { --n: 3; }
 /* Línea de tiempo */
-.linea.is-repite ol::before { animation: bajar 1.8s linear backwards; }
-.linea.is-repite li::before { animation: prender 400ms calc(var(--i) * 300ms) var(--salida) backwards; }
-.linea.is-repite li > * { animation: asomar 400ms calc(var(--i) * 300ms) linear backwards; }
-@media (min-width: 60rem) { .linea.is-repite ol::before { animation-name: tender; } }
+.linea.is-repite ol::before { animation: bajar 2.5s linear backwards; }
+.linea.is-repite li::before { animation: prender 400ms calc(var(--i) * 250ms) var(--salida) backwards; }
+.linea.is-repite li > * { animation: asomar 400ms calc(var(--i) * 250ms) linear backwards; }
+@media (min-width: 60rem) { .linea.is-repite li::after { animation: tender 250ms calc(var(--i) * 250ms) linear backwards; } }
 .en-espera :is(*, *::before, *::after) { animation-play-state: paused !important; }
 
 /* ---------- 16. Página de un caso ---------- */
