@@ -16,20 +16,6 @@
         <p>Soy analista de BI en Lima. Llevo más de 15 años en analítica comercial para FMCG, distribución y retail, y hoy también trabajo en minería.</p>
         <p>Lo que mejor resuelvo es la información repartida en varios sistemas y archivos de Excel. La junto en un solo modelo y en un tablero que tu equipo entiende sin ayuda.</p>
       </div>
-      <div class="formacion">
-        <h3>Formación</h3>
-        <ul>
-          {%- for f in site.data.formacion %}
-          <li>
-            <p class="formacion__anio">{{ f.anio }}{% if f.nota %} <span>{{ f.nota }}</span>{% endif %}</p>
-            <div>
-              <h4>{{ f.titulo }}</h4>
-              <p>{{ f.lugar }}</p>
-            </div>
-          </li>
-          {%- endfor %}
-        </ul>
-      </div>
       <div class="herramientas">
         <h3>Con qué trabajo</h3>
         <details>
