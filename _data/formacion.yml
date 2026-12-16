@@ -1,0 +1,12 @@
+# Formación que se muestra en "Sobre mí", de la más reciente a la más antigua.
+# Solo estudios con certificado o constancia. "nota" es opcional.
+- anio: 2024
+  nota: en curso
+  titulo: Gestión Estratégica de Marketing
+  lugar: Zegel, Lima
+- anio: 2022
+  titulo: Análisis de Datos con Power BI
+  lugar: Platzi
+- anio: 2022
+  titulo: "Business Analytics: From Data to Insights"
+  lugar: The Wharton School, educación ejecutiva
