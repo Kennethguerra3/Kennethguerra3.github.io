@@ -77,4 +77,18 @@ permalink: /khipu/
   </div>
 </section>
 
-{% include contacto.html titulo="¿Tienes un reto de datos, territorio u operación comercial?" texto="Cuéntame tu caso. Si no puedo ayudarte, te lo digo en la misma llamada." %}
+<section class="seccion khipu-cierre" aria-labelledby="khipu-cierre-titulo">
+  <div class="wrap">
+    <h2 id="khipu-cierre-titulo">¿Quieres ver cómo avanza?</h2>
+    {%- comment %} El enlace al repositorio sale cuando khipu_repo tiene una dirección en _config.yml, es decir, cuando sea público. {% endcomment %}
+    {%- if site.khipu_repo %}
+    <p class="entrada">El código y los avances están en GitHub.</p>
+    <div class="acciones"><a class="btn btn--linea" href="{{ site.khipu_repo }}" data-evento="khipu_github">Ver Khipu en GitHub</a></div>
+    {%- else %}
+    <p class="entrada">El código todavía no es público. Si te interesa el proyecto, escríbeme y te cuento en qué va.</p>
+    <div class="acciones"><a class="btn btn--linea" href="https://wa.me/{{ site.whatsapp }}?text={{ 'Hola, Kenneth. Vi la página de Khipu y quiero saber cómo avanza.' | url_encode }}" target="_blank" rel="noopener" data-evento="click_whatsapp" data-lugar="khipu">Preguntar por Khipu</a></div>
+    {%- endif %}
+  </div>
+</section>
+
+{% include contacto.html titulo="¿Y tus reportes?" texto="También hago tableros de Power BI. Cuéntame tu caso en 30 minutos; si no puedo ayudarte, te lo digo en la misma llamada." %}

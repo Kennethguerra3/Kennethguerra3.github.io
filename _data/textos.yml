@@ -23,7 +23,8 @@ es:
     cerrar: Cerrar
   portada:
     titulo: Tu operación ya tiene los datos. Yo hago que se entiendan de un vistazo.
-    prueba: BI desde 2010. Minería, FMCG, retail y distribución.
+    soy: Soy Kenneth Guerra, analista de BI en Lima.
+    prueba: 230 000 comercios geocodificados. BI desde 2010 en minería, FMCG, retail y distribución.
   mapa:
     cifra: "230 000"
     miles: "\\2009 000"
@@ -67,6 +68,7 @@ es:
   formatos:
     titulo: Tú decides cuánto me necesitas
     plazo: Plazo típico
+    quiero: Me interesa
     desde: Desde S/
     lista:
       - { titulo: Proyecto cerrado, texto: "Un tablero nuevo de punta a punta: diagnóstico, modelo, tablero y actualización programada." }
@@ -75,8 +77,13 @@ es:
   productos:
     titulo: Si la herramienta no existe, la construyo
     khipu: "En desarrollo: Khipu, un modelo de lenguaje en español que entreno desde cero."
+  cierre:
+    titulo: Cuéntame qué reporte te quita más tiempo
+    texto: Son 30 minutos, en horario de Lima. Si no puedo ayudarte, te lo digo en la misma llamada.
+    whatsapp: Escribirme por WhatsApp
   quien:
     titulo: Vengo del negocio, no del código
+    formacion: Formación
     retrato: Retrato de Kenneth Guerra, analista de BI en Lima
     lineas:
       - Empecé en 2010 como analista comercial en una distribuidora. Hoy hago tableros para operación y mantenimiento en minería.
@@ -110,7 +117,8 @@ en:
     cerrar: Close
   portada:
     titulo: Your operation already has the data. I make it clear at a glance.
-    prueba: In BI since 2010. Mining, FMCG, retail and distribution.
+    soy: I’m Kenneth Guerra, a BI analyst in Lima, Peru.
+    prueba: 230,000 retail outlets geocoded. In BI since 2010 across mining, FMCG, retail and distribution.
   mapa:
     cifra: "230,000"
     miles: ",000"
@@ -154,6 +162,7 @@ en:
   formatos:
     titulo: You decide how much of me you need
     plazo: Typical timeline
+    quiero: I’m interested
     desde: From S/
     lista:
       - { titulo: Fixed-scope project, texto: "A new dashboard end to end: discovery, data model, dashboard and scheduled refresh." }
@@ -162,8 +171,13 @@ en:
   productos:
     titulo: If the tool doesn’t exist, I build it
     khipu: "In development: Khipu, a Spanish language model I’m training from scratch."
+  cierre:
+    titulo: Tell me which report eats up most of your time
+    texto: It’s 30 minutes, on Lima time. If I can’t help, I’ll tell you on that same call.
+    whatsapp: Message me on WhatsApp
   quien:
     titulo: I come from the business side, not from code
+    formacion: Education
     retrato: Portrait of Kenneth Guerra, BI analyst in Lima
     lineas:
       - I started in 2010 as a sales analyst at a distributor. Today I build dashboards for mining operations and maintenance.

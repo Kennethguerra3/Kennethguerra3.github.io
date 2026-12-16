@@ -1,5 +1,5 @@
 {%- comment -%}
-  Cierre del inicio: cinco preguntas de un clic y un mini-tablero con las respuestas. Preguntas, puntos, niveles y consejos se editan
+  Diagnóstico del inicio: cinco preguntas de un clic y un mini-tablero con las respuestas. Preguntas, puntos, niveles y consejos se editan
   en _data/diagnostico.json. Nada sale del navegador hasta que la persona envía el WhatsApp o abre la agenda.
   Sin JavaScript queda el botón para agendar.
 {%- endcomment -%}
@@ -16,6 +16,7 @@
         <p class="js-diag-paso"></p>
         <div class="diag__barra" aria-hidden="true">{% for p in dx.preguntas %}<i></i>{% endfor %}</div>
       </div>
+      <div class="diag__elegido js-diag-elegido" role="status"></div>
       <div class="js-diag-caja diag__caja"></div>
       <button type="button" class="diag__atras js-diag-atras" hidden>{{ dx.atras }}</button>
     </div>

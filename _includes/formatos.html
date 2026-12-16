@@ -1,4 +1,4 @@
-{%- comment -%} Formatos de trabajo. Textos en _data/textos.yml; dibujo, plazo y precio en _data/formatos.yml. Plazo y precio salen solo si están completos. {%- endcomment -%}
+{%- comment -%} Formatos de trabajo. Textos en _data/textos.yml; dibujo, plazo y precio en _data/formatos.yml. Plazo y precio salen solo si están completos. "Me interesa" abre el diagnóstico con el formato ya elegido. {%- endcomment -%}
 <section class="seccion formatos-seccion" id="formatos" data-menu="servicios" aria-labelledby="formatos-titulo">
   <div class="wrap">
     <h2 id="formatos-titulo">{{ tx.formatos.titulo }}</h2>
@@ -15,11 +15,15 @@
         </svg>
         <h3>{{ f.titulo }}</h3>
         <p>{{ f.texto }}</p>
-        {%- if d.plazo or d.desde %}
-        <p class="formato__precio">{% if d.desde %}{{ tx.formatos.desde }}&nbsp;{{ d.desde }}{% endif %}{% if d.plazo %} <span>{{ tx.formatos.plazo }}: {{ d.plazo }}</span>{% endif %}</p>
+        {%- if d.plazo %}
+        <p class="formato__plazo">{{ tx.formatos.plazo }}: <strong>{{ d.plazo }}</strong></p>
         {%- elsif jekyll.environment == "development" %}
-        <p class="formato__precio"><mark class="pendiente">[PLAZO] [DESDE S/ X]</mark></p>
+        <p class="formato__plazo">{{ tx.formatos.plazo }}: <mark class="pendiente">[VALIDAR]</mark></p>
         {%- endif %}
+        {%- if d.desde %}
+        <p class="formato__plazo">{{ tx.formatos.desde }}&nbsp;<strong>{{ d.desde }}</strong></p>
+        {%- endif %}
+        <a class="formato__quiero js-quiero" href="#diagnostico" data-evento="formato_me_interesa" data-formato="{{ d.id }}" data-nombre="{{ f.titulo | escape }}" aria-label="{{ tx.formatos.quiero }}: {{ f.titulo | escape }}">{{ tx.formatos.quiero }}</a>
       </li>
       {%- endfor %}
     </ul>

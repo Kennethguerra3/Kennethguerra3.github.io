@@ -4,7 +4,8 @@
 {%- endcomment -%}
 {%- assign sectores = site.data.sectores[idioma] -%}
 <div class="tablero js-sectores">
-  <div class="pestanas" role="tablist" aria-label="{{ sectores.pestanas }}">
+  <p class="pestanas__titulo" id="sectores-titulo">{{ sectores.pestanas }}</p>
+  <div class="pestanas" role="tablist" aria-labelledby="sectores-titulo">
     {%- for s in sectores.lista %}
     <button type="button" role="tab" id="tab-{{ s.id }}" aria-controls="panel-{{ s.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %} data-sector="{{ s.id }}">{{ s.nombre }}</button>
     {%- endfor %}

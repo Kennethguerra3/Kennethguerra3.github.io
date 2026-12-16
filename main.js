@@ -110,16 +110,19 @@ document.addEventListener("click", (e) => {
 // ---------- Movimiento automático ----------
 // Las animaciones están activas para todos. Quien no las quiera las pausa con un botón (.js-movimiento, en el pie y en la
 // secuencia de la hoja al tablero); la elección se recuerda y head.html la aplica antes de pintar. Pausadas, todo se ve completo.
+// La secuencia tiene su propio estado (data-sec): si el sistema pide menos movimiento, empieza en cuatro cuadros fijos.
 const quieto = () => document.documentElement.dataset.mov === "no" || !("IntersectionObserver" in window);
 (() => {
   const botones = document.querySelectorAll(".js-movimiento");
-  const rotular = () => botones.forEach((b) => { b.textContent = quieto() ? b.dataset.activar : b.dataset.pausar; });
+  const raiz = document.documentElement.dataset;
+  const parado = (b) => (b.closest(".js-estrella") ? raiz.sec === "no" : quieto());
+  const rotular = () => botones.forEach((b) => { b.textContent = parado(b) ? b.dataset.activar : b.dataset.pausar; });
   botones.forEach((b) => {
     b.hidden = false;
     b.addEventListener("click", () => {
-      const activar = quieto(), antes = b.getBoundingClientRect().top;
-      try { activar ? localStorage.removeItem("animaciones") : localStorage.setItem("animaciones", "no"); } catch {}
-      document.documentElement.dataset.mov = activar ? "si" : "no";
+      const activar = parado(b), antes = b.getBoundingClientRect().top;
+      raiz.mov = raiz.sec = activar ? "si" : "no";
+      try { localStorage.setItem("animaciones", raiz.mov); } catch {}
       if (!activar) document.querySelectorAll(".is-repite").forEach((el) => { el.classList.remove("is-repite", "en-espera"); el.classList.add("ya-visto"); });
       rotular();
       document.dispatchEvent(new CustomEvent("movimiento", { detail: { activar } }));
@@ -129,6 +132,13 @@ const quieto = () => document.documentElement.dataset.mov === "no" || !("Interse
       else scrollBy({ top: b.getBoundingClientRect().top - antes, behavior: "instant" });
       b.focus({ preventScroll: true });
     });
+  });
+  // Si el sistema cambia con la página abierta, la secuencia lo sigue mientras no haya una elección guardada
+  matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", (e) => {
+    try { if (localStorage.getItem("animaciones")) return; } catch {}
+    raiz.sec = e.matches ? "no" : "si";
+    rotular();
+    document.dispatchEvent(new CustomEvent("movimiento", { detail: { activar: !e.matches } }));
   });
   rotular();
 })();

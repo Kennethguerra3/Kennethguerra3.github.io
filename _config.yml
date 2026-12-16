@@ -9,6 +9,8 @@ agenda: https://l.resumlo.com/meeting
 linkedin: https://www.linkedin.com/in/kennethguerras
 # Botón flotante de WhatsApp: código de país y número, sin signos. Si se borra, el botón no sale
 whatsapp: "51958304594"
+# Repositorio público de Khipu. Vacío, la página ofrece WhatsApp en lugar del enlace a GitHub
+khipu_repo:
 # Asistente con IA (fase 2, ver docs/asistente.md). Con "true" y una dirección, reemplaza al botón de WhatsApp
 asistente: false
 asistente_url:

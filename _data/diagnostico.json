@@ -55,7 +55,9 @@
       "hora": "Atiendo en horario de Lima, Perú (UTC−5).",
       "nueva": "Abrir la agenda en otra pestaña",
       "mensaje": "Hola, Kenneth. Hice el diagnóstico de tu página.",
-      "interes": "Me interesa",
+      "servicio": "Servicio",
+      "formato": "Formato",
+      "quitar": "Quitar",
       "horasmes": "Horas al mes"
     },
     "niveles": [
@@ -121,7 +123,9 @@
       "hora": "I work on Lima time, Peru (UTC−5).",
       "nueva": "Open the calendar in a new tab",
       "mensaje": "Hi Kenneth, I did the check-up on your website.",
-      "interes": "I’m interested in",
+      "servicio": "Service",
+      "formato": "Work format",
+      "quitar": "Remove",
       "horasmes": "Hours a month"
     },
     "niveles": [

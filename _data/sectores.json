@@ -4,7 +4,7 @@
     "aviso": "Datos de ejemplo",
     "lista": [
       { "id": "todos", "nombre": "Todos",
-        "entrada": "Soy Kenneth Guerra, analista de BI en Lima. Construyo tableros en Power BI, modelos de datos y mapas para gerentes de operaciones y comerciales.",
+        "entrada": "Construyo tableros en Power BI, modelos de datos y mapas para gerentes de operaciones y comerciales.",
         "boton": "Diagnosticar mis reportes", "casos": ["Minería", "Riesgos y clima"] },
       { "id": "mineria", "nombre": "Minería",
         "entrada": "Qué equipos están en estado crítico y cuál conviene revisar primero.",
@@ -33,7 +33,7 @@
     "aviso": "Sample data",
     "lista": [
       { "id": "todos", "nombre": "All",
-        "entrada": "I’m Kenneth Guerra, a BI analyst in Lima, Peru. I build Power BI dashboards, data models and maps for operations and sales managers.",
+        "entrada": "I build Power BI dashboards, data models and maps for operations and sales managers.",
         "boton": "Check my reporting", "casos": ["Minería", "Riesgos y clima"] },
       { "id": "mineria", "nombre": "Mining",
         "entrada": "Which machines are in critical condition, and which one to check first.",

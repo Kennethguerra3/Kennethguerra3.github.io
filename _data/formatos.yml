@@ -4,6 +4,7 @@
 #   desde   precio inicial, solo el número: 1500 se lee "Desde S/ 1500". Vacío: no se muestra.
 #   dibujo  ritmo del trabajo en el tiempo: cerrado, mensual o sesiones.
 - titulo: Proyecto cerrado
+  id: proyecto
   dibujo: cerrado
   para: Equipos que necesitan un tablero nuevo, de punta a punta.
   incluye:
@@ -13,6 +14,7 @@
   plazo:
   desde:
 - titulo: Soporte mensual
+  id: soporte
   dibujo: mensual
   para: Empresas que ya tienen tableros y quieren que sigan al día.
   incluye:
@@ -21,6 +23,7 @@
   plazo:
   desde:
 - titulo: Capacitación a tu equipo
+  id: capacitacion
   dibujo: sesiones
   para: Equipos que quieren usar y mantener sus propios tableros.
   incluye:

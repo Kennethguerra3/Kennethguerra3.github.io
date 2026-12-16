@@ -159,7 +159,7 @@
       alElegirSector(i ? s.id : undefined);
     };
 
-    pestanas.forEach((p, i) => p.addEventListener("click", () => { elegir(i); medir("elegir_sector", { sector: datos[i].id }); }));
+    pestanas.forEach((p, i) => p.addEventListener("click", () => { elegir(i); medir("selector_sector", { sector: datos[i].id }); }));
     pestanas[0].parentElement.addEventListener("keydown", (e) => {
       const n = pestanas.length, i = { ArrowRight: actual + 1, ArrowLeft: actual - 1, Home: 0, End: n - 1 }[e.key];
       if (i === undefined) return;
@@ -266,17 +266,21 @@
       fijo(pieza("total-nombre")[0], M.cols[2], renglon(13), M.cols[3] - M.cols[2], M.fila);
       const nota = pieza("nota")[0];
       if (M.nota) { mide(nota, M.nota[1], M.fila); nota.style.transform = `translate(${M.nota[0]}px, ${renglon(M.nota[2])}px) rotate(-3deg)`; } else nota.hidden = true;
-      va(pieza("hoja")[0], [0.15, 0, 0], [0.3, 0, 0, { o: 0 }]);
+      // Cada escena termina de irse antes de que entre la siguiente: nunca se ven dos tablas encimadas
+      va(pieza("hoja")[0], [0.12, 0, 0], [0.19, 0, 0, { o: 0 }]);
 
       // El modelo
       const lazos = pieza("lazos")[0];
       lazos.setAttribute("viewBox", `0 0 ${M.w} ${M.h}`);
       uno("path", lazos).setAttribute("d", M.lazos);
       todos("circle", lazos).forEach((c, i) => { c.setAttribute("cx", M.nudos[i][0]); c.setAttribute("cy", M.nudos[i][1]); });
-      for (const n of ["calendario", "zona", "producto", "ventas"]) fijo(pieza(`tabla-${n}`)[0], ...M[n]);
-      va(pieza("modelo")[0], [0.24, 0, 0, { o: 0 }], [0.36, 0, 0], [0.5, 0, 0], [0.6, 0, 0, { o: 0 }]);
-      // Los nombres limpios salen cuando ya llegaron los de la hoja
-      todos(".tabla span", escena).forEach((el) => va(el, [0.35, 0, 0, { o: 0, curva: "linear" }], [0.42, 0, 0]));
+      // La tabla Ventas recibe las cifras; las otras tres entran cuando la columna de la hoja ya quedó vacía
+      for (const n of ["calendario", "zona", "producto", "ventas"]) {
+        const [x, y, w, h] = M[n], el = pieza(`tabla-${n}`)[0], entra = n === "ventas" ? 0.19 : 0.38;
+        mide(el, w, h);
+        va(el, [entra, x, y, { o: 0, curva: "linear" }], [entra + 0.06, x, y], [0.51, x, y, { curva: "linear" }], [0.555, x, y, { o: 0 }]);
+      }
+      va(lazos, [0.4, 0, 0, { o: 0, curva: "linear" }], [0.46, 0, 0], [0.51, 0, 0, { curva: "linear" }], [0.555, 0, 0, { o: 0 }]);
 
       // El tablero
       const tarjetas = pieza("kpi");
@@ -284,15 +288,15 @@
         const [x, y, w, h] = M.tarjeta(i);
         mide(el, w, h);
         if (i && x + w > M.w) { el.hidden = true; return; }
-        if (i) va(el, [0.79, x, y + 10, { o: 0, curva: LLEGA }], [0.86, x, y]);
+        if (i) va(el, [0.8, x, y + 10, { o: 0, curva: LLEGA }], [0.86, x, y]);
         else el.style.transform = `translate(${x}px, ${y}px)`;
       });
       fijo(pieza("eje")[0], M.barra(0) - 8, M.base, M.barra(3) + M.barraW + 16 - M.barra(0), 1);
       pieza("semana").forEach((el, i) => fijo(el, M.barra(i) + (M.barraW - M.semanaW) / 2, M.semana, M.semanaW, 20));
-      va(pieza("panel")[0], [0.56, 0, 0, { o: 0 }], [0.68, 0, 0]);
+      va(pieza("panel")[0], [0.56, 0, 0, { o: 0, curva: "linear" }], [0.62, 0, 0]);
 
-      // Las doce ventas: fila de la hoja, celda del modelo, tramo de barra. Son 48 piezas a la vez, así que van en un lienzo:
-      // como elementos, el navegador crearía una capa por cada una
+      // Las doce ventas: fila de la hoja, celda del modelo, tramo de barra. Cada una se encoge para viajar y crece al llegar, así no
+      // se tapan entre ellas. Son muchas piezas a la vez, así que van en un lienzo: como elementos, el navegador crearía una capa por cada una
       const lona = pieza("vuelo")[0], filas = JSON.parse(lona.dataset.filas), tinta = lona.getContext("2d");
       const color = (v) => { lona.style.color = `var(${v})`; const c = getComputedStyle(lona).color; lona.style.color = ""; return c; };
       const naranja = color("--naranja"), texto = color("--texto"), rojo = color("--error"), oscuro = color("--sobre-boton"), zonaColor = [1, 2, 3].map((n) => color(`--zona-${n}`));
@@ -301,32 +305,35 @@
       lona.width = M.w * densidad; lona.height = M.h * densidad;
       mide(lona, M.w, M.h);
       const zonas = pieza("nombre-zona"), pila = [0, 0, 0, 0], sueltas = [], ventas = [], ancho = M.cols[4] - M.cols[3];
+      const MINI = M === ANCHA ? { sx: 40, sy: 18 } : { sx: 28, sy: 13 };
       filas.forEach(([fecha, zona, producto, antes, despues], i) => {
         const se = Math.floor(i / 3), z = i % 3, venta = Number(despues.replace(/\D/g, "")), seguido = i === 0;
         const ax = M.cols[3], ay = renglon(i + 1), [bx, by] = M.celda(z, se);
         const alto = venta * M.escala - 2, cx = M.barra(se), cy = M.base - (pila[se] + venta) * M.escala;
         pila[se] += venta;
-        const a = 0.14 + (0.1 * i) / 11, b = a + 0.16, c = 0.52 + (0.1 * i) / 11, d = c + 0.14;
+        // Centros: celda de la hoja, celda de Ventas y tramo de barra
+        const A = [ax + ancho / 2, ay + M.fila / 2], B = [bx + M.celdaW / 2, by + M.celdaH / 2], C = [cx + M.barraW / 2, cy + alto / 2];
+        const a = 0.21 + (0.1 * i) / 11, b = a + 0.1, c = 0.55 + (0.03 * i) / 11, d = c + 0.15, celda = { sx: M.celdaW, sy: M.celdaH };
         ventas.push({
-          antes, despues, seguido, fondo: seguido ? naranja : zonaColor[z], mal: antes === lona.dataset.error,
-          sitio: curso([a, ax, ay, { curva: SALE }], [(a + b) / 2, (ax + bx) / 2, (ay + by) / 2 - 22, { r: z - 1, curva: LLEGA }], [b, bx, by],
-            [c, bx, by, { curva: SALE }], [(c + d) / 2, (bx + cx) / 2, (by + cy) / 2 - 22, { r: 1 - z, curva: LLEGA }], [d, cx, cy]),
-          marca: curso([a, 0, 0], [b - 0.04, 0, 0, { o: 0 }]),
-          sucio: curso([a, 0, 0], [a + 0.08, 0, 0, { o: 0 }]),
-          limpio: curso([a, 0, 0, { sx: ancho, sy: M.fila, o: 0 }], [b, 0, 0, { sx: M.celdaW, sy: M.celdaH }], [c, 0, 0, { sx: M.celdaW, sy: M.celdaH }], [d, 0, 0, { sx: M.barraW, sy: alto }]),
-          cifra: curso([a + 0.06, 0, 0, { o: 0 }], [b, 0, 0], [c, 0, 0], [d, 0, 0, { o: seguido ? 1 : 0 }]),
+          antes, despues, seguido, ax, ay, fondo: seguido ? naranja : zonaColor[z], mal: antes === lona.dataset.error,
+          // x, y del centro, ancho, alto, giro y opacidad
+          ficha: curso([a, ...A, { sx: ancho * 0.6, sy: M.fila - 8, o: 0, curva: "linear" }], [a + 0.02, ...A, { sx: ancho * 0.6, sy: M.fila - 8 }], [a + 0.04, ...A, { ...MINI, curva: CURVA }],
+            [b - 0.02, ...B, { ...MINI, curva: LLEGA }], [b, ...B, celda], [c, ...B, celda], [c + 0.03, ...B, { ...MINI, curva: CURVA }],
+            [d - 0.04, ...C, { ...MINI, curva: LLEGA }], [d, ...C, { sx: M.barraW, sy: alto }]),
+          marca: curso([0.12, 0, 0], [0.19, 0, 0, { o: 0 }]),
+          sucio: curso([a, 0, 0, { curva: "linear" }], [a + 0.015, 0, 0, { o: 0 }]),
+          cifra: curso([b - 0.01, 0, 0, { o: 0, curva: "linear" }], [b, 0, 0], [c, 0, 0, { curva: "linear" }], [c + 0.01, 0, 0, { o: 0 }], [d - 0.01, 0, 0, { o: 0, curva: "linear" }], [d, 0, 0, { o: seguido ? 1 : 0 }]),
         });
 
-        // Fecha, zona y producto van cada uno a su tabla y ahí dejan su nombre limpio
-        const destino = (tabla, n, de) => { const [x, y, , h] = M[tabla], paso = (h - M.titulo) / de; return [x + 6, y + M.titulo + paso * (n + 0.5) - M.fila / 2]; };
-        const agua = /^(agua|water)/i.test(producto) ? 0 : 1;
-        [[fecha, destino("calendario", se, 4)], [zona, destino("zona", z, 3)], [producto, destino("producto", agua, 2)]].forEach(([nombre, [x, y]], col) => {
-          const sx = M.cols[col];
-          sueltas.push({ nombre, sitio: curso([a, sx, ay, { curva: SALE }], [(a + b) / 2, (sx + x) / 2, (ay + y) / 2 - 18, { curva: LLEGA }], [b - 0.03, x, y, { o: 0.6, curva: "linear" }], [b, x, y, { o: 0 }]) });
+        // Fecha, zona y producto salen hacia su tabla y se apagan antes de que ella aparezca, ya con el nombre limpio
+        const hacia = (tabla) => { const [x, y, w, h] = M[tabla]; return [x + w / 4, y + h / 2]; };
+        [[fecha, "calendario"], [zona, "zona"], [producto, "producto"]].forEach(([nombre, tabla], col) => {
+          const sx = M.cols[col], [x, y] = hacia(tabla), q = 0.12 + (0.03 * i) / 11;
+          sueltas.push({ nombre, sitio: curso([q, sx, ay, { curva: SALE }], [q + 0.06, sx + (x - sx) * 0.2, ay + (y - ay) * 0.2, { o: 0 }]) });
         });
 
         // El nombre de cada zona queda escrito en las barras de la última semana
-        if (se === 3) { mide(zonas[z], M.barraW, alto); va(zonas[z], [0.72, cx, cy, { o: 0 }], [0.77, cx, cy]); }
+        if (se === 3) { mide(zonas[z], M.barraW, alto); va(zonas[z], [0.73, cx, cy, { o: 0, curva: "linear" }], [0.77, cx, cy]); }
       });
 
       // Dibuja las ventas como están en el punto p del recorrido
@@ -344,39 +351,42 @@
           tinta.fillText(s.nombre, margen, enFila);
         }
         for (const v of ventas) {
-          const [x, y, , , r] = v.sitio(p), [, , w, h, , o] = v.limpio(p), sucio = v.sucio(p)[5], cifra = v.cifra(p)[5];
+          const [x, y, w, h, , o] = v.ficha(p), sucio = v.sucio(p)[5], cifra = v.cifra(p)[5], marca = v.seguido && v.marca(p)[5];
+          // La cifra original se queda en su fila hasta que su ficha sale
+          tinta.setTransform(densidad, 0, 0, densidad, v.ax * densidad, v.ay * densidad);
+          if (marca) { tinta.globalAlpha = marca; tinta.strokeStyle = naranja; tinta.lineWidth = 2; tinta.strokeRect(1, 1, ancho - 2, M.fila - 2); }
+          if (sucio) { tinta.globalAlpha = sucio; tinta.font = v.mal ? fuerte : normal; tinta.textAlign = "right"; tinta.fillStyle = v.mal ? rojo : texto; tinta.fillText(v.antes, ancho - margen, enFila); }
           tinta.setTransform(densidad, 0, 0, densidad, x * densidad, y * densidad);
-          tinta.rotate((r * Math.PI) / 180);
           if (o) {
             tinta.globalAlpha = o; tinta.fillStyle = v.fondo;
             tinta.beginPath();
-            tinta.roundRect ? tinta.roundRect(0, 0, w, h, 2) : tinta.rect(0, 0, w, h);
+            tinta.roundRect ? tinta.roundRect(-w / 2, -h / 2, w, h, 2) : tinta.rect(-w / 2, -h / 2, w, h);
             tinta.fill();
           }
-          const marca = v.seguido && v.marca(p)[5];
-          if (marca) { tinta.globalAlpha = marca; tinta.strokeStyle = naranja; tinta.lineWidth = 2; tinta.strokeRect(1, 1, ancho - 2, M.fila - 2); }
-          if (sucio) { tinta.globalAlpha = sucio; tinta.font = v.mal ? fuerte : normal; tinta.textAlign = "right"; tinta.fillStyle = v.mal ? rojo : texto; tinta.fillText(v.antes, ancho - margen, enFila); }
-          if (cifra) { tinta.globalAlpha = cifra; tinta.font = mono; tinta.textAlign = "center"; tinta.fillStyle = oscuro; tinta.fillText(v.despues, w / 2, h / 2 + enCelda); }
+          if (cifra) { tinta.globalAlpha = cifra; tinta.font = mono; tinta.textAlign = "center"; tinta.fillStyle = oscuro; tinta.fillText(v.despues, 0, enCelda); }
         }
         tinta.globalAlpha = 1;
       };
 
-      // El total: de "#¡REF!" a la cifra del tablero, pasando por la tabla Ventas
-      const suma = pieza("suma")[0], [error, total] = suma.children, [vx, vy, vw, vh] = M.ventas, [, , , th] = M.tarjeta(0);
+      // El total: "#¡REF!" se va con la hoja y la cifra correcta sale una sola vez, en su tarjeta, cuando las barras ya están
+      const suma = pieza("suma")[0], [error, total] = suma.children, [, , , th] = M.tarjeta(0);
       mide(error, M.cols[4] - M.cols[3], M.fila);
-      const tx = M.cols[3], ty = renglon(13), kx = 0.8 * letra, ky = th - (0.75 + M.cifra) * letra;
-      va(suma, [0.16, tx, ty], [0.24, tx, ty, { o: 0 }], [0.5, vx + vw * 0.2, vy + vh, { o: 0 }], [0.55, vx + vw * 0.2, vy + vh], [0.551, kx, ky]);
-      va(error, [0.25, 0, 0, { curva: "steps(1)" }], [0.3, 0, 0, { o: 0 }]);
-      // Se apaga en el modelo y vuelve en su tarjeta, para no cruzarse con las barras
-      va(total, [0.3, 0, 0, { o: 0, curva: "linear" }], [0.4, 0, 0], [0.51, 0, 0, { curva: "linear" }], [0.55, 0, 0, { o: 0 }], [0.7, 0, 8, { o: 0, curva: LLEGA }], [0.77, 0, 0]);
+      const kx = 0.8 * letra, ky = th - (0.75 + M.cifra) * letra;
+      error.style.transform = `translate(${M.cols[3]}px, ${renglon(13)}px)`;
+      va(error, [0.12, M.cols[3], renglon(13)], [0.19, M.cols[3], renglon(13), { o: 0 }]);
+      va(total, [0.73, kx, ky + 8, { o: 0, curva: LLEGA }], [0.79, kx, ky]);
       return { partes: G, pintar };
     };
 
     // Ajusta la escena a su sitio. Sin alto, manda el ancho
-    const encajar = (caja, escena, ancho, alto = Infinity) => {
+    const reservar = (caja, ancho, alto = Infinity) => {
       const M = ancho < 620 ? ANGOSTA : ANCHA, k = Math.min(ancho / M.w, alto / M.h, 1.25);
       caja.style.width = `${M.w * k}px`;
       caja.style.height = `${M.h * k}px`;
+      return [M, k];
+    };
+    const encajar = (caja, escena, ancho, alto) => {
+      const [M, k] = reservar(caja, ancho, alto);
       escena.style.setProperty("--k", k);
       escena.classList.toggle("es-angosta", M === ANGOSTA);
       return guion(escena, M, parseFloat(getComputedStyle(escena).fontSize), k);
@@ -384,9 +394,9 @@
 
     const pasos = todos(".js-paso", texto);
     const guionTextos = () => [
-      [pasos[0], tramos([[0.2, 0, 0, { curva: "linear" }], [0.26, 0, -10, { o: 0 }]])],
-      [pasos[1], tramos([[0.26, 0, 10, { o: 0, curva: "linear" }], [0.32, 0, 0], [0.55, 0, 0, { curva: "linear" }], [0.61, 0, -10, { o: 0 }]])],
-      [pasos[2], tramos([[0.62, 0, 10, { o: 0, curva: "linear" }], [0.68, 0, 0], [0.84, 0, 0, { curva: "linear" }], [0.88, 0, -10, { o: 0 }]])],
+      [pasos[0], tramos([[0.14, 0, 0, { curva: "linear" }], [0.19, 0, -10, { o: 0 }]])],
+      [pasos[1], tramos([[0.2, 0, 10, { o: 0, curva: "linear" }], [0.25, 0, 0], [0.52, 0, 0, { curva: "linear" }], [0.57, 0, -10, { o: 0 }]])],
+      [pasos[2], tramos([[0.58, 0, 10, { o: 0, curva: "linear" }], [0.63, 0, 0], [0.84, 0, 0, { curva: "linear" }], [0.88, 0, -10, { o: 0 }]])],
       // Oculta, para que sus botones no reciban el foco antes de verse
       [pasos[3], tramos([[0.88, 0, 12, { o: 0, curva: "linear", ver: "hidden" }], [0.885, 0, 12, { o: 0, curva: "linear", ver: "visible" }], [0.94, 0, 0, { ver: "visible" }]])],
     ];
@@ -435,37 +445,56 @@
       marco.classList.add("esta-lista");
     };
 
-    // Animaciones pausadas: cuatro cuadros fijos, cada uno con su texto
+    // Animaciones pausadas o "reducir movimiento": cuatro cuadros fijos, uno debajo de otro, cada uno con su subtítulo
     const montarFija = () => {
       const ancho = cuerpo.clientWidth, clave = `fija${ancho}`;
       if (clave === medida) return;
       medida = clave;
       soltar();
       lista?.remove();
-      lista = crear("div", "cuadros");
-      cuerpo.append(lista);
-      [0, 0.46, 0.775, 1].forEach((punto, i) => {
-        const cuadro = crear("div", "cuadro"), caja = crear("div", "escena-marco"), escena = original.cloneNode(true), paso = pasos[i].cloneNode(true);
-        paso.classList.remove("js-paso");
-        caja.append(escena, uno(".estrella__ejemplo", marco).cloneNode(true));
-        cuadro.append(paso, caja);
-        lista.append(cuadro);
-        const { partes, pintar } = encajar(caja, escena, cuadro.clientWidth);
+      const mia = (lista = crear("div", "cuadros"));
+      const cajas = pasos.map((paso) => {
+        const cuadro = crear("div", "cuadro"), caja = crear("div", "escena-marco"), lado = crear("div", "cuadro__texto");
+        const firma = uno("p", paso), acciones = uno(".acciones", paso);
+        lado.append(crear("h3", "", (firma ?? paso).textContent));
+        if (acciones) lado.append(acciones.cloneNode(true));
+        caja.append(uno(".estrella__ejemplo", marco).cloneNode(true));
+        cuadro.append(lado, caja);
+        mia.append(cuadro);
+        return caja;
+      });
+      cuerpo.append(mia);
+      // Primero se reserva el sitio de los cuatro; cada escena se dibuja cuando la persona se acerca, para no trabar la carga
+      const anchos = cajas.map((caja) => caja.clientWidth);
+      cajas.forEach((caja, i) => reservar(caja, anchos[i]));
+      const dibujar = (i) => {
+        if (lista !== mia) return;
+        const punto = [0, 0.49, 0.795, 1][i], escena = original.cloneNode(true);
+        cajas[i].prepend(escena);
+        const { partes, pintar } = encajar(cajas[i], escena, anchos[i]);
         pintar(punto);
         partes.forEach(([el, t]) => animar(el, t, porTiempo).forEach((a) => {
           a.pause();
           a.currentTime = punto * 1000;
           animaciones.push(a);
         }));
-      });
+      };
+      const cerca = new IntersectionObserver((entradas) => entradas.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        cerca.unobserve(target);
+        setTimeout(dibujar, 0, cajas.indexOf(target));
+      }), { rootMargin: "400px 0px" });
+      // Con la letra de la marca ya cargada: sus medidas fijan dónde va cada cifra
+      (document.fonts?.ready ?? Promise.resolve()).then(() => cajas.forEach((caja) => cerca.observe(caja)));
     };
 
-    const montar = () => (enMovimiento() ? montarViva() : montarFija());
+    const animada = () => raiz.dataset.sec !== "no";
+    const montar = () => (animada() ? montarViva() : montarFija());
     document.addEventListener("movimiento", () => { medida = ""; montar(); });
     addEventListener("scroll", alBajar, { passive: true });
     let espera;
     addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(montar, 120); });
-    if (!enMovimiento()) return montar();
+    if (!animada()) return montar();
     // Con la página ya abierta, o antes si la persona baja rápido
     const ojo = new IntersectionObserver(([e]) => { if (e.isIntersecting) montar(); }, { rootMargin: "400px 0px" });
     ojo.observe(seccion);
@@ -484,7 +513,8 @@
     const intro = uno(".js-diag-intro", seccion), zona = uno(".js-diag-pregunta", seccion), caja = uno(".js-diag-caja", seccion), salida = uno(".js-diag-resultado", seccion);
     const paso = uno(".js-diag-paso", seccion), barra = todos(".diag__barra i", seccion), atras = uno(".js-diag-atras", seccion);
     const respuestas = []; // índice elegido en cada pregunta
-    let personas, n = 0, empezo = false, interes;
+    const anotado = {}; // { servicio, formato }: lo que se eligió antes de llegar
+    let personas, n = 0, empezo = false;
     const poner = (plantilla, datos) => plantilla.replace(/\{(\w+)\}/g, (_, k) => datos[k]);
     const elegida = (i) => D.preguntas[i].opciones[respuestas[i]];
 
@@ -585,6 +615,7 @@
       D.preguntas.forEach((p, i) => { if (i) pares.push([p.corta, elegida(i).texto]); });
       const ultima = D.preguntas.at(-1);
       pares.push([ultima.corta2, ultima.opciones2[personas].texto]);
+      Object.entries(anotado).forEach(([k, v]) => pares.push([R[k], v]));
       pares.forEach(([k, v]) => { const d = crear("div"); d.append(crear("dt", "", k), crear("dd", "", v)); ficha.append(d); });
 
       const panel = crear("div", "diag__panel se-arma");
@@ -599,7 +630,7 @@
 
       const primero = crear("div", "diag__primero"), acciones = crear("div", "acciones"), agendar = crear("button", "btn", R.agendar), wsp = crear("a", "btn btn--linea", R.whatsapp);
       agendar.type = "button";
-      const mensaje = [R.mensaje, "", `${D.preguntas[0].corta}: ${elegida(0).texto}`, `${R.horasmes}: ${horas.texto}`, `${poner(R.nivel, { n: nivel })}: ${N.nombre}`, ...pares.map(([k, v]) => `${k}: ${v}`), ...(interes ? [`${R.interes}: ${interes}`] : [])].join("\n");
+      const mensaje = [R.mensaje, "", `${D.preguntas[0].corta}: ${elegida(0).texto}`, `${R.horasmes}: ${horas.texto}`, `${poner(R.nivel, { n: nivel })}: ${N.nombre}`, ...pares.map(([k, v]) => `${k}: ${v}`)].join("\n");
       wsp.href = `https://wa.me/${seccion.dataset.whatsapp}?text=${encodeURIComponent(mensaje)}`;
       wsp.target = "_blank";
       wsp.rel = "noopener";
@@ -637,14 +668,29 @@
     };
     const cerrar = () => { salida.hidden = true; intro.hidden = zona.hidden = false; seccion.classList.remove("tiene-resultado"); };
 
-    // Lo que ya se eligió arriba llega marcado: el sector de la portada y el servicio de "Quiero esto"
+    // Lo que ya se eligió arriba llega marcado: el sector de la portada, el servicio de "Quiero esto" y el formato de "Me interesa".
+    // Servicio y formato se ven sobre la pregunta, con un botón para quitarlos, y van en el resultado y en el mensaje de WhatsApp
+    const elegidos = uno(".js-diag-elegido", seccion);
+    const verElegidos = () => elegidos.replaceChildren(...Object.entries(anotado).map(([k, v]) => {
+      const p = crear("p"), quitar = crear("button", "", R.quitar);
+      p.append(crear("span", "", `${R[k]}: `), crear("strong", "", v), quitar);
+      quitar.type = "button";
+      quitar.setAttribute("aria-label", `${R.quitar}: ${v}`);
+      quitar.addEventListener("click", () => { delete anotado[k]; verElegidos(); uno("#diag-pregunta", seccion).focus({ preventScroll: true }); });
+      return p;
+    }));
     const ultima = total - 1;
     alElegirSector = (id) => {
       if (empezo) return;
       const k = D.preguntas[ultima].opciones.findIndex((o) => id && o.sector === id);
       respuestas[ultima] = k < 0 ? undefined : k;
     };
-    todos(".js-quiero").forEach((a) => a.addEventListener("click", () => { interes = a.dataset.nombre; }));
+    todos(".js-quiero").forEach((a) => a.addEventListener("click", () => {
+      anotado[a.dataset.formato ? "formato" : "servicio"] = a.dataset.nombre;
+      verElegidos();
+      // Con un resultado a la vista, el diagnóstico vuelve a empezar; las respuestas siguen marcadas
+      if (!salida.hidden) { cerrar(); preguntar(0, false); }
+    }));
     const elegido = uno('.js-sectores [role="tab"][aria-selected="true"]')?.dataset.sector;
     if (elegido) alElegirSector(elegido);
     preguntar(0, false);

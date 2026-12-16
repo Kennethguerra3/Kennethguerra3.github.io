@@ -1,21 +1,21 @@
-# Preguntas frecuentes. Una pregunta con "validar" es un borrador: sale marcada en local y no se publica.
-# Para publicarla, corrige la respuesta y borra su línea "validar". La sección aparece con tres preguntas listas.
-# Los datos para buscadores (FAQPage) llevan solo las publicadas.
-- pregunta: ¿Necesito licencias de Power BI Pro o Premium?
+# Preguntas frecuentes del inicio. Se publican todas, también en los datos para buscadores (FAQPage).
+# "validar" es lo que falta confirmar: sale marcado solo en local. Al confirmarlo, súmalo a la respuesta y borra esa línea.
+# Cada respuesta dice solo lo que ya es cierto, sin prometer lo pendiente.
+- pregunta: ¿Necesito licencias de Power BI?
   respuesta: Para compartir tableros dentro de tu empresa, quien publica necesita Power BI Pro o Premium por usuario, y quien los ve, también. Si tu empresa tiene una capacidad de Fabric F64 o mayor, a quienes solo ven les basta la licencia gratuita. Lo revisamos en la primera llamada.
   # Fuente: learn.microsoft.com/fabric/enterprise/licenses, revisada el 16/12/2026
-- pregunta: ¿Firmas un acuerdo de confidencialidad? ¿Cómo manejas mis datos?
-  respuesta: Sí, firmo un acuerdo de confidencialidad antes de ver tus datos. Trabajo dentro de tus sistemas siempre que se puede y no uso tu información en otros proyectos.
-  validar: Que firmas acuerdos, desde qué momento y dónde guardas los datos
+- pregunta: ¿Cómo cuidas mis datos? ¿Firmas un acuerdo de confidencialidad?
+  respuesta: Antes de que compartas información acordamos por escrito qué datos se usan, dónde quedan y quién los ve. Si tu empresa tiene su propio acuerdo de confidencialidad, lo revisamos en la primera llamada.
+  validar: que firmas acuerdos de confidencialidad y dónde guardas los datos
 - pregunta: ¿Cuánto tarda un tablero?
-  respuesta: Depende de cuántas fuentes haya que conectar y de qué tan ordenados estén los datos. Después del diagnóstico te doy una fecha de entrega.
-  validar: Si quieres decir un plazo típico en semanas
-- pregunta: ¿Trabajas remoto o presencial?
-  respuesta: Trabajo remoto desde Lima con equipos de cualquier ciudad. En Lima también puedo reunirme en tu oficina.
-  validar: Si vas a oficinas en Lima y si viajas
-- pregunta: ¿Qué accesos necesitas?
-  respuesta: Acceso de lectura a los datos que usará el tablero y a un espacio de trabajo de Power BI. Si tu empresa no puede darlo al inicio, empiezo con una copia de los archivos.
-  validar: Si aceptas empezar con copias de archivos
+  respuesta: Depende de cuántas fuentes haya que conectar y de qué tan ordenados estén los datos. Con eso claro, te doy una fecha de entrega antes de empezar.
+  validar: plazo típico en semanas
+- pregunta: ¿Trabajas de forma remota?
+  respuesta: Sí. Estoy en Lima y las reuniones, los avances y la entrega pueden hacerse por videollamada. Si necesitas una visita a tu oficina, lo vemos en la primera llamada.
+  validar: si vas a oficinas en Lima y si viajas
+- pregunta: ¿Qué accesos necesitas para empezar?
+  respuesta: Acceso de lectura a los datos que usará el tablero y un espacio de trabajo de Power BI donde publicarlo. La lista exacta sale de la primera llamada.
+  validar: si aceptas empezar con una copia de los archivos
 - pregunta: ¿Qué pasa después de la entrega?
-  respuesta: El tablero queda en tu cuenta de Power BI y se actualiza solo. Si necesitas cambios o vistas nuevas, seguimos con el soporte mensual.
-  validar: Si incluyes días de ajustes sin costo después de la entrega
+  respuesta: El tablero queda con su actualización programada, así que los datos nuevos entran solos. Si más adelante necesitas cambios o vistas nuevas, está el soporte mensual.
+  validar: si incluyes días de ajustes sin costo

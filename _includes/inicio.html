@@ -1,6 +1,6 @@
 {%- comment -%}
   El inicio, en español (/) y en inglés (/en/). Los textos salen de _data/textos.yml según "lang" de la página.
-  Orden: portada por sector, del desorden al tablero, casos, servicios, formatos, productos, quién está detrás y diagnóstico.
+  Orden: portada por sector, del desorden al tablero, casos, servicios, formatos, productos, quién está detrás, preguntas, diagnóstico y cierre.
 {%- endcomment -%}
 {%- assign idioma = page.lang | default: site.lang -%}
 {%- assign tx = site.data.textos[idioma] -%}
@@ -12,6 +12,7 @@
   <div class="wrap portada__cuerpo">
     <div class="portada__texto">
       <h1 id="titular">{{ tx.portada.titulo }}</h1>
+      <p class="entrada portada__soy">{{ tx.portada.soy }}</p>
       <p class="entrada js-entrada">{{ general.entrada }}</p>
       <div class="acciones">
         <a class="btn" href="{{ site.agenda }}" data-evento="click_agendar" data-lugar="portada">{{ tx.agendar }}</a>
@@ -52,3 +53,5 @@
 {% if idioma == "es" %}{% include preguntas.html %}{% endif %}
 
 {% include diagnostico.html %}
+
+{% include cierre.html %}

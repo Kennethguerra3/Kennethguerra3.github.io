@@ -1,0 +1,15 @@
+{%- comment -%} Cierre del inicio, después del diagnóstico: agendar es el botón principal y WhatsApp, el secundario. Textos en _data/textos.yml. {%- endcomment -%}
+<section class="final" id="agendar" data-menu="diagnostico" aria-labelledby="final-titulo">
+  <div class="wrap final__cuerpo">
+    <h2 id="final-titulo">{{ tx.cierre.titulo }}</h2>
+    <div>
+      <p class="entrada">{{ tx.cierre.texto }}</p>
+      <div class="acciones">
+        <a class="btn" href="{{ site.agenda }}" data-evento="click_agendar" data-lugar="cierre">{{ tx.agendar }}</a>
+        {%- if site.whatsapp %}
+        <a class="btn btn--linea" href="https://wa.me/{{ site.whatsapp }}?text={{ tx.whatsapp_texto | url_encode }}" target="_blank" rel="noopener" data-evento="click_whatsapp" data-lugar="cierre">{{ tx.cierre.whatsapp }}</a>
+        {%- endif %}
+      </div>
+    </div>
+  </div>
+</section>

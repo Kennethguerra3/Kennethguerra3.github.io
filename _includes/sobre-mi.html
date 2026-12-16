@@ -1,5 +1,5 @@
 {%- comment -%}
-  Quién está detrás: foto, tres líneas y la línea de tiempo. La foto sale sola cuando existe /img/kenneth.jpg (vertical 4:5,
+  Quién está detrás: foto, tres líneas, línea de tiempo y formación (_data/formacion.yml). La foto sale sola cuando existe /img/kenneth.jpg (vertical 4:5,
   mínimo 960 x 1200 px); mientras falte queda solo el texto. Los años están en _data/trayectoria.yml y los nombres en textos.yml.
 {%- endcomment -%}
 {%- assign foto = site.static_files | where: "path", "/img/kenneth.jpg" -%}
@@ -27,6 +27,16 @@
         <li style="--i:{{ forloop.index0 }}"><p class="linea__anio">{{ h.anio }}</p><h4>{{ tx.quien.hitos[forloop.index0] }}</h4></li>
         {%- endfor %}
       </ol>
+    </div>
+    <div class="formacion">
+      <h3>{{ tx.quien.formacion }}</h3>
+      <ul>
+        {%- for f in site.data.formacion %}
+        {%- assign anio = f.anio %}{% assign curso = f.titulo %}
+        {%- if idioma == "en" %}{% if f.en_anio %}{% assign anio = f.en_anio %}{% endif %}{% if f.en %}{% assign curso = f.en %}{% endif %}{% endif %}
+        <li>{{ anio }} · <strong>{{ curso }}</strong> · {{ f.lugar }}</li>
+        {%- endfor %}
+      </ul>
     </div>
     <details class="herramientas">
       <summary class="btn btn--linea"><span class="si-cerrado">{{ tx.quien.ver }}</span><span class="si-abierto">{{ tx.quien.ocultar }}</span></summary>

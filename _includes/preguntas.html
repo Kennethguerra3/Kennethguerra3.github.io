@@ -1,31 +1,25 @@
 {%- comment -%}
-  Preguntas frecuentes, de _data/preguntas.yml. Un borrador ("validar") solo se ve en local.
-  Publicada, la sección sale con tres preguntas listas o más, y FAQPage lleva exactamente las que se ven.
+  Preguntas frecuentes, de _data/preguntas.yml. Se ven siempre, y FAQPage lleva las mismas. Lo que falta confirmar ("validar")
+  sale marcado solo en local.
 {%- endcomment -%}
-{%- assign listas = site.data.preguntas | where_exp: "p", "p.validar == nil" -%}
-{%- assign visibles = listas -%}
-{%- if jekyll.environment == "development" %}{% assign visibles = site.data.preguntas %}{% endif -%}
-{%- if visibles.size >= 3 %}
+{%- assign visibles = site.data.preguntas -%}
 <section class="seccion" id="preguntas" aria-labelledby="preguntas-titulo">
   <div class="wrap preguntas">
     <h2 id="preguntas-titulo">Preguntas frecuentes</h2>
     <div class="preguntas__lista">
       {%- for p in visibles %}
       <details>
-        <summary>{{ p.pregunta }}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path class="cruz" d="M12 5v14"/></svg></summary>
-        <div><p>{{ p.respuesta }}</p>{% if p.validar %}<p><mark class="pendiente">[VALIDAR: {{ p.validar }}]</mark></p>{% endif %}</div>
+        <summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path class="cruz" d="M12 5v14"/></svg>{{ p.pregunta }}</summary>
+        <div><p>{{ p.respuesta }}</p>{% if p.validar and jekyll.environment == "development" %}<p><mark class="pendiente">[VALIDAR: {{ p.validar }}]</mark></p>{% endif %}</div>
       </details>
       {%- endfor %}
     </div>
   </div>
 </section>
-{%- if listas.size >= 3 %}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{%- for p in listas %}
+{%- for p in visibles %}
 {"@type":"Question","name":{{ p.pregunta | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ p.respuesta | jsonify }}}}{% unless forloop.last %},{% endunless %}
 {%- endfor %}
 ]}
 </script>
-{%- endif %}
-{%- endif %}

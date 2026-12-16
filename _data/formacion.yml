@@ -1,0 +1,6 @@
+# Formación de "Sobre mí", en el orden en que se ve. "en" es el texto para /en/; si falta, se usa el mismo.
+# Años: Wharton y Power BI, 2022; Zegel, desde abril de 2024 (CV de diciembre de 2026). El MBA lo indicó Kenneth el 16/12/2026.
+- { anio: En curso, en_anio: In progress, titulo: MBA, lugar: EAE Business School }
+- { anio: 2022, titulo: Business Analytics, lugar: The Wharton School }
+- { anio: 2022, titulo: Análisis de Datos con Power BI, en: Data Analysis with Power BI, lugar: Platzi }
+- { anio: Desde 2024, en_anio: Since 2024, titulo: Gestión Estratégica de Marketing, en: Strategic Marketing Management, lugar: Zegel IPAE }

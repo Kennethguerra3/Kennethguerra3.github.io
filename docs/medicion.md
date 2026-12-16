@@ -22,9 +22,11 @@ Los detalles de cada evento (por ejemplo, qué botón se usó) son propiedades p
 
 | Evento | Cuándo se envía | Detalles |
 |---|---|---|
-| `click_agendar` | Al pulsar un botón que abre la agenda | `lugar`: `encabezado`, `portada`, `proceso`, `contacto`, `barra` o `asistente` |
-| `elegir_sector` | Al elegir un sector en la portada | `sector`: `todos`, `mineria`, `fmcg`, `retail` o `distribucion` |
+| `click_agendar` | Al pulsar un botón que abre la agenda | `lugar`: `encabezado`, `portada`, `proceso`, `contacto`, `cierre`, `barra` o `asistente` |
+| `selector_sector` | Al elegir un sector en la portada | `sector`: `todos`, `mineria`, `fmcg`, `retail` o `distribucion` |
 | `servicio_quiero_esto` | Al pulsar "Quiero esto" en un servicio, que lleva al diagnóstico | `servicio` y `nombre` |
+| `formato_me_interesa` | Al pulsar "Me interesa" en un formato de trabajo, que lleva al diagnóstico | `formato` y `nombre` |
+| `click_whatsapp` | Al pulsar el botón de WhatsApp del cierre o de la página de Khipu | `lugar`: `cierre` o `khipu` |
 | `diag_start` | Con la primera respuesta del diagnóstico | Ninguno |
 | `diag_step_1` a `diag_step_5` | Al responder cada pregunta. Si la persona vuelve atrás y cambia su respuesta, se envía otra vez | Ninguno |
 | `diag_complete` | Al ver el resultado | Ninguno |
