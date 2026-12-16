@@ -6,10 +6,11 @@ resumen: Un visual propio de Power BI que recorre en 3D la flota, la planta conc
 herramientas: [Power BI, DAX, JavaScript, TypeScript, three.js]
 portada: /media/casos/mantenimiento-minero-3d/portada.jpg
 video: /media/casos/mantenimiento-minero-3d/demo.mp4
+video_portada: /media/casos/mantenimiento-minero-3d/video.jpg
 embed: "https://app.powerbi.com/view?r=eyJrIjoiOWY1NDY1ZjQtYjlkNS00YjVjLThkOTItYTU2MWFiZTRhYzFjIiwidCI6IjJhZTA0YzQ4LTVjMmQtNGU1Yy04YWFhLTNjZjU0ZGQ5NDIzOSIsImMiOjR9&pageName=e3a4b5c6d7e8f9a0b1c2"
 proporcion: 1.698
 leyenda: La simulación 3D publicada en Power BI, con la flota, la planta y las bombas de mina.
-cita: Lo difícil no fue el 3D, sino lograr que dijera exactamente lo mismo que el tablero. Si un color no coincide con la regla del negocio, la visual pierde la confianza del usuario.
+cita: Lo difícil no fue el 3D, sino lograr que dijera exactamente lo mismo que el tablero.
 pasos:
   - titulo: Preparé los datos en DAX.
     texto: Cinco medidas entregan las filas de cada tabla en JSON, ya filtradas por la página.
@@ -19,13 +20,13 @@ pasos:
     texto: Con figuras simples, sin cargar archivos de modelos 3D.
   - titulo: Lo empaqueté como visual de Power BI.
     texto: Con las herramientas oficiales de Microsoft, en un marco aislado y sin conexión a internet.
-  - titulo: La comparé con el modelo.
+  - titulo: Lo comparé con el modelo.
     texto: Registro por registro, hasta confirmar que no había diferencias.
 ---
 
 Le di una tercera dimensión a un tablero de Power BI de indicadores de mantenimiento minero. No es un render ni un video animado: es un visual que vive dentro del reporte, lee los mismos datos del modelo semántico con los filtros de la página y aplica las mismas reglas DAX.
 
-## Qué puede hacer quien la usa
+## Qué puede hacer quien lo usa
 
 Recorrer en 3D la flota trackless, la planta concentradora y las bombas de mina. Cada equipo aparece en su lugar con el color de su condición y, con un clic, abre su ficha con lecturas, límites y último diagnóstico.
 
@@ -39,6 +40,6 @@ También existe como un archivo HTML suelto, con una copia fija de los datos, pa
 
 ## Por qué importa que coincida con el reporte
 
-Si un color no coincide con la regla del negocio, la visual pierde la confianza del usuario. Por eso las reglas se copiaron del DAX del tablero y comparé registro por registro lo que entrega cada medida con los datos de la escena: 150 componentes, 148 puntos de medición, 84 filas de resumen y 11 bombas, sin diferencias.
+Si la escena y el reporte dicen cosas distintas, nadie confía en ninguno de los dos. Por eso copié las reglas del DAX del tablero y comparé registro por registro lo que entrega cada medida con los datos de la escena: 150 componentes, 148 puntos de medición, 84 filas de resumen y 11 bombas, sin diferencias.
 
 El reporte sigue siendo el lugar del análisis. La escena es otra forma de entregar el mismo modelo a quien necesita ver la operación de un vistazo.

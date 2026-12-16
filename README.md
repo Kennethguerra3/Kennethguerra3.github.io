@@ -1,6 +1,6 @@
 # kennethguerra3.github.io
 
-Portafolio de Jhon Guerra, analista de Business Intelligence e inteligencia comercial en Lima. Se publica con GitHub Pages en https://kennethguerra3.github.io.
+Portafolio de Kenneth Guerra, analista de Business Intelligence e inteligencia comercial en Lima. Se publica con GitHub Pages en https://kennethguerra3.github.io.
 
 GitHub Pages compila el sitio con Jekyll al subir cambios a `main`; no hay que instalar nada.
 
@@ -18,4 +18,6 @@ Para ocultar un caso sin borrarlo, agrega `published: false` en su encabezado.
 - `index.html`: portada con los casos, servicios, productos, stack y contacto.
 - `_casos/`: un archivo por caso.
 - `_layouts/` e `_includes/`: plantillas de las páginas y piezas reutilizables.
-- `styles.css` y `main.js`: estilos (paleta de marca, tema claro y oscuro) y reproducción de los videos.
+- `404.html`: página de error.
+- `media/inicio/`: el clip de la portada, grabado del tablero de sismos.
+- `styles.css` y `main.js`: estilos (paleta de marca, tema claro y oscuro), videos, pantalla completa de los tableros y visor de imágenes.

@@ -56,7 +56,21 @@ document.querySelectorAll(".js-cine").forEach((marco) => {
   const salir = marco.querySelector(".js-cine-salir");
   const paginas = marco.parentElement.querySelectorAll(".js-cine-paginas");
   if (!abrir || !salir) return;
+  const aviso = marco.parentElement.querySelector(".js-cine-aviso");
   let altura = 0;
+
+  // Hasta que Power BI responde se ve "Cargando el tablero". Si tarda, se muestra igual y se ofrece el enlace directo.
+  marco.classList.add("is-cargando");
+  const tarde = setTimeout(() => {
+    marco.classList.remove("is-cargando");
+    if (aviso) aviso.hidden = false;
+  }, 15000);
+  marco.querySelector("iframe").addEventListener("load", () => {
+    clearTimeout(tarde);
+    if (aviso) aviso.hidden = true;
+    // Power BI responde antes de dibujar: en ese tramo solo habría un cuadro en blanco.
+    setTimeout(() => marco.classList.remove("is-cargando"), 6000);
+  }, { once: true });
 
   const verBarra = (si) => {
     marco.classList.toggle("con-barra", si);
@@ -106,3 +120,37 @@ document.querySelectorAll(".js-cine").forEach((marco) => {
 
   abrir.hidden = false;
 });
+
+// Capturas de un caso: se amplían en la misma página. En celular se abre la imagen, que permite acercar con los dedos.
+(() => {
+  const visor = document.querySelector(".js-visor");
+  if (!visor || !visor.showModal) return;
+  const enlaces = [...document.querySelectorAll(".js-ampliar")];
+  const img = visor.querySelector("img");
+  const titulo = visor.querySelector("#visor-titulo");
+  let actual = 0;
+
+  const ver = (i) => {
+    actual = (i + enlaces.length) % enlaces.length;
+    const enlace = enlaces[actual];
+    img.src = enlace.href;
+    img.alt = enlace.querySelector("img").alt;
+    const nombre = enlace.parentElement.querySelector("strong").textContent.replace(/\.$/, "");
+    titulo.textContent = `${nombre} (${actual + 1} de ${enlaces.length})`;
+  };
+
+  enlaces.forEach((enlace, i) => enlace.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || matchMedia("(max-width: 640px)").matches) return;
+    e.preventDefault();
+    ver(i);
+    visor.showModal();
+  }));
+  visor.querySelector(".js-visor-antes").addEventListener("click", () => ver(actual - 1));
+  visor.querySelector(".js-visor-despues").addEventListener("click", () => ver(actual + 1));
+  visor.querySelector(".js-visor-cerrar").addEventListener("click", () => visor.close());
+  visor.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") ver(actual - 1);
+    if (e.key === "ArrowRight") ver(actual + 1);
+  });
+  visor.addEventListener("close", () => enlaces[actual].focus());
+})();

@@ -1,0 +1,13 @@
+{%- comment -%} Cierre de cada página. Parámetros: titulo, texto. {%- endcomment -%}
+<section class="contact wrap" id="contacto" aria-labelledby="contacto-titulo">
+  <div class="contact__inner">
+    <h2 id="contacto-titulo">{{ include.titulo }}</h2>
+    <div>
+      <p>{{ include.texto }}</p>
+      <div class="contact__actions">
+        <a class="btn" href="{{ site.agenda }}">Agendar 30 minutos</a>
+        <a class="btn btn--ghost" href="{{ site.linkedin }}">Escribirme por LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>

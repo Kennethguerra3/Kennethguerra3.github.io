@@ -4,16 +4,23 @@ layout: default
 {%- assign casos = site.casos | sort: "orden" -%}
 
 <section class="hero" id="inicio">
-  <div class="wrap">
+  <div class="hero__text">
     <h1 class="hero__title">Tu operación ya tiene los datos. Yo hago que se entiendan de un vistazo.</h1>
-    <div class="hero__row">
-      <p class="hero__lead">Soy Jhon Guerra, analista de Business Intelligence en Lima. Construyo tableros en Power BI, modelos de datos y herramientas a medida para equipos comerciales, logísticos y de mantenimiento.</p>
-      <div class="hero__actions">
-        <a class="btn" href="{{ site.agenda }}">Agendar 30 minutos</a>
-        <a class="btn btn--ghost" href="#casos">Ver los casos</a>
-      </div>
+    <p class="hero__lead">Soy <strong>{{ site.title }}</strong>, analista de Business Intelligence en Lima. Construyo tableros en Power BI, modelos de datos y herramientas a medida para equipos comerciales, logísticos y de mantenimiento.</p>
+    <div class="hero__actions">
+      <a class="btn" href="{{ site.agenda }}">Agendar 30 minutos</a>
+      <a class="btn btn--ghost" href="#casos">Ver los casos</a>
     </div>
   </div>
+  <figure class="hero__stage">
+    <div class="hero__marco">
+      <video class="js-video" muted loop playsinline preload="none" width="1120" height="812" poster="{{ '/media/inicio/sismos.jpg' | relative_url }}" aria-label="Mapa 3D del Perú donde aparecen los sismos registrados, año por año, junto a la fosa Perú-Chile">
+        <source src="{{ '/media/inicio/sismos.mp4' | relative_url }}" type="video/mp4">
+      </video>
+      <button class="screen__toggle js-video-toggle" type="button">Reproducir</button>
+    </div>
+    <figcaption>Los sismos del Perú, año por año desde 1960, grabados de uno de mis tableros. <a href="{{ '/casos/riesgos-peru-3d/' | relative_url }}">Explorar el tablero</a></figcaption>
+  </figure>
 </section>
 
 <section class="cases" id="casos" aria-labelledby="casos-titulo">
@@ -34,7 +41,7 @@ layout: default
 </section>
 
 <section class="services" id="servicios" aria-labelledby="servicios-titulo">
-  <div class="wrap">
+  <div class="wrap split">
     <h2 id="servicios-titulo">En qué te puedo ayudar</h2>
     <div class="services__list">
       <article class="service">
@@ -47,7 +54,7 @@ layout: default
       </article>
       <article class="service">
         <h3>Inteligencia territorial</h3>
-        <p>Geolocalización de clientes, segmentación de cartera y rutas de venta a nivel nacional con QGIS, ArcGIS y MapInfo. He geolocalizado más de 15 000 negocios.</p>
+        <p>Geolocalización de clientes, segmentación de cartera y rutas de venta a nivel nacional con QGIS, ArcGIS y MapInfo.</p>
       </article>
       <article class="service">
         <h3>Visualizaciones a medida</h3>
@@ -57,16 +64,19 @@ layout: default
   </div>
 </section>
 
-<section class="facts" aria-label="Trayectoria en cifras">
-  <div class="wrap">
-    <p class="facts__text">Trabajo en analítica comercial desde <strong>2010</strong>. He geolocalizado más de <strong>15 000 negocios</strong>, opero <strong>5 productos propios</strong> en producción y mis plantillas de bases de datos suman <strong>65 despliegues</strong> en Railway.</p>
+<section class="facts" aria-labelledby="trayectoria-titulo">
+  <div class="wrap split">
+    <h2 id="trayectoria-titulo">Trayectoria</h2>
+    <p class="facts__text">Trabajo en analítica comercial desde <strong>2010</strong>. He geolocalizado más de <strong>15&nbsp;000&nbsp;negocios</strong>, opero <strong>5&nbsp;productos propios</strong> en producción y mis plantillas de bases de datos suman <strong>65&nbsp;despliegues</strong> en Railway.</p>
   </div>
 </section>
 
 <section class="products" id="productos" aria-labelledby="productos-titulo">
-  <div class="wrap">
-    <h2 id="productos-titulo">Productos que construí y opero</h2>
-    <p class="section-lead">No solo hago tableros: también diseño, programo y mantengo software en la nube para negocios peruanos.</p>
+  <div class="wrap split">
+    <div>
+      <h2 id="productos-titulo">Productos que construí y opero</h2>
+      <p class="section-lead">También diseño, programo y mantengo software en la nube para negocios peruanos.</p>
+    </div>
     <ul class="products__list">
       <li>
         <a href="https://statdeck.lat/">StatDeck</a>
@@ -98,7 +108,7 @@ layout: default
 </section>
 
 <section class="stack" aria-labelledby="stack-titulo">
-  <div class="wrap">
+  <div class="wrap split">
     <h2 id="stack-titulo">Con qué trabajo</h2>
     <dl class="stack__list">
       <div><dt>BI y analítica</dt><dd>Power BI, DAX, Power Query, Looker, Python, Pandas</dd></div>
@@ -111,12 +121,4 @@ layout: default
   </div>
 </section>
 
-<section class="contact" id="contacto" aria-labelledby="contacto-titulo">
-  <div class="wrap contact__inner">
-    <h2 id="contacto-titulo">¿Tienes un reto de datos, territorio u operación comercial?</h2>
-    <p>Cuéntame qué decisión necesitas tomar y con qué datos cuentas. En 30 minutos vemos si puedo ayudarte y cómo.</p>
-    <div class="contact__actions">
-      <a class="btn" href="{{ site.agenda }}">Agendar 30 minutos</a>
-    </div>
-  </div>
-</section>
+{% include contacto.html titulo="¿Tienes un reto de datos, territorio u operación comercial?" texto="Cuéntame qué decisión necesitas tomar y con qué datos cuentas. En 30 minutos vemos si puedo ayudarte y cómo." %}

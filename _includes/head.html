@@ -1,9 +1,9 @@
 {%- if page.layout == "caso" -%}
-  {%- assign titulo = page.title | append: " · Casos de Power BI · " | append: site.title -%}
+  {%- assign titulo = page.title | append: ", caso de Power BI de " | append: site.title -%}
   {%- assign descripcion = page.resumen | default: site.description -%}
   {%- if page.portada -%}{%- assign imagen = page.portada | absolute_url -%}{%- else -%}{%- assign imagen = "/media/og.jpg" | absolute_url -%}{%- endif -%}
 {%- else -%}
-  {%- assign titulo = site.title | append: " · " | append: site.tagline -%}
+  {%- if page.title -%}{%- assign titulo = page.title | append: ", " | append: site.title -%}{%- else -%}{%- assign titulo = site.title | append: ", " | append: site.tagline -%}{%- endif -%}
   {%- assign descripcion = site.description -%}
   {%- assign imagen = "/media/og.jpg" | absolute_url -%}
 {%- endif -%}
@@ -12,11 +12,14 @@
 <title>{{ titulo }}</title>
 <meta name="description" content="{{ descripcion | strip_html | strip_newlines | escape }}">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#170F49">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#170F49" media="(prefers-color-scheme: dark)">
+<meta name="author" content="{{ site.title }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
 
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:locale" content="es_PE">
 <meta property="og:title" content="{{ titulo | escape }}">
 <meta property="og:description" content="{{ descripcion | strip_html | strip_newlines | escape }}">
@@ -28,3 +31,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
+{%- if page.url == "/" %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"{{ site.title }}","url":"{{ '/' | absolute_url }}","jobTitle":"Analista de Business Intelligence","address":{"@type":"PostalAddress","addressLocality":"Lima","addressCountry":"PE"},"sameAs":["{{ site.linkedin }}","https://github.com/Kennethguerra3"]}
+</script>
+{%- endif %}
