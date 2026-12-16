@@ -1,0 +1,71 @@
+{%- comment -%}
+  Khipu, el modelo de lenguaje propio (en desarrollo). Cada cuerda es un tamaño del modelo, en millones de parámetros y anudado en decimal.
+  Datos del proyecto (carpeta modelo_propio) al 10/12/2026: 29 807 520 parámetros (automejora/CAMPEON.json), 97 241 856 (salidas_97m_base/log_97m.txt)
+  y 320 000 000 previstos (PLAN_300M.md, sección 3). Motor: PLAN_MOTOR_RUST.md, cierre de la fase B. Primer entrenamiento: 5/11/2026.
+  Cuando el de 320 se entrene, quita la clase khipu__cuerda--prevista y cambia "Previsto".
+{%- endcomment -%}
+<section class="marca" id="khipu" aria-labelledby="khipu-titulo">
+  <div class="wrap khipu">
+    <div class="khipu__texto">
+      <h2 id="khipu-titulo">Khipu, mi propio modelo de inteligencia artificial</h2>
+      <p class="entrada">Es un modelo de lenguaje en español que entreno desde cero, sin partir de otro. Está en desarrollo: todavía no es un producto.</p>
+      <ul class="khipu__puntos">
+        <li><h3>Aprende desde cero</h3><p>Ya entrené versiones de 30 y 97 millones de parámetros, los valores que el modelo ajusta al aprender. La siguiente está prevista en 320.</p></li>
+        <li><h3>Corre en un motor propio</h3><p>Está escrito en Rust, sin librerías externas. En las pruebas da el mismo texto que la versión con la que lo entreno.</p></li>
+        <li><h3>Crece solo si las pruebas mejoran</h3><p>Mido cada cambio en matemática, programación y DAX, el lenguaje de Power BI. Si empeora, lo descarto.</p></li>
+      </ul>
+    </div>
+    <figure class="khipu__figura js-repite" data-dura="2600">
+      <svg class="khipu__dibujo" viewBox="0 0 340 408" role="img" aria-label="Khipu de tres cuerdas. La primera tiene 3 nudos en las decenas: 30 millones de parámetros, entrenado. La segunda, 9 en las decenas y 7 en las unidades: 97 millones, entrenado. La tercera, 3 en las centenas y 2 en las decenas: 320 millones, previsto.">
+        <path class="khipu__nivel" d="M76 80H336M76 168H336M76 270H336"/>
+        <g class="khipu__guia"><text x="0" y="85">Centenas</text><text x="0" y="173">Decenas</text><text x="0" y="275">Unidades</text></g>
+        <g class="khipu__cuerda" style="--i:0">
+          <path class="khipu__hilo" d="M122 34C136 135.3 108 236.7 122 338"/><path class="khipu__torcido" d="M122 34C136 135.3 108 236.7 122 338"/><path class="khipu__fleco" d="M122 338l-5 11M122 338v12M122 338l5 11"/>
+          <g class="khipu__nudos">
+<ellipse cx="123.9" cy="157" rx="9" ry="4.6" transform="rotate(-14 123.9 157)"/>
+<ellipse cx="123.2" cy="168" rx="9" ry="4.6" transform="rotate(-14 123.2 168)"/>
+<ellipse cx="122.5" cy="179" rx="9" ry="4.6" transform="rotate(-14 122.5 179)"/>
+</g>
+          <path class="khipu__lazo" d="M115 30q7 12 14 0"/>
+        </g>
+        <g class="khipu__cuerda" style="--i:1">
+          <path class="khipu__hilo" d="M208 34C193 135.3 223 236.7 208 338"/><path class="khipu__torcido" d="M208 34C193 135.3 223 236.7 208 338"/><path class="khipu__fleco" d="M208 338l-5 11M208 338v12M208 338l5 11"/>
+          <g class="khipu__nudos">
+<ellipse cx="204.2" cy="124" rx="9" ry="4.6" transform="rotate(-14 204.2 124)"/>
+<ellipse cx="204.7" cy="135" rx="9" ry="4.6" transform="rotate(-14 204.7 135)"/>
+<ellipse cx="205.2" cy="146" rx="9" ry="4.6" transform="rotate(-14 205.2 146)"/>
+<ellipse cx="205.9" cy="157" rx="9" ry="4.6" transform="rotate(-14 205.9 157)"/>
+<ellipse cx="206.7" cy="168" rx="9" ry="4.6" transform="rotate(-14 206.7 168)"/>
+<ellipse cx="207.5" cy="179" rx="9" ry="4.6" transform="rotate(-14 207.5 179)"/>
+<ellipse cx="208.3" cy="190" rx="9" ry="4.6" transform="rotate(-14 208.3 190)"/>
+<ellipse cx="209.1" cy="201" rx="9" ry="4.6" transform="rotate(-14 209.1 201)"/>
+<ellipse cx="209.9" cy="212" rx="9" ry="4.6" transform="rotate(-14 209.9 212)"/>
+<ellipse cx="211.9" cy="249" rx="8" ry="3.8" transform="rotate(-14 211.9 249)"/>
+<ellipse cx="212.1" cy="256" rx="8" ry="3.8" transform="rotate(-14 212.1 256)"/>
+<ellipse cx="212.2" cy="263" rx="8" ry="3.8" transform="rotate(-14 212.2 263)"/>
+<ellipse cx="212.3" cy="270" rx="8" ry="3.8" transform="rotate(-14 212.3 270)"/>
+<ellipse cx="212.3" cy="277" rx="8" ry="3.8" transform="rotate(-14 212.3 277)"/>
+<ellipse cx="212.2" cy="284" rx="8" ry="3.8" transform="rotate(-14 212.2 284)"/>
+<ellipse cx="212.1" cy="291" rx="8" ry="3.8" transform="rotate(-14 212.1 291)"/>
+</g>
+          <path class="khipu__lazo" d="M201 30q7 12 14 0"/>
+        </g>
+        <g class="khipu__cuerda khipu__cuerda--prevista" style="--i:2">
+          <path class="khipu__hilo" d="M294 34C307 135.3 281 236.7 294 338"/><path class="khipu__torcido" d="M294 34C307 135.3 281 236.7 294 338"/><path class="khipu__fleco" d="M294 338l-5 11M294 338v12M294 338l5 11"/>
+          <g class="khipu__nudos">
+<ellipse cx="297" cy="68" rx="9" ry="5" transform="rotate(-14 297 68)"/>
+<ellipse cx="297.5" cy="80" rx="9" ry="5" transform="rotate(-14 297.5 80)"/>
+<ellipse cx="297.7" cy="92" rx="9" ry="5" transform="rotate(-14 297.7 92)"/>
+<ellipse cx="295.5" cy="162.5" rx="9" ry="4.6" transform="rotate(-14 295.5 162.5)"/>
+<ellipse cx="294.8" cy="173.5" rx="9" ry="4.6" transform="rotate(-14 294.8 173.5)"/>
+</g>
+          <path class="khipu__lazo" d="M287 30q7 12 14 0"/>
+        </g>
+        <path class="khipu__principal" d="M78 29C130 21 170 35 218 28S300 24 338 29"/>
+        <g class="khipu__valor"><text x="122" y="376">30 M</text><text x="208" y="376">97 M</text><text x="294" y="376">320 M</text></g>
+        <g class="khipu__estado"><text x="122" y="398">Entrenado</text><text x="208" y="398">Entrenado</text><text x="294" y="398">Previsto</text></g>
+      </svg>
+      <figcaption>El khipu es el registro inca de cuerdas y nudos. Aquí cada cuerda es un modelo, en millones de parámetros: cuenta los nudos de cada nivel. Sin nudos es cero.</figcaption>
+    </figure>
+  </div>
+</section>

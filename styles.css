@@ -416,7 +416,8 @@ h2 + .entrada { margin-top: var(--e2); }
 }
 
 /* Línea de tiempo: vertical en celular, en filas de --hitos con sitio. El eje se tiende y enciende cada hito al pasar */
-.linea { --hitos: 5; margin-top: var(--e5); }
+.linea { --hitos: 4; margin-top: var(--e5); }
+@media (min-width: 75rem) { .linea { --hitos: 6; } }
 .linea ol { position: relative; display: grid; }
 .linea ol::before { content: ""; position: absolute; left: 0.3125rem; top: 0.6rem; bottom: 0; width: 2px; background: var(--control); transform-origin: top left; }
 .linea li { position: relative; padding: 0 0 var(--e4) var(--e4); }
@@ -437,9 +438,10 @@ h2 + .entrada { margin-top: var(--e2); }
   .linea li::before { top: 0; }
   /* Cada hito lleva su tramo del eje hasta el siguiente; el último de la fila llega al borde */
   .linea li:not(:last-child)::after { content: ""; position: absolute; left: 0; top: 0.3125rem; width: calc(100% + var(--e3)); height: 2px; background: var(--control); transform-origin: left; }
-  .linea li:nth-child(5n)::after { width: 100%; }
   .linea__anio span { display: block; margin: 0.15rem 0 0; }
 }
+@media (min-width: 60rem) and (max-width: 74.99rem) { .linea li:nth-child(4n)::after { width: 100%; } }
+@media (min-width: 75rem) { .linea li:nth-child(6n)::after { width: 100%; } }
 
 /* ---------- 10. Proceso ---------- */
 .proceso { display: grid; margin-top: var(--e5); }
@@ -485,6 +487,38 @@ h2 + .entrada { margin-top: var(--e2); }
   .producto:first-child p:not(.etiqueta) { font-size: 1.125rem; max-width: 38ch; }
   .producto:first-child .producto__imagen img { object-position: top; }
   .producto:first-child h3 { font-size: var(--t-h3); }
+}
+
+/* ---------- 11b. Khipu: modelo propio ----------
+   El dibujo es un número: centenas arriba, decenas al medio, unidades abajo. La cuerda prevista va hueca y en naranja. */
+.khipu { padding-block: var(--aire); display: grid; gap: var(--e5); }
+.khipu > * { min-width: 0; }
+.khipu__texto h2 { max-width: 18ch; }
+.khipu__puntos { margin-top: var(--e4); display: grid; gap: var(--e3); }
+.khipu__puntos li { padding-top: var(--e2); border-top: 1px solid var(--linea); }
+.khipu__puntos h3 { font-size: 1.125rem; letter-spacing: -0.01em; }
+.khipu__puntos p { margin-top: 0.35rem; color: var(--texto-2); font-size: 1rem; max-width: 58ch; }
+.khipu__figura { width: 100%; max-width: 30rem; }
+.khipu__dibujo { width: 100%; height: auto; overflow: visible; }
+.khipu__dibujo text { font-family: var(--letra); font-size: 14px; fill: var(--texto-2); }
+.khipu__valor text, .khipu__estado text { text-anchor: middle; }
+.khipu__valor text { font-family: var(--mono); font-weight: 500; font-size: 20px; letter-spacing: -0.04em; fill: var(--texto); }
+.khipu__nivel { fill: none; stroke: var(--linea); stroke-width: 1; stroke-dasharray: 2 5; }
+.khipu__principal { fill: none; stroke: var(--texto); stroke-width: 9; stroke-linecap: round; }
+.khipu__cuerda { --hebra: var(--cian); }
+.khipu__cuerda--prevista { --hebra: var(--naranja); }
+.khipu__hilo, .khipu__fleco, .khipu__lazo { fill: none; stroke: var(--hebra); stroke-linecap: round; }
+.khipu__hilo { stroke-width: 5; }
+.khipu__torcido { fill: none; stroke: var(--marca); stroke-width: 5; stroke-dasharray: 1 5; opacity: 0.45; }
+.khipu__fleco { stroke-width: 2; }
+.khipu__lazo { stroke-width: 5; }
+.khipu__nudos ellipse { fill: var(--hebra); stroke: var(--marca); stroke-width: 1.5; }
+.khipu__cuerda--prevista .khipu__nudos ellipse { fill: var(--marca); stroke: var(--hebra); stroke-width: 2; }
+.khipu__figura figcaption { margin-top: var(--e3); font-size: var(--t-chico); line-height: 1.5; color: var(--texto-2); max-width: 52ch; }
+@media (max-width: 23rem) { .khipu__dibujo text { font-size: 16px; } .khipu__valor text { font-size: 21px; } }
+@media (min-width: 60rem) {
+  .khipu { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(3rem, 7vw, 7rem); align-items: center; }
+  .khipu__figura { justify-self: end; }
 }
 
 /* ---------- 12. Sobre mí y herramientas ---------- */
@@ -581,10 +615,16 @@ h2 + .entrada { margin-top: var(--e2); }
 .proceso.is-repite li::after { animation: tender 450ms calc(150ms + var(--n, 0) * 450ms) linear backwards; }
 .proceso li:nth-child(2) { --n: 1; } .proceso li:nth-child(3) { --n: 2; } .proceso li:nth-child(4) { --n: 3; }
 /* Línea de tiempo */
-.linea.is-repite ol::before { animation: bajar 2.5s linear backwards; }
+.linea.is-repite ol::before { animation: bajar 2.75s linear backwards; }
 .linea.is-repite li::before { animation: prender 400ms calc(var(--i) * 250ms) var(--salida) backwards; }
 .linea.is-repite li > * { animation: asomar 400ms calc(var(--i) * 250ms) linear backwards; }
 @media (min-width: 60rem) { .linea.is-repite li::after { animation: tender 250ms calc(var(--i) * 250ms) linear backwards; } }
+/* Khipu: cada cuerda cae y después se ven sus nudos */
+.is-repite .khipu__cuerda { transform-origin: 0 34px; animation: bajar 900ms calc(var(--i) * 350ms) var(--salida) backwards; }
+.is-repite .khipu__nudos { animation: asomar 400ms calc(700ms + var(--i) * 350ms) linear backwards; }
+.is-repite :is(.khipu__valor, .khipu__estado) text { animation: asomar 400ms 900ms linear backwards; }
+.is-repite :is(.khipu__valor, .khipu__estado) text:nth-child(2) { animation-delay: 1250ms; }
+.is-repite :is(.khipu__valor, .khipu__estado) text:nth-child(3) { animation-delay: 1600ms; }
 .en-espera :is(*, *::before, *::after) { animation-play-state: paused !important; }
 
 /* ---------- 16. Página de un caso ---------- */
@@ -765,4 +805,4 @@ html:has(.is-fija) { overflow: hidden; }
 .visor__img { width: 100%; height: 100%; object-fit: contain; }
 html:has(.visor[open]) { overflow: hidden; }
 
-@media (forced-colors: active) { .p, .dep__puntos, .traza, .barras path, .zona, .paso path { stroke: CanvasText; } .btn { border: 1px solid ButtonText; } }
+@media (forced-colors: active) { .p, .dep__puntos, .traza, .barras path, .zona, .paso path, .khipu__dibujo :is(path, ellipse) { stroke: CanvasText; } .btn { border: 1px solid ButtonText; } }

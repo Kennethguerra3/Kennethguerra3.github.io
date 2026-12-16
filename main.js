@@ -70,8 +70,8 @@ const dibujar = (el) => {
   document.querySelectorAll(".js-repite").forEach((el) => ojo.observe(el));
 })();
 
-// Los gráficos de servicios se dibujan otra vez al pasar el mouse o tocarlos, también con movimiento reducido
-document.querySelectorAll(".servicio.js-repite").forEach((el) => {
+// Los gráficos de servicios y el khipu se dibujan otra vez al pasar el mouse o tocarlos, también con movimiento reducido
+document.querySelectorAll(".servicio.js-repite, .khipu__figura").forEach((el) => {
   const otra = () => { if (!el.classList.contains("is-repite")) dibujar(el); };
   el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") otra(); });
   el.addEventListener("click", (e) => { if (e.target.closest("svg")) otra(); });

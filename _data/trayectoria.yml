@@ -5,8 +5,9 @@
 #               Resumlo y WabaOmni, registro del dominio (RDAP)
 #   plantillas  creación de cada repositorio en GitHub
 #   casos       publicación en este sitio
+#   Khipu       primer entrenamiento del modelo propio, 5/11/2026
 # Finanzas PE no aparece porque falta su fecha de inicio.
-# En pantallas anchas se reparte en filas de cinco (--hitos en styles.css).
+# En pantallas anchas se reparte en filas de cuatro o seis (--hitos en styles.css).
 - anio: 2010
   titulo: Analista comercial
   texto: Empiezo en una distribuidora de consumo masivo.
@@ -37,6 +38,10 @@
   mes: Agosto
   titulo: WabaOmni
   texto: Registro el dominio de mi producto de atención por WhatsApp.
+- anio: 2026
+  mes: Noviembre
+  titulo: Khipu
+  texto: Empiezo a entrenar mi propio modelo de inteligencia artificial.
 - anio: 2026
   mes: Diciembre
   titulo: Dos casos en 3D
