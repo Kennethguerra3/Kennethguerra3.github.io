@@ -291,8 +291,9 @@ html:has(.cab__menu:popover-open) { overflow: hidden; }
 .total__n::after { content: counter(miles) var(--miles-fin, "\2009 000"); }
 .total__que { display: block; margin-top: 0.4rem; font-size: var(--t-chico); color: var(--texto-2); }
 .lectura--comercios .btn { justify-self: start; }
+/* Angosto: el botón baja a la izquierda, lejos de WhatsApp, que está fijo abajo a la derecha */
+@container lamina (max-width: 28.99rem) { .lectura--comercios { grid-template-columns: minmax(0, 1fr); } }
 .leyenda-punto::before { content: ""; display: inline-block; width: 0.65rem; height: 0.65rem; margin-right: 0.5rem; border-radius: 50%; background: var(--cian); }
-@container lamina (max-width: 28.99rem) { .lectura--comercios { grid-template-columns: minmax(0, 1fr) auto; } .lectura--comercios .btn { align-self: end; } }
 @media (max-width: 33.99rem) { .portada .acciones .btn { padding-inline: 1.15rem; } }
 
 /* Al abrir: una ola enciende los departamentos de norte a sur en 2,5 s, a la par del contador */
@@ -891,8 +892,16 @@ html:has(.is-cine, .is-fija) :is(.wsp, .barra, .arriba) { display: none; }
 /* Power BI agrega 60 px bajo la página, la barra de zoom (24) y la de navegación (36): quedan fuera del marco */
 .screen__frame--embed { --barras: 60px; aspect-ratio: auto; }
 .cine__pagina { position: relative; overflow: hidden; aspect-ratio: var(--proporcion); }
-/* Mientras Power BI arranca se ve este aviso y no un cuadro en blanco */
-.cine__espera { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; background: var(--tablero); color: var(--sobre-tablero); font-size: var(--t-chico); }
+/* Captura del tablero con su botón. Toda la captura se puede tocar */
+.cine__captura, .cine__tapa { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cine__captura { object-fit: contain; }
+.cine__tapa { display: grid; place-items: center; text-decoration: none; }
+.cine__tapa:active .btn { transform: scale(0.97); }
+.cine__tapa:focus-visible { outline: 3px solid var(--boton); outline-offset: -3px; }
+@media (hover: hover) and (pointer: fine) { .cine__tapa:hover .btn { background: var(--boton-fuerte); border-color: var(--boton-fuerte); } }
+/* Mientras Power BI arranca, la captura queda oscurecida con este aviso */
+.cine__espera { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; background: color-mix(in srgb, var(--tablero) 80%, transparent); color: var(--sobre-tablero); font-weight: 600; }
+.cine__espera:empty { visibility: hidden; }
 .cine__espera::after { content: ""; width: 9rem; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--boton), transparent) 0 0 / 50% 100% no-repeat var(--tablero-2); }
 :root:not([data-mov="no"]) .is-cargando .cine__espera::after { animation: espera 1.4s ease-in-out infinite alternate; }
 @keyframes espera { to { background-position: 100% 0; } }

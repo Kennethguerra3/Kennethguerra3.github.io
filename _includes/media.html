@@ -1,6 +1,7 @@
 {%- comment -%}
   Muestra el medio de un caso: el tablero de Power BI embebido si hay enlace
   y se pidió la versión interactiva; si no, el video; si no, la portada.
+  El tablero pesa unos 7 MB: primero se ve su captura (tapa) y main.js lo carga al tocarla. Sin JavaScript, la captura abre Power BI.
   Parámetros: caso (obligatorio), interactivo (true/false).
 {%- endcomment -%}
 {%- assign c = include.caso -%}
@@ -20,8 +21,14 @@
 {%- comment %} Sin allowfullscreen a propósito: la pantalla completa de Power BI deja barras blancas. {% endcomment %}
 <div class="screen__frame screen__frame--embed js-cine">
   <div class="cine__pagina">
-    <p class="cine__espera" aria-hidden="true">Cargando el tablero</p>
-    <iframe class="screen__embed" title="Tablero de Power BI: {{ c.title | escape }}" src="{{ c.embed }}" loading="lazy"></iframe>
+    {%- if c.tapa %}
+    <img class="cine__captura" src="{{ c.tapa | append: '-1366.webp' | relative_url }}" srcset="{{ c.tapa | append: '-683.webp' | relative_url }} 683w, {{ c.tapa | append: '-1366.webp' | relative_url }} 1366w" sizes="(max-width: 640px) 100vw, 90vw" width="1366" height="768" alt="" fetchpriority="high">
+    {%- else %}
+    <img class="cine__captura" src="{{ c.portada | relative_url }}" alt="" fetchpriority="high">
+    {%- endif %}
+    <a class="cine__tapa js-cine-tapa" href="{{ c.embed }}" aria-label="Abrir el tablero: {{ c.title | escape }}"><span class="btn">Abrir el tablero</span></a>
+    <p class="cine__espera js-cine-espera" role="status"></p>
+    <template><iframe class="screen__embed" title="Tablero de Power BI: {{ c.title | escape }}" src="{{ c.embed }}"></iframe></template>
   </div>
   <div class="cine__controles">
     {%- if c.paginas > 1 %}

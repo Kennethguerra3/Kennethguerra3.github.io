@@ -26,6 +26,7 @@ inicio:
 herramientas: [Power BI, DAX, Power Query, Python, PostgreSQL, TypeScript, three.js]
 portada: /media/casos/riesgos-peru-3d/portada.jpg
 embed: "https://app.powerbi.com/view?r=eyJrIjoiZTdhZTY2ZWEtNzVjYy00YTQ3LTg3NjktZmQ0ZjRhYzUzMDBlIiwidCI6IjJhZTA0YzQ4LTVjMmQtNGU1Yy04YWFhLTNjZjU0ZGQ5NDIzOSIsImMiOjR9"
+tapa: /media/casos/riesgos-peru-3d/tablero
 paginas: 4
 leyenda: El tablero publicado en Power BI, con sus cuatro páginas (Sismos, El Niño, Lluvias y dengue, y Salud de fuentes).
 cita: Un sismo no se puede predecir. Por eso el tablero habla de probabilidades y deja claro qué es un dato medido, qué es un cálculo y qué es un esquema.

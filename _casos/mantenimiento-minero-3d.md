@@ -26,6 +26,7 @@ portada: /media/casos/mantenimiento-minero-3d/portada.jpg
 video: /media/casos/mantenimiento-minero-3d/demo.mp4
 video_portada: /media/casos/mantenimiento-minero-3d/video.jpg
 embed: "https://app.powerbi.com/view?r=eyJrIjoiOWY1NDY1ZjQtYjlkNS00YjVjLThkOTItYTU2MWFiZTRhYzFjIiwidCI6IjJhZTA0YzQ4LTVjMmQtNGU1Yy04YWFhLTNjZjU0ZGQ5NDIzOSIsImMiOjR9&pageName=e3a4b5c6d7e8f9a0b1c2"
+tapa: /media/casos/mantenimiento-minero-3d/tablero
 proporcion: 1.698
 leyenda: La simulación 3D publicada en Power BI, con la flota, la planta y las bombas de mina.
 cita: Lo difícil no fue el 3D, sino lograr que dijera exactamente lo mismo que el tablero.

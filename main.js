@@ -320,18 +320,36 @@ document.querySelectorAll(".js-cine").forEach((marco) => {
   const aviso = marco.parentElement.querySelector(".js-cine-aviso");
   let altura = 0;
 
-  // Hasta que Power BI responde se ve "Cargando el tablero". Si tarda, se muestra igual y se ofrece el enlace directo.
-  marco.classList.add("is-cargando");
-  const tarde = setTimeout(() => {
-    marco.classList.remove("is-cargando");
-    if (aviso) aviso.hidden = false;
-  }, 15e3);
-  marco.querySelector("iframe").addEventListener("load", () => {
-    clearTimeout(tarde);
-    if (aviso) aviso.hidden = true;
-    // Power BI responde antes de dibujar: en ese tramo solo habría un cuadro en blanco.
-    setTimeout(() => marco.classList.remove("is-cargando"), 6000);
-  }, { once: true });
+  // Power BI se descarga recién cuando alguien abre el tablero. Mientras responde se ve la captura con "Cargando el tablero".
+  // Si tarda, se muestra igual y se ofrece el enlace directo.
+  const tapa = marco.querySelector(".js-cine-tapa");
+  const espera = marco.querySelector(".js-cine-espera");
+  let tablero;
+  const cargar = () => {
+    if (tablero) return;
+    tablero = marco.querySelector("template").content.cloneNode(true).firstElementChild;
+    const listo = () => { marco.classList.remove("is-cargando"); espera.textContent = ""; };
+    const tarde = setTimeout(() => {
+      listo();
+      if (aviso) aviso.hidden = false;
+    }, 15e3);
+    tablero.addEventListener("load", () => {
+      clearTimeout(tarde);
+      if (aviso) aviso.hidden = true;
+      // Power BI responde antes de dibujar: en ese tramo solo habría un cuadro en blanco.
+      setTimeout(listo, 6000);
+    }, { once: true });
+    marco.classList.add("is-cargando");
+    espera.textContent = "Cargando el tablero";
+    espera.after(tablero);
+    tapa.hidden = true;
+  };
+  tapa.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    cargar();
+    tablero.focus({ preventScroll: true });
+  });
 
   const verBarra = (si) => {
     marco.classList.toggle("con-barra", si);
@@ -350,6 +368,7 @@ document.querySelectorAll(".js-cine").forEach((marco) => {
 
   abrir.addEventListener("click", async () => {
     altura = window.scrollY;
+    cargar();
     try {
       await marco.requestFullscreen();
     } catch {
@@ -368,6 +387,7 @@ document.querySelectorAll(".js-cine").forEach((marco) => {
   paginas.forEach((b) => {
     b.hidden = false;
     b.addEventListener("click", () => {
+      cargar();
       verBarra(!marco.classList.contains("con-barra"));
       // Fuera de la pantalla completa la barra sale debajo del tablero: se trae a la vista.
       if (marco.matches(".con-barra:not(.is-cine)") && marco.getBoundingClientRect().bottom > innerHeight) marco.scrollIntoView({ block: "end" });

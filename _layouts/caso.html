@@ -19,7 +19,7 @@ layout: default
 
     <figure class="screen wrap{% if page.embed.size > 0 %} screen--tablero{% endif %}" style="--proporcion: {{ page.proporcion | default: 1.7778 }}">
       {% include media.html caso=page interactivo=true %}
-      {%- if page.leyenda %}<figcaption>{{ page.leyenda }}{% if page.embed.size > 0 %} Puedes filtrar y navegar el tablero aquí mismo.{% endif %}</figcaption>{% endif %}
+      {%- if page.leyenda %}<figcaption>{{ page.leyenda }}{% if page.embed.size > 0 %} Ábrelo para filtrarlo y navegarlo aquí mismo.{% endif %}</figcaption>{% endif %}
     </figure>
   </div>
 

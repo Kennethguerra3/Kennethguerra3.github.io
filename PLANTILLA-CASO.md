@@ -24,6 +24,7 @@ portada: /media/casos/nombre-del-caso/portada.jpg     # captura 16:9, unos 1600 
 video: /media/casos/nombre-del-caso/demo.mp4          # opcional
 video_portada: /media/casos/nombre-del-caso/video.jpg  # opcional; si falta, el video usa la portada
 embed: ""                     # enlace "Publicar en la web" de Power BI (https://app.powerbi.com/view?r=...)
+tapa: ""                      # opcional; captura del tablero que se ve antes de abrirlo, sin "-1366.webp" ni "-683.webp" (los dos anchos). Si falta, usa la portada
 proporcion: 1.7778            # ancho ÷ alto de la página del informe; 1.7778 es 16:9
 paginas: 1                    # páginas visibles del informe; con 2 o más aparece el botón "Cambiar de página"
 leyenda: Qué se ve en el tablero o en el video.
