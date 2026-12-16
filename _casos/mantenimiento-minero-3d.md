@@ -3,6 +3,12 @@ title: Mantenimiento minero en 3D
 orden: 1
 sector: Minería
 resumen: Un visual propio de Power BI que recorre en 3D la flota, la planta concentradora y las bombas de mina con los mismos datos y reglas DAX del tablero, y simula qué equipo pasa a crítico.
+prueba: Comparé 150 componentes, 148 puntos de medición y 11 bombas con el modelo, sin diferencias.
+problema: El tablero de mantenimiento tenía los indicadores, pero no dejaba ver la operación de un vistazo, con cada equipo en su lugar y en qué condición está.
+construi: Un visual propio de Power BI que recorre en 3D la flota, la planta y las bombas de mina, con los mismos datos y reglas del tablero. También simula qué equipo pasaría a crítico.
+bucle: /media/casos/mantenimiento-minero-3d/bucle.mp4
+bucle_titulo: flota minera en 3D dentro de Power BI
+bucle_descripcion: La cámara recorre una flota de perforadoras y un cargador en 3D, se acerca a un equipo y se abre su ficha con la vida útil del componente.
 herramientas: [Power BI, DAX, JavaScript, TypeScript, three.js]
 portada: /media/casos/mantenimiento-minero-3d/portada.jpg
 video: /media/casos/mantenimiento-minero-3d/demo.mp4

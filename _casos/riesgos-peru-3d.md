@@ -3,6 +3,13 @@ title: Riesgos del Perú en 3D
 orden: 2
 sector: Riesgos y clima
 resumen: ¿Dónde tembló? ¿Cuánto se calentó el mar? ¿Dónde hay alerta de lluvia o más dengue? Un solo tablero de Power BI lo responde sobre un mapa 3D del Perú, con la fuente y la fecha de los datos a la vista.
+prueba: Más de 25 900 sismos desde 1960, 47 medidas en DAX y cuatro actualizaciones programadas al día.
+problema: La información de riesgos del Perú está repartida. Los sismos en el IGP, la lluvia en el SENAMHI, el dengue en el MINSA y la temperatura del mar en la NOAA.
+construi: Un solo tablero de Power BI sobre un mapa 3D. Muestra la fuente y la fecha de cada dato, y avisa cuando una fuente falla.
+bucle: /media/casos/riesgos-peru-3d/bucle.mp4
+bucle_titulo: sismos del Perú desde 1960
+bucle_descripcion: Mapa 3D del Perú donde aparecen, año por año desde 1960, los sismos registrados. Se concentran a lo largo de la costa, junto a la fosa Perú-Chile.
+escena3d: true
 herramientas: [Power BI, DAX, Power Query, Python, PostgreSQL, TypeScript, three.js]
 portada: /media/casos/riesgos-peru-3d/portada.jpg
 embed: "https://app.powerbi.com/view?r=eyJrIjoiZTdhZTY2ZWEtNzVjYy00YTQ3LTg3NjktZmQ0ZjRhYzUzMDBlIiwidCI6IjJhZTA0YzQ4LTVjMmQtNGU1Yy04YWFhLTNjZjU0ZGQ5NDIzOSIsImMiOjR9"

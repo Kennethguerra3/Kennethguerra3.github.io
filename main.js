@@ -1,3 +1,102 @@
+// Tema claro u oscuro. Sin elección guardada sigue al sistema; head.html aplica lo guardado antes de pintar.
+(() => {
+  const boton = document.querySelector(".js-tema");
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const barra = document.querySelectorAll('meta[name="theme-color"]');
+  if (!boton || !meta) return;
+  const colores = [...barra].map((m) => m.content);
+  const oscuro = matchMedia("(prefers-color-scheme: dark)");
+  const sistema = () => (oscuro.matches ? "dark" : "light");
+
+  const aplicar = (tema) => {
+    meta.content = tema ?? "light dark";
+    // Color de la barra del navegador en celular: [claro, oscuro]
+    barra.forEach((m, i) => { m.content = tema ? colores[tema === "dark" ? 1 : 0] : colores[i]; });
+  };
+  const guardado = () => { try { return localStorage.getItem("tema"); } catch { return null; } };
+
+  boton.addEventListener("click", () => {
+    const visto = meta.content === "light dark" ? sistema() : meta.content;
+    const nuevo = visto === "dark" ? "light" : "dark";
+    // Si coincide con el sistema, se borra la elección y vuelve a seguirlo
+    const elegido = nuevo === sistema() ? null : nuevo;
+    try { elegido ? localStorage.setItem("tema", elegido) : localStorage.removeItem("tema"); } catch {}
+    aplicar(elegido);
+  });
+  addEventListener("storage", (e) => { if (e.key === "tema" || e.key === null) aplicar(guardado()); });
+  aplicar(meta.content === "light dark" ? null : meta.content);
+  boton.hidden = false;
+})();
+
+// Menú del celular: se cierra al elegir una sección
+document.querySelectorAll(".cab__menu a").forEach((a) => a.addEventListener("click", () => {
+  const menu = a.parentElement;
+  if (menu.hidePopover && menu.matches(":popover-open")) menu.hidePopover();
+}));
+
+// Correo: se arma aquí para que no quede escrito en el HTML
+document.querySelectorAll(".js-correo").forEach((s) => {
+  const correo = `${s.dataset.u}@${s.dataset.d}`;
+  const a = document.createElement("a");
+  a.href = `mailto:${correo}`;
+  a.textContent = correo;
+  s.replaceChildren(a);
+});
+
+// Cifras: cuentan una sola vez al aparecer. El número final ya está en el HTML y es el que se lee en voz alta.
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const DURACION = 1400;
+  const contar = (el) => {
+    const final = el.textContent;
+    const total = Number(final.replace(/\D/g, ""));
+    const lectura = document.createElement("span");
+    lectura.className = "solo-lector";
+    lectura.textContent = final;
+    el.before(lectura);
+    el.setAttribute("aria-hidden", "true");
+    const inicio = performance.now();
+    const paso = (ahora) => {
+      const p = Math.min(1, (ahora - inicio) / DURACION);
+      const n = Math.round(total * (1 - (1 - p) ** 4));
+      el.textContent = p < 1 ? String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0") : final;
+      if (p < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  };
+  const ojo = new IntersectionObserver((entradas) => {
+    for (const e of entradas) if (e.isIntersecting) { ojo.unobserve(e.target); contar(e.target); }
+  }, { threshold: 1 });
+  document.querySelectorAll(".js-cuenta").forEach((el) => ojo.observe(el));
+})();
+
+// Herramientas: en celular se ven dos categorías y un botón muestra el resto
+(() => {
+  const boton = document.querySelector(".js-stack");
+  if (!boton) return;
+  const lista = document.getElementById(boton.getAttribute("aria-controls"));
+  const plegar = (si) => {
+    lista.classList.toggle("esta-plegado", si);
+    boton.setAttribute("aria-expanded", String(!si));
+    boton.textContent = si ? "Ver todas las herramientas" : "Ver menos herramientas";
+  };
+  boton.addEventListener("click", () => plegar(!lista.classList.contains("esta-plegado")));
+  boton.hidden = false;
+  plegar(true);
+})();
+
+// Mapa 3D de sismos: su código y sus datos se descargan recién al acercarse
+document.querySelectorAll(".js-sismos").forEach((seccion) => {
+  const cargar = () => {
+    const s = document.createElement("script");
+    s.src = seccion.dataset.codigo;
+    document.body.append(s);
+  };
+  if (!("IntersectionObserver" in window)) return cargar();
+  const ojo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ojo.disconnect(); cargar(); } }, { rootMargin: "300px 0px" });
+  ojo.observe(seccion);
+});
+
 // Videos de los casos: cada uno se reproduce solo cuando está a la vista, salvo
 // que la persona pida menos movimiento o ahorro de datos. Su botón lo pausa o lo reanuda.
 (() => {
@@ -10,7 +109,10 @@
 
     const render = () => {
       if (!toggle) return;
-      toggle.textContent = video.paused ? "Reproducir" : "Pausar";
+      const accion = video.paused ? "Reproducir" : "Pausar";
+      toggle.classList.toggle("esta-andando", !video.paused);
+      toggle.querySelector(".js-video-texto").textContent = accion;
+      toggle.setAttribute("aria-label", `${accion} video: ${toggle.dataset.titulo}`);
     };
 
     const play = () => {

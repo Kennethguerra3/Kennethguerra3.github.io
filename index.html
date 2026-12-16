@@ -3,122 +3,206 @@ layout: default
 ---
 {%- assign casos = site.casos | sort: "orden" -%}
 
-<section class="hero" id="inicio">
-  <div class="hero__text">
-    <h1 class="hero__title">Tu operación ya tiene los datos. Yo hago que se entiendan de un vistazo.</h1>
-    <p class="hero__lead">Soy <strong>{{ site.title }}</strong>, analista de Business Intelligence en Lima. Construyo tableros en Power BI, modelos de datos y herramientas a medida para equipos comerciales, logísticos y de mantenimiento.</p>
-    <div class="hero__actions">
-      <a class="btn" href="{{ site.agenda }}">Agendar 30 minutos</a>
-      <a class="btn btn--ghost" href="#casos">Ver los casos</a>
+<section class="portada" id="inicio" aria-labelledby="titular">
+  <div class="wrap portada__cuerpo">
+    <div class="portada__texto">
+      <h1 id="titular">Tu operación ya tiene los datos. Yo hago que se entiendan de un vistazo.</h1>
+      <p class="entrada">Soy {{ site.title }}, analista de BI en Lima. Construyo tableros en Power BI, modelos de datos y mapas para gerentes de operaciones y comerciales.</p>
+      <div class="acciones">
+        <a class="btn" href="{{ site.agenda }}">Agendar 30 minutos</a>
+        <a class="btn btn--linea" href="#casos">Ver casos</a>
+      </div>
     </div>
-  </div>
-  <figure class="hero__stage">
-    <div class="hero__marco">
-      <video class="js-video" muted loop playsinline preload="none" width="1120" height="812" poster="{{ '/media/inicio/sismos.jpg' | relative_url }}" aria-label="Mapa 3D del Perú donde aparecen los sismos registrados, año por año, junto a la fosa Perú-Chile">
-        <source src="{{ '/media/inicio/sismos.mp4' | relative_url }}" type="video/mp4">
-      </video>
-      <button class="screen__toggle js-video-toggle" type="button">Reproducir</button>
-    </div>
-    <figcaption>Los sismos del Perú, año por año desde 1960, grabados de uno de mis tableros. <a href="{{ '/casos/riesgos-peru-3d/' | relative_url }}">Explorar el tablero</a></figcaption>
-  </figure>
-</section>
-
-<section class="cases" id="casos" aria-labelledby="casos-titulo">
-  <div class="wrap cases__head">
-    <h2 id="casos-titulo">Casos de Power BI</h2>
-    <p class="section-lead">Tableros que construí con datos reales: qué resuelven, cómo los armé y cómo se ven funcionando.</p>
-  </div>
-
-  <div class="wrap case-list">
-    {%- assign sobra = casos.size | modulo: 2 -%}
-    {%- for c in casos %}
-    {%- comment -%} Con un número par de casos, el último también va a todo el ancho para no dejar un hueco. {%- endcomment -%}
-    {%- assign ancho = forloop.first -%}
-    {%- if forloop.last and sobra == 0 -%}{%- assign ancho = true -%}{%- endif %}
-    {% include case-card.html caso=c ancho=ancho %}
-    {%- endfor %}
+    <figure class="portada__mapa">
+      {% include mapa-sismos.html %}
+      <figcaption>Sismos del Perú desde 1960. Punto más grande, más sismos en esa zona. <span class="muestra">Naranja</span>, hubo uno de magnitud 7 o más.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="services" id="servicios" aria-labelledby="servicios-titulo">
-  <div class="wrap split">
-    <h2 id="servicios-titulo">En qué te puedo ayudar</h2>
-    <div class="services__list">
-      <article class="service">
-        <h3>Tableros que se actualizan solos</h3>
-        <p>Conecto tus fuentes (SAP HANA, SQL Server, Excel, APIs), modelo los datos y entrego tableros en Power BI con los KPIs que tu equipo revisa cada día, sin armar reportes a mano.</p>
-      </article>
-      <article class="service">
-        <h3>Analítica comercial</h3>
-        <p>Sell-in y sell-out, rotación de stock, planificación de la demanda, precios e inventarios. Te ayudo a saber qué vender, dónde y cuánto reponer.</p>
-      </article>
-      <article class="service">
-        <h3>Inteligencia territorial</h3>
-        <p>Geolocalización de clientes, segmentación de cartera y rutas de venta a nivel nacional con QGIS, ArcGIS y MapInfo.</p>
-      </article>
-      <article class="service">
-        <h3>Visualizaciones a medida</h3>
-        <p>Cuando un tablero no basta, construyo vistas web, mapas o escenas 3D sobre tu mismo modelo de datos, con las mismas reglas de negocio.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="facts" aria-labelledby="trayectoria-titulo">
-  <div class="wrap split">
-    <h2 id="trayectoria-titulo">Trayectoria</h2>
-    <p class="facts__text">Trabajo en analítica comercial desde <strong>2010</strong>. He geolocalizado más de <strong>15&nbsp;000&nbsp;negocios</strong>, opero <strong>5&nbsp;productos propios</strong> en producción y mis plantillas de bases de datos suman <strong>65&nbsp;despliegues</strong> en Railway.</p>
-  </div>
-</section>
-
-<section class="products" id="productos" aria-labelledby="productos-titulo">
-  <div class="wrap split">
-    <div>
-      <h2 id="productos-titulo">Productos que construí y opero</h2>
-      <p class="section-lead">También diseño, programo y mantengo software en la nube para negocios peruanos.</p>
-    </div>
-    <ul class="products__list">
-      <li>
-        <a href="https://statdeck.lat/">StatDeck</a>
-        <span class="products__kind">BI y optimización logística</span>
-        <span class="products__desc">Visualización geoespacial y de rutas, pipelines ETL y telemetría.</span>
-      </li>
-      <li>
-        <a href="https://www.warypos.com/">WaryPos</a>
-        <span class="products__kind">Punto de venta y gestión</span>
-        <span class="products__desc">POS para restaurantes, bodegas y farmacias, con inventarios y facturación electrónica SUNAT.</span>
-      </li>
-      <li>
-        <a href="https://wabaomni.com/">WabaOmni</a>
-        <span class="products__kind">Omnicanal con WhatsApp</span>
-        <span class="products__desc">Bandeja compartida sobre WhatsApp Business API, con respuestas automáticas y flujos de venta.</span>
-      </li>
-      <li>
-        <a href="https://resumlo.com/">Resumlo</a>
-        <span class="products__kind">SaaS para profesionales</span>
-        <span class="products__desc">Agenda, pagos y venta de infoproductos, con asesorías, ebooks y un CRM simple.</span>
-      </li>
-      <li>
-        <a href="https://finanzaspe.up.railway.app/">Finanzas PE</a>
-        <span class="products__kind">Finanzas personales y de empresa</span>
-        <span class="products__desc">Indicadores semáforo en tiempo real, presupuestos, proyecciones y un dashboard empresarial.</span>
-      </li>
+<section class="sectores" aria-labelledby="sectores-titulo">
+  <div class="wrap">
+    <h2 class="solo-lector" id="sectores-titulo">Sectores en los que trabajo</h2>
+    <ul>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 20 9 7l4 7 2.5-4L22 20zM9 7V3l4 1.5L9 6"/></svg><strong>Minería</strong> <span>Flota, planta y bombas</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></svg><strong>FMCG</strong> <span>Sell-in, sell-out y precios</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v10h16V10M2.5 9 5 4h14l2.5 5zM9 20v-6h6v6"/></svg><strong>Retail</strong> <span>Rotación e inventario</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 6h12v11H2zM14 10h4.5L22 14v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg><strong>Distribución</strong> <span>Rutas, zonas y cartera</span></li>
     </ul>
   </div>
 </section>
 
-<section class="stack" aria-labelledby="stack-titulo">
-  <div class="wrap split">
-    <h2 id="stack-titulo">Con qué trabajo</h2>
-    <dl class="stack__list">
-      <div><dt>BI y analítica</dt><dd>Power BI, DAX, Power Query, Looker, Python, Pandas</dd></div>
-      <div><dt>Datos</dt><dd>SQL, ETL y ELT, SAP HANA, SQL Server, PostgreSQL, MySQL, MongoDB</dd></div>
-      <div><dt>Territorio</dt><dd>QGIS, ArcGIS, MapInfo, Google Maps API</dd></div>
-      <div><dt>Web</dt><dd>TypeScript, React, Next.js, Node.js, three.js, Tailwind</dd></div>
-      <div><dt>Infraestructura</dt><dd>Docker, Railway, Tailscale</dd></div>
-      <div><dt>Automatización</dt><dd>n8n, Power Automate, Stripe, WhatsApp API</dd></div>
-    </dl>
+<section class="seccion" id="casos" aria-labelledby="casos-titulo">
+  <div class="wrap">
+    <h2 id="casos-titulo">Casos que puedes abrir y usar</h2>
+    <p class="entrada">Son tableros de Power BI publicados. Entra, filtra y compruébalo.</p>
+    <div class="casos">
+      {%- for c in casos limit: 6 %}
+      {% include case-card.html caso=c %}
+      {%- endfor %}
+    </div>
   </div>
 </section>
 
-{% include contacto.html titulo="¿Tienes un reto de datos, territorio u operación comercial?" texto="Cuéntame qué decisión necesitas tomar y con qué datos cuentas. En 30 minutos vemos si puedo ayudarte y cómo." %}
+<section class="seccion seccion--2" id="servicios" aria-labelledby="servicios-titulo">
+  <div class="wrap servicios">
+    <div class="servicios__intro">
+      <h2 id="servicios-titulo">Cuatro formas de ayudarte</h2>
+      <p class="entrada">Empiezo por la pregunta que tu equipo necesita responder, no por la herramienta.</p>
+    </div>
+    <div class="servicios__lista">
+      <article class="servicio">
+        <h3>Tableros que se actualizan solos</h3>
+        <figure>
+          <svg class="micro" viewBox="0 0 320 110" aria-hidden="true" focusable="false">
+            <path class="eje" d="M10 84H310M10 78v12M60 81v6M110 81v6M160 78v12M210 81v6M260 81v6M310 78v12"/>
+            <g class="barras"><path d="M97.5 84V34"/><path d="M160 84V34"/><path d="M222.500 84V34"/><path d="M285 84V34"/></g>
+            <text x="97.5" y="24">7 h</text><text x="160" y="24">12 h</text><text x="222.5" y="24">17 h</text><text x="285" y="24">22 h</text>
+          </svg>
+          <figcaption>Así se actualiza cada día el tablero de riesgos del Perú.</figcaption>
+        </figure>
+        <dl>
+          <div><dt>Para quién es</dt><dd>Equipos que arman el mismo reporte a mano cada semana.</dd></div>
+          <div><dt>Qué recibes</dt><dd>Un tablero en Power BI conectado a SAP HANA, SQL Server, Excel o APIs, con los indicadores que revisas a diario.</dd></div>
+        </dl>
+      </article>
+      <article class="servicio">
+        <h3>Analítica comercial</h3>
+        <figure>
+          <svg class="micro" viewBox="0 0 320 110" aria-hidden="true" focusable="false">
+            <path class="eje" d="M10 100H310"/>
+            <path class="falta" d="M172 55 205 60 240 62 252 63 252 34 240 36 205 44z"/>
+            <path class="traza traza--2" pathLength="1" d="M10 50 45 42 80 46 115 40 150 50 172 55 205 60 240 62 252 63"/>
+            <path class="traza" pathLength="1" d="M10 78 45 72 80 74 115 64 150 60 172 55 205 44 240 36 252 34"/>
+            <text class="izq" x="260" y="38">Sell-out</text><text class="izq" x="260" y="68">Sell-in</text>
+          </svg>
+          <figcaption>Ejemplo: se vende más de lo que se repone. Datos ilustrativos.</figcaption>
+        </figure>
+        <dl>
+          <div><dt>Para quién es</dt><dd>Gerentes comerciales que necesitan saber qué se vende, dónde y cuánto reponer.</dd></div>
+          <div><dt>Qué recibes</dt><dd>Sell-in y sell-out, rotación, demanda, precios e inventario en un solo modelo.</dd></div>
+        </dl>
+      </article>
+      <article class="servicio">
+        <h3>Inteligencia territorial</h3>
+        <figure>
+          <svg class="micro" viewBox="0 0 320 110" aria-hidden="true" focusable="false">
+            <path class="malla" d="M20 14h0M20 34h0M20 54h0M20 74h0M20 94h0M40 14h0M40 34h0M40 54h0M40 74h0M40 94h0M60 14h0M60 34h0M60 94h0M80 14h0M80 94h0M100 14h0M100 34h0M100 94h0M120 14h0M120 74h0M120 94h0M140 14h0M140 34h0M140 54h0M140 74h0M140 94h0M160 34h0M160 54h0M160 74h0M160 94h0M180 74h0M180 94h0M200 94h0M220 14h0M220 94h0M240 14h0M240 74h0M240 94h0M260 14h0M260 34h0M260 74h0M260 94h0M280 14h0M280 34h0M280 54h0M280 94h0M300 14h0M300 34h0M300 54h0M300 74h0M300 94h0"/>
+            <path class="zona" d="M60 54h0M60 74h0M80 34h0M80 54h0M80 74h0M100 54h0M100 74h0M120 34h0M120 54h0M160 14h0M180 14h0M180 34h0M180 54h0M200 14h0M200 34h0M200 54h0M200 74h0M220 34h0M220 54h0M220 74h0M240 34h0M240 54h0M260 54h0M280 74h0"/>
+            <path class="traza traza--ruta" pathLength="1" d="M60 74 80 54 120 34 180 34 200 54 220 74 260 54"/>
+          </svg>
+          <figcaption>Ejemplo: zonas con más clientes y la ruta que las une. Datos ilustrativos.</figcaption>
+        </figure>
+        <dl>
+          <div><dt>Para quién es</dt><dd>Jefes de ventas y distribución que reparten zonas, cartera y rutas.</dd></div>
+          <div><dt>Qué recibes</dt><dd>Clientes ubicados en el mapa, zonas por potencial y rutas de venta para todo el país.</dd></div>
+        </dl>
+      </article>
+      <article class="servicio">
+        <h3>Visualizaciones a medida</h3>
+        <figure>
+          <svg class="micro" viewBox="0 0 320 110" aria-hidden="true" focusable="false">
+            <path class="eje" d="M40 78 160 106 280 78 160 50z"/>
+            <g class="bloques">
+              <path d="M140 44 160 49 180 44 160 39z M140 44v19l20 5V49z M180 44v19l-20 5V49z"/>
+              <path d="M78 46 98 51 118 46 98 41z M78 46v31l20 5V51z M118 46v31l-20 5V51z"/>
+              <path d="M202 26 222 31 242 26 222 21z M202 26v51l20 5V31z M242 26v51l-20 5V31z"/>
+              <path class="foco" d="M140 14 160 19 180 14 160 9z M140 14v77l20 5V19z M180 14v77l-20 5V19z"/>
+            </g>
+          </svg>
+          <figcaption>Ejemplo: indicadores con volumen sobre su ubicación. Datos ilustrativos.</figcaption>
+        </figure>
+        <dl>
+          <div><dt>Para quién es</dt><dd>Operaciones que un gráfico común no alcanza a explicar: plantas, flotas, territorio.</dd></div>
+          <div><dt>Qué recibes</dt><dd>Un mapa, una escena 3D o una vista web con los mismos datos y reglas de tu tablero.</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cifras marca" aria-labelledby="cifras-titulo">
+  <div class="wrap cifras__cuerpo">
+    <div class="cifras__texto">
+      <h2 id="cifras-titulo">Trayectoria en cifras</h2>
+      <dl>
+        <div class="cifra cifra--mayor"><dt>comercios geocodificados en el Perú</dt><dd><span class="js-cuenta">230 000</span></dd></div>
+        <div class="cifra"><dt>año en que empecé en analítica comercial</dt><dd>2010</dd></div>
+        <div class="cifra"><dt>productos propios en producción</dt><dd>5</dd></div>
+        <div class="cifra"><dt>despliegues de mis plantillas en Railway</dt><dd><span class="js-cuenta">65</span></dd></div>
+      </dl>
+    </div>
+    <figure class="cifras__mapa">
+      {% include mapa-comercios.html %}
+      <figcaption>Cada punto vale 1 000 comercios. La ubicación es ilustrativa.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="proceso-titulo">
+  <div class="wrap">
+    <h2 id="proceso-titulo">Del desorden al tablero, en cuatro pasos</h2>
+    <ol class="proceso">
+      <li>
+        <svg class="paso" viewBox="0 0 140 72" aria-hidden="true" focusable="false"><path d="M66 43h0M39 29h0M127 46h0M22 44h0M9 64h0M126 22h0M65 18h0M44 61h0M105 53h0M9 48h0M22 16h0M115 31h0M119 65h0M99 12h0M83 32h0M104 42h0M65 63h0M92 49h0M77 44h0M47 50h0M32 51h0M37 10h0M129 60h0M129 11h0"/></svg>
+        <h3>Diagnóstico</h3>
+        <p>Vemos qué decisión quieres tomar, quién la toma y en qué archivos o sistemas están los datos.</p>
+      </li>
+      <li>
+        <svg class="paso" viewBox="0 0 140 72" aria-hidden="true" focusable="false"><path d="M14 20h0M30 20h0M46 20h0M62 20h0M78 20h0M94 20h0M110 20h0M126 20h0M14 36h0M30 36h0M46 36h0M62 36h0M78 36h0M94 36h0M110 36h0M126 36h0M14 52h0M30 52h0M46 52h0M62 52h0M78 52h0M94 52h0M110 52h0M126 52h0"/></svg>
+        <h3>Modelo de datos</h3>
+        <p>Conecto y limpio las fuentes. Cada indicador queda con una sola definición para todos.</p>
+      </li>
+      <li>
+        <svg class="paso" viewBox="0 0 140 72" aria-hidden="true" focusable="false"><path d="M22 66h0M22 56h0M41 66h0M41 56h0M41 46h0M60 66h0M60 56h0M60 46h0M79 66h0M79 56h0M79 46h0M79 36h0M98 66h0M98 56h0M98 46h0M98 36h0M98 26h0M117 66h0M117 56h0M117 46h0M117 36h0M117 26h0M117 16h0M117 6h0"/></svg>
+        <h3>Tablero</h3>
+        <p>Lo diseño para leerse de un vistazo y comparo sus números con los de tu fuente.</p>
+      </li>
+      <li>
+        <svg class="paso" viewBox="0 0 140 72" aria-hidden="true" focusable="false"><path d="M22 66h0M22 56h0M41 66h0M41 56h0M41 46h0M60 66h0M60 56h0M60 46h0M79 66h0M79 56h0M79 46h0M79 36h0M98 66h0M98 56h0M98 46h0M98 36h0M98 26h0M117 66h0M117 56h0M117 46h0M117 36h0M117 26h0M117 16h0M117 6h0"/><path class="paso__linea" d="M10 62C40 40 70 48 128 8M128 8l-12 1M128 8l-4 11"/></svg>
+        <h3>Automatización</h3>
+        <p>Programo la actualización. Tu equipo abre el tablero y los datos ya están ahí.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="seccion seccion--2" id="productos" aria-labelledby="productos-titulo">
+  <div class="wrap">
+    <h2 id="productos-titulo">Productos que construí y opero</h2>
+    <p class="entrada">Además de tableros, diseño, programo y mantengo software para negocios peruanos.</p>
+    <ul class="productos">
+      {%- for p in site.data.productos %}
+      <li class="producto">
+        <div class="producto__imagen">{% include imagen.html src=p.imagen alt="" ancho=960 alto=600 sizes="(min-width: 60rem) 30vw, 92vw" %}</div>
+        <div class="producto__texto">
+          <h3><img{% if p.logo_claro %} class="logo--claro"{% endif %} src="{{ p.logo | relative_url }}" alt="" width="32" height="32" loading="lazy" decoding="async"><a href="{{ p.url }}">{{ p.nombre }}{% include externo.html %}</a></h3>
+          <p>{{ p.texto }}</p>
+          <p class="etiqueta">{{ p.categoria }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="stack-titulo">
+  <div class="wrap">
+    <h2 id="stack-titulo">Con qué trabajo</h2>
+    <dl class="stack" id="stack">
+      {%- for g in site.data.stack %}
+      <div>
+        <dt>{{ g.categoria }}</dt>
+        {%- for i in g.items %}
+        <dd>{% if i.logo %}<svg aria-hidden="true" focusable="false"><use href="{{ '/media/stack.svg' | relative_url }}#{{ i.logo }}"/></svg>{% endif %}{{ i.nombre }}</dd>
+        {%- endfor %}
+      </div>
+      {%- endfor %}
+    </dl>
+    <button class="btn btn--linea js-stack" type="button" aria-controls="stack" aria-expanded="false" hidden>Ver todas las herramientas</button>
+  </div>
+</section>
+
+{% include testimonios.html %}
+
+{% include contacto.html titulo="¿Tienes un reto de datos, territorio u operación comercial?" texto="Cuéntame tu caso. Si no puedo ayudarte, te lo digo en la misma llamada." %}

@@ -1,0 +1,42 @@
+# Herramientas por categoría. "logo" es el id del símbolo en media/stack.svg; sin logo sale solo el nombre.
+- categoria: BI y analítica
+  items:
+    - {nombre: Power BI, logo: powerbi}
+    - {nombre: DAX}
+    - {nombre: Power Query}
+    - {nombre: Looker, logo: looker}
+    - {nombre: Python, logo: python}
+    - {nombre: Pandas, logo: pandas}
+- categoria: Datos
+  items:
+    - {nombre: SAP HANA, logo: sap}
+    - {nombre: SQL Server, logo: sqlserver}
+    - {nombre: PostgreSQL, logo: postgresql}
+    - {nombre: MySQL, logo: mysql}
+    - {nombre: MongoDB, logo: mongodb}
+    - {nombre: ETL y ELT}
+- categoria: Territorio
+  items:
+    - {nombre: QGIS, logo: qgis}
+    - {nombre: ArcGIS, logo: arcgis}
+    - {nombre: MapInfo}
+    - {nombre: Google Maps API, logo: googlemaps}
+- categoria: Web
+  items:
+    - {nombre: TypeScript, logo: typescript}
+    - {nombre: React, logo: react}
+    - {nombre: Next.js, logo: nextjs}
+    - {nombre: Node.js, logo: nodejs}
+    - {nombre: three.js, logo: threejs}
+    - {nombre: Tailwind, logo: tailwind}
+- categoria: Infraestructura
+  items:
+    - {nombre: Docker, logo: docker}
+    - {nombre: Railway, logo: railway}
+    - {nombre: Tailscale}
+- categoria: Automatización
+  items:
+    - {nombre: Power Automate, logo: powerautomate}
+    - {nombre: n8n}
+    - {nombre: Stripe, logo: stripe}
+    - {nombre: WhatsApp API, logo: whatsapp}

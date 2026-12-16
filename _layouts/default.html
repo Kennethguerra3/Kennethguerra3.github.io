@@ -5,10 +5,11 @@
 </head>
 <body>
 {% include header.html %}
-<main id="contenido">
+<main id="contenido" tabindex="-1">
 {{ content }}
 </main>
 {% include footer.html %}
-<script src="{{ '/main.js' | relative_url }}" defer></script>
+{%- comment %} El número cambia en cada publicación: así nadie ve la página nueva con los estilos viejos. {% endcomment %}
+<script src="{{ '/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>

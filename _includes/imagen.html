@@ -1,0 +1,17 @@
+{%- comment -%}
+  Imagen ligera y sin saltos. Parámetros: src, alt, ancho, alto, sizes.
+  Si al lado del archivo existen las versiones -<ancho>.avif, -<mitad>.avif y .webp, las usa; si no, muestra el original.
+{%- endcomment -%}
+{%- assign base = include.src | split: "." | first -%}
+{%- assign mitad = include.ancho | divided_by: 2 -%}
+{%- assign grande = base | append: "-" | append: include.ancho -%}
+{%- assign chica = base | append: "-" | append: mitad -%}
+{%- assign prueba = grande | append: ".avif" -%}
+{%- assign hay = site.static_files | where: "path", prueba -%}
+<picture>
+  {%- if hay.size > 0 %}
+  <source type="image/avif" srcset="{{ chica | relative_url }}.avif {{ mitad }}w, {{ grande | relative_url }}.avif {{ include.ancho }}w" sizes="{{ include.sizes }}">
+  <source type="image/webp" srcset="{{ chica | relative_url }}.webp {{ mitad }}w, {{ grande | relative_url }}.webp {{ include.ancho }}w" sizes="{{ include.sizes }}">
+  {%- endif %}
+  <img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" width="{{ include.ancho }}" height="{{ include.alto }}" loading="lazy" decoding="async">
+</picture>

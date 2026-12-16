@@ -7,12 +7,12 @@
 {%- if c.embed.size > 0 and include.interactivo -%}
 <div class="cine-abrir">
   {%- if c.paginas > 1 %}
-  <button class="btn btn--ghost btn--small js-cine-paginas" type="button" aria-pressed="false" hidden>
+  <button class="btn btn--linea btn--chico js-cine-paginas" type="button" aria-pressed="false" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v14H4zM18 7h2v10h-2"/></svg>
     Cambiar de página
   </button>
   {%- endif %}
-  <button class="btn btn--ghost btn--small js-cine-abrir" type="button" hidden>
+  <button class="btn btn--linea btn--chico js-cine-abrir" type="button" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
     Ver en pantalla completa
   </button>
@@ -39,10 +39,13 @@
 <p class="cine__aviso js-cine-aviso" hidden>El tablero está tardando más de lo normal. <a href="{{ c.embed }}">Ábrelo directamente en Power BI</a>.</p>
 {%- elsif c.video -%}
 <div class="screen__frame">
-  <video class="screen__video js-video" muted loop playsinline preload="none" poster="{{ c.video_portada | default: c.portada | relative_url }}" aria-label="Video del caso: {{ c.title | escape }}">
+  <video class="screen__video js-video" muted loop playsinline preload="none" loading="lazy" width="1920" height="1080" poster="{{ c.video_portada | default: c.portada | relative_url }}" aria-label="Video del caso: {{ c.title | escape }}">
     <source src="{{ c.video | relative_url }}" type="video/mp4">
   </video>
-  <button class="screen__toggle js-video-toggle" type="button">Reproducir</button>
+  <button class="bucle__boton js-video-toggle" type="button" data-titulo="{{ c.title | escape }}" aria-label="Reproducir video: {{ c.title | escape }}">
+    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="ico-play" d="M4 2.5v11l9-5.5z"/><path class="ico-pausa" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>
+    <span class="js-video-texto">Reproducir</span>
+  </button>
 </div>
 {%- elsif c.portada -%}
 <div class="screen__frame">

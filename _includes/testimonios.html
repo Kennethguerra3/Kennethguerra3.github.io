@@ -1,0 +1,17 @@
+{%- comment -%} Citas reales de _data/testimonios.yml. Sin citas no se publica nada; en local se ven los huecos por llenar. {%- endcomment -%}
+{%- if site.data.testimonios.size > 0 or jekyll.environment == "development" %}
+<section class="seccion" aria-labelledby="testimonios-titulo">
+  <div class="wrap">
+    <h2 id="testimonios-titulo">Lo que dicen quienes ya lo usan</h2>
+    <ul class="citas">
+      {%- for t in site.data.testimonios %}
+      <li><figure><blockquote><p>{{ t.cita }}</p></blockquote><figcaption><strong>{{ t.nombre }}</strong> {{ t.cargo }}{% if t.empresa %}, {{ t.empresa }}{% endif %}</figcaption></figure></li>
+      {%- else %}
+      <li><p><mark class="pendiente">[TESTIMONIO 1: cita, nombre, cargo y empresa]</mark></p></li>
+      <li><p><mark class="pendiente">[TESTIMONIO 2: cita, nombre, cargo y empresa]</mark></p></li>
+      <li><p><mark class="pendiente">[TESTIMONIO 3: opcional]</mark></p></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}

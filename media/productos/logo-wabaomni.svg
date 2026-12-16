@@ -1,0 +1,23 @@
+<svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+  <!--
+    El tocapu del tablero P1, que es la marca del sistema.
+
+    Sustituye a un icono con degradado verde (#2EE271 → #0E8F6E) y una forma
+    de lazo que no aparecía en ningún sitio del producto. El degradado además
+    es una de las tres cosas que el sistema prohíbe.
+
+    Fondo opaco y no transparente: la pestaña del navegador puede ser clara u
+    oscura, y una marca de un solo color sin fondo desaparece en una de las
+    dos. Con el fondo base del sitio el icono se lee igual en las dos.
+
+    El centro es un hueco de verdad (fill-rule="evenodd"), no un cuadrado
+    pintado del color del fondo: a 16 píxeles un cuadrado tapado se ve como un
+    borrón, y un hueco real conserva la figura.
+  -->
+  <rect width="48" height="48" rx="10" fill="#0a0c10"/>
+  <path
+    d="M20 4h8v8h8v8h8v8h-8v8h-8v8h-8v-8h-8v-8H4v-8h8v-8h8z M21 21h6v6h-6z"
+    fill="#eef1f6"
+    fill-rule="evenodd"
+  />
+</svg>

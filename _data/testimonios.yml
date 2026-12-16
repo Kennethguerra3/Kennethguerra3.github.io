@@ -1,0 +1,7 @@
+# Citas reales, con permiso de quien las dijo. Mientras la lista esté vacía, la sección no se publica.
+# Formato:
+# - cita: Lo que dijo, entre 15 y 40 palabras.
+#   nombre: Nombre y apellido
+#   cargo: Cargo
+#   empresa: Empresa
+[]

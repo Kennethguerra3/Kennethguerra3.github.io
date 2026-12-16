@@ -1,13 +1,26 @@
-{%- comment -%} Cierre de cada página. Parámetros: titulo, texto. {%- endcomment -%}
-<section class="contact wrap" id="contacto" aria-labelledby="contacto-titulo">
-  <div class="contact__inner">
-    <h2 id="contacto-titulo">{{ include.titulo }}</h2>
+{%- comment -%}
+  Cierre de cada página. Parámetros: titulo, texto.
+  El correo se arma con JavaScript para que no lo lean los robots más simples; sin JavaScript se lee igual.
+{%- endcomment -%}
+<section class="cierre marca seccion" id="contacto" aria-labelledby="contacto-titulo">
+  <div class="wrap cierre__cuerpo">
     <div>
-      <p>{{ include.texto }}</p>
-      <div class="contact__actions">
+      <h2 id="contacto-titulo">{{ include.titulo }}</h2>
+      <p class="entrada">{{ include.texto }}</p>
+      <div class="acciones">
         <a class="btn" href="{{ site.agenda }}">Agendar 30 minutos</a>
-        <a class="btn btn--ghost" href="{{ site.linkedin }}">Escribirme por LinkedIn</a>
+        <a class="btn btn--linea" href="{{ site.linkedin }}">LinkedIn</a>
       </div>
+      <p class="cierre__correo">O escríbeme a <span class="js-correo" data-u="kenneth.guerra" data-d="outlook.com">kenneth.guerra [arroba] outlook.com</span></p>
+    </div>
+    <div class="regla">
+      <p class="regla__titulo">Qué vemos en esos 30 minutos</p>
+      <ol>
+        <li>Qué decisión quieres tomar</li>
+        <li>Con qué datos cuentas hoy</li>
+        <li>Si puedo ayudarte y cómo</li>
+      </ol>
+      <div class="regla__marcas" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30 min</span></div>
     </div>
   </div>
 </section>

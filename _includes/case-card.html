@@ -1,16 +1,22 @@
 {%- comment -%}
-  Tarjeta de un caso en la lista. Parámetros: caso, ancho (true en el primero de la portada).
-  Toda la tarjeta lleva al caso (el enlace del título se estira sobre ella).
+  Tarjeta de un caso: video corto y la historia en tres partes. Parámetro: caso.
+  El hueco [RESULTADO: X%] solo se ve al trabajar en local; publicado, el caso muestra su prueba comprobada.
 {%- endcomment -%}
 {%- assign c = include.caso -%}
-<article class="case-card{% if include.ancho %} case-card--wide{% endif %}">
-  <div class="case-card__thumb">
-    {%- if c.portada -%}<img src="{{ c.portada | relative_url }}" alt="" loading="lazy">{%- endif -%}
-  </div>
-  <div class="case-card__body">
-    <p class="pills"><span>{{ c.sector }}</span><span>{% if c.embed.size > 0 %}Tablero interactivo{% else %}Video{% endif %}</span></p>
-    <h3><a class="case-card__link" href="{{ c.url | relative_url }}">{{ c.title }}</a></h3>
-    <p class="case-card__summary">{{ c.resumen }}</p>
-    <span class="case-card__more" aria-hidden="true">Ver el caso</span>
+<article class="caso">
+  <div class="caso__medio">{% include bucle.html caso=c %}</div>
+  <div class="caso__texto">
+    <h3>{{ c.title }}</h3>
+    <p class="caso__sector">{{ c.sector }}</p>
+    <dl class="historia">
+      <div><dt>Problema</dt><dd>{{ c.problema | default: c.resumen }}</dd></div>
+      {%- if c.construi %}
+      <div><dt>Qué construí</dt><dd>{{ c.construi }}</dd></div>
+      {%- endif %}
+      <div class="historia__fin"><dt>Resultado</dt><dd>
+        {%- if c.resultado %}{{ c.resultado }}{% else %}{{ c.prueba }}{% if jekyll.environment == "development" %} <mark class="pendiente">[RESULTADO: X%]</mark>{% endif %}{% endif -%}
+      </dd></div>
+    </dl>
+    <a class="btn btn--linea" href="{{ c.url | relative_url }}" aria-label="Ver el caso: {{ c.title | escape }}">Ver el caso</a>
   </div>
 </article>

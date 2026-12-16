@@ -2,67 +2,101 @@
 layout: default
 ---
 {%- assign casos = site.casos | sort: "orden" -%}
-<article class="case-page">
-  <header class="wrap case-page__head">
-    <p class="crumb"><a href="{{ '/#casos' | relative_url }}">Casos de Power BI</a></p>
-    <div class="case-page__intro">
-      <h1 class="case-page__title">{{ page.title }}</h1>
-      <p class="case-page__lead">{{ page.resumen }}</p>
-    </div>
-    <dl class="case-page__meta">
-      <div><dt>Sector</dt><dd>{{ page.sector }}</dd></div>
-      <div><dt>Herramientas</dt><dd>{{ page.herramientas | join: ", " }}</dd></div>
-      <div><dt>Formato</dt><dd>{% if page.embed.size > 0 %}Tablero interactivo{% else %}Video del tablero{% endif %}</dd></div>
-    </dl>
-  </header>
+<article>
+  <div class="ficha">
+    <header class="wrap">
+      <p class="miga"><a href="{{ '/#casos' | relative_url }}">Todos los casos</a></p>
+      <div class="ficha__intro">
+        <h1>{{ page.title }}</h1>
+        <p class="entrada">{{ page.resumen }}</p>
+      </div>
+      <dl class="ficha__meta">
+        <div><dt>Sector</dt><dd>{{ page.sector }}</dd></div>
+        <div><dt>Herramientas</dt><dd>{{ page.herramientas | join: ", " }}</dd></div>
+        <div><dt>Formato</dt><dd>{% if page.embed.size > 0 %}Tablero interactivo{% else %}Video del tablero{% endif %}</dd></div>
+      </dl>
+    </header>
 
-  <figure class="screen wrap-wide{% if page.embed.size > 0 %} screen--tablero{% endif %}" style="--proporcion: {{ page.proporcion | default: 1.7778 }}">
-    {% include media.html caso=page interactivo=true %}
-    {%- if page.leyenda %}<figcaption>{{ page.leyenda }}{% if page.embed.size > 0 %} Puedes filtrar y navegar el tablero aquí mismo.{% endif %}</figcaption>{% endif %}
-  </figure>
+    <figure class="screen wrap{% if page.embed.size > 0 %} screen--tablero{% endif %}" style="--proporcion: {{ page.proporcion | default: 1.7778 }}">
+      {% include media.html caso=page interactivo=true %}
+      {%- if page.leyenda %}<figcaption>{{ page.leyenda }}{% if page.embed.size > 0 %} Puedes filtrar y navegar el tablero aquí mismo.{% endif %}</figcaption>{% endif %}
+    </figure>
+  </div>
 
-  <div class="wrap case-page__grid">
-    <div class="prose">
-      {{ content }}
-      {%- if page.cita %}
-      <p class="destacado">{{ page.cita }}</p>
-      {%- endif %}
-    </div>
-
-    <aside class="case-page__aside" aria-label="Proceso">
+  <div class="seccion">
+    <div class="wrap relato">
+      <div class="prose">
+        {{ content }}
+      </div>
       {%- if page.pasos %}
-      <section class="panel">
-        <h2>Cómo lo construí</h2>
-        <ol class="steps">
+      <section class="pasos" aria-labelledby="pasos-titulo">
+        <h2 id="pasos-titulo">Cómo lo construí</h2>
+        <ol>
           {%- for paso in page.pasos %}
           <li><strong>{{ paso.titulo }}</strong> {{ paso.texto }}</li>
           {%- endfor %}
         </ol>
       </section>
       {%- endif %}
-    </aside>
+    </div>
   </div>
 
+  {%- if page.cita %}
+  <div class="seccion seccion--2">
+    <p class="wrap"><span class="cita">{{ page.cita }}</span></p>
+  </div>
+  {%- endif %}
+
   {%- if page.embed.size > 0 and page.video %}
-  <section class="wrap case-page__video" aria-labelledby="video-titulo">
-    <h2 id="video-titulo">Recorrido en video</h2>
-    <figure class="screen">
-      {% include media.html caso=page interactivo=false %}
-      <figcaption>La simulación grabada en Power BI Desktop.</figcaption>
-    </figure>
+  <section class="seccion grabacion" aria-labelledby="video-titulo">
+    <div class="wrap">
+      <h2 id="video-titulo">Recorrido en video</h2>
+      <figure class="screen">
+        {% include media.html caso=page interactivo=false %}
+        <figcaption>La simulación grabada en Power BI Desktop.</figcaption>
+      </figure>
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if page.escena3d %}
+  {%- comment %} El mapa 3D (sismos.js) se descarga recién al acercarse a esta sección; antes solo está la imagen fija. {% endcomment %}
+  <section class="sismos marca js-sismos" aria-labelledby="sismos-titulo" data-sismos="{{ '/media/inicio/sismos.bin' | relative_url }}" data-codigo="{{ '/sismos.js' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <div class="wrap sismos__cuerpo">
+      <div class="sismos__texto">
+        <h2 id="sismos-titulo">Prueba los datos en 3D</h2>
+        <p class="entrada">Cada punto es un sismo del catálogo del tablero, bajo el lugar y a la profundidad donde ocurrió. Arrastra el mapa para girarlo.</p>
+        <p class="clave"><span class="clave__hondo">De la superficie a más de 600 km de profundidad</span> <span class="clave__grande">Magnitud 7 o más</span></p>
+      </div>
+      <div class="sismos__escena">
+        <img class="sismos__fija" src="{{ '/media/inicio/sismos.jpg' | relative_url }}" alt="" width="1200" height="800" loading="lazy" decoding="async">
+        <canvas role="img" aria-label="Mapa 3D del Perú con los sismos registrados desde 1960, cada uno a la profundidad donde ocurrió"></canvas>
+      </div>
+      <div class="tiempo">
+        <p class="tiempo__dato"><strong class="js-sismos-rotulo">1960 a 2026</strong> <span class="js-sismos-texto">25 949 sismos registrados.</span></p>
+        <button class="btn btn--linea btn--chico js-sismos-play" type="button">Reproducir</button>
+        <div class="tiempo__pista">
+          <div class="tiempo__barras js-sismos-barras" aria-hidden="true"></div>
+          <input class="js-sismos-anio" type="range" min="1960" max="2026" value="2026" step="1" aria-label="Año de los sismos">
+        </div>
+        <p class="tiempo__nota">Cada barra es un año. Antes de 2020 casi solo figuran los de magnitud 4,5 o más.</p>
+      </div>
+    </div>
   </section>
   {%- endif %}
 
   {%- if page.escenas %}
-  <section class="wrap scenes" aria-labelledby="escenas">
-    <h2 id="escenas">El tablero por dentro</h2>
-    <div class="scenes__grid">
-      {%- for e in page.escenas %}
-      <figure class="scene">
-        <a class="scene__img js-ampliar" href="{{ e.imagen | relative_url }}"><img src="{{ e.imagen | relative_url }}" alt="{{ e.alt | escape }}" loading="lazy" width="1366" height="{{ e.alto | default: 712 }}"></a>
-        <figcaption><strong>{{ e.titulo }}.</strong> {{ e.texto }}</figcaption>
-      </figure>
-      {%- endfor %}
+  <section class="seccion" aria-labelledby="escenas">
+    <div class="wrap">
+      <h2 id="escenas">El tablero por dentro</h2>
+      <div class="escenas">
+        {%- for e in page.escenas %}
+        <figure class="escena">
+          <a class="escena__img js-ampliar" href="{{ e.imagen | relative_url }}">{% assign alto_escena = e.alto | default: 712 %}{% if forloop.first %}{% assign mide = "(min-width: 84rem) 80rem, 92vw" %}{% else %}{% assign mide = "(min-width: 45rem) 45vw, 92vw" %}{% endif %}{% include imagen.html src=e.imagen alt=e.alt ancho=1366 alto=alto_escena sizes=mide %}</a>
+          <figcaption><strong>{{ e.titulo }}.</strong> {{ e.texto }}</figcaption>
+        </figure>
+        {%- endfor %}
+      </div>
     </div>
     <dialog class="visor js-visor" aria-labelledby="visor-titulo">
       <div class="visor__barra">
@@ -76,19 +110,19 @@ layout: default
   </section>
   {%- endif %}
 
-  {% include contacto.html titulo="¿Quieres algo así con tus datos?" texto="Cuéntame qué necesitas ver y con qué datos cuentas. En 30 minutos vemos si encaja." %}
-
   {%- assign otros = casos | where_exp: "c", "c.url != page.url" -%}
   {%- if otros.size > 0 %}
-  <section class="wrap more-cases" aria-labelledby="otros-casos">
+  <section class="seccion seccion--2" aria-labelledby="otros-casos">
+    <div class="wrap">
     <h2 id="otros-casos">{% if otros.size == 1 %}Otro caso{% else %}Otros casos{% endif %}</h2>
-    <div class="case-grid">
-      {%- assign unico = false -%}
-      {%- if otros.size == 1 -%}{%- assign unico = true -%}{%- endif %}
+    <div class="casos">
       {%- for c in otros limit: 4 %}
-      {% include case-card.html caso=c ancho=unico %}
+      {% include case-card.html caso=c %}
       {%- endfor %}
+    </div>
     </div>
   </section>
   {%- endif %}
+
+  {% include contacto.html titulo="¿Quieres algo así con tus datos?" texto="Cuéntame qué necesitas ver y con qué datos cuentas. En 30 minutos vemos si encaja." %}
 </article>
