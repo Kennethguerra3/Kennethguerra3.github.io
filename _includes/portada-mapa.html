@@ -1,0 +1,47 @@
+{%- comment -%}
+  Mapa de sismos de la portada. Al abrir se ve el SVG con todos los años; portada.js lo reemplaza por un canvas
+  y activa los controles cuando la página ya cargó. Los totales escritos aquí salen de _herramientas/sismos_portada.py.
+{%- endcomment -%}
+{%- assign version = site.time | date: '%s' -%}
+<figure class="portada__mapa js-portada" data-codigo="{{ '/portada.js' | relative_url }}?v={{ version }}" data-datos="{{ '/media/inicio/portada.json' | relative_url }}?v={{ version }}">
+  <div class="lectura">
+    <p class="lectura__anio js-lee-anio">2026</p>
+    <div class="lectura__datos">
+      <p><strong class="js-lee-total">25&nbsp;949</strong> <span class="js-lee-que">sismos acumulados</span></p>
+      <p><strong class="js-lee-grandes">40</strong> <span>de magnitud 7 o más</span></p>
+    </div>
+    <ul class="lectura__clave">
+      <li><span class="tallas" aria-hidden="true"><i></i><i></i><i></i></span><span class="js-lee-tam">Más grande, más sismos en la zona</span></li>
+      <li><span class="muestra" aria-hidden="true"></span><span>Naranja: hubo uno de 7&nbsp;o&nbsp;más</span></li>
+    </ul>
+  </div>
+  <div class="mapa">
+    {% include mapa-sismos.html %}
+    <canvas role="img" aria-label="Mapa del Perú hecho con puntos: cada punto es una zona de unos 40 km y crece con los sismos registrados en ella desde 1960"></canvas>
+    <canvas aria-hidden="true"></canvas>
+    <div class="mapa__puntos js-puntos" role="toolbar" aria-label="Zonas con sismos de magnitud 7 o más, por fecha. Recórrelas con las flechas"></div>
+    <div class="mapa__nota js-nota" hidden><strong></strong><span></span><span></span></div>
+  </div>
+  <div class="anios">
+    <button class="btn btn--linea btn--chico anios__boton js-play" type="button" aria-pressed="false" aria-label="Reproducir o Pausar los años" disabled>
+      <svg class="anios__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="ico-play" d="M7 4.5v15l12-7.5z"/><path class="ico-pausa" d="M8 5v14M16 5v14"/></svg>
+      <span class="js-play-texto">Reproducir</span>
+    </button>
+    <div class="anios__pista">
+      <span class="anios__marcas js-marcas" aria-hidden="true"></span>
+      <input class="js-anio" type="range" min="1960" max="2026" step="1" value="2026" autocomplete="off" aria-label="Año" aria-valuetext="2026: 25 949 sismos acumulados" disabled>
+      <span class="anios__extremos" aria-hidden="true"><span>1960</span><span>2026</span></span>
+    </div>
+  </div>
+  <div class="mandos">
+    <fieldset class="filtro" disabled>
+      <legend class="solo-lector">Filtrar por magnitud</legend>
+      <label><input class="js-magnitud" type="radio" name="magnitud" value="0" autocomplete="off" checked><span>Todos</span></label>
+      {%- for m in (5..7) %}
+      <label><input class="js-magnitud" type="radio" name="magnitud" value="{{ m }}" autocomplete="off"><span aria-hidden="true">≥ {{ m }}</span><span class="solo-lector">Magnitud {{ m }} o más</span></label>
+      {%- endfor %}
+    </fieldset>
+    <a class="mandos__enlace" href="{{ '/casos/riesgos-peru-3d/' | relative_url }}">Abrir el tablero completo <span aria-hidden="true">→</span></a>
+  </div>
+  <figcaption>Hoy se registran más sismos pequeños que en los años 60, por eso la cuenta se acelera. 2&nbsp;481 ocurrieron fuera del dibujo.</figcaption>
+</figure>

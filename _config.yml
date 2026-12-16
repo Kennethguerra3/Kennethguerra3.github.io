@@ -7,6 +7,8 @@ lang: es
 
 agenda: https://l.resumlo.com/meeting
 linkedin: https://www.linkedin.com/in/kennethguerras
+# Botón flotante de WhatsApp: código de país y número, sin signos. Si se borra, el botón no sale
+whatsapp: "51958304594"
 
 markdown: kramdown
 

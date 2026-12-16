@@ -12,11 +12,9 @@ layout: default
         <a class="btn" href="{{ site.agenda }}">Agendar 30 minutos</a>
         <a class="btn btn--linea" href="#casos">Ver casos</a>
       </div>
+      <p class="portada__prueba"><span>230&nbsp;000 comercios geocodificados ·</span> <span>BI desde 2010 ·</span> <span>Minería, FMCG, retail</span></p>
     </div>
-    <figure class="portada__mapa">
-      {% include mapa-sismos.html %}
-      <figcaption>Sismos del Perú desde 1960. Punto más grande, más sismos en esa zona. <span class="muestra">Naranja</span>, hubo uno de magnitud 7 o más.</figcaption>
-    </figure>
+    {% include portada-mapa.html %}
   </div>
 </section>
 
@@ -47,11 +45,11 @@ layout: default
 <section class="seccion seccion--2" id="servicios" aria-labelledby="servicios-titulo">
   <div class="wrap servicios">
     <div class="servicios__intro">
-      <h2 id="servicios-titulo">Cuatro formas de ayudarte</h2>
+      <h2 id="servicios-titulo">En qué te puedo ayudar</h2>
       <p class="entrada">Empiezo por la pregunta que tu equipo necesita responder, no por la herramienta.</p>
     </div>
     <div class="servicios__lista">
-      <article class="servicio">
+      <article class="servicio js-repite">
         <h3>Tableros que se actualizan solos</h3>
         <figure>
           <svg class="micro" viewBox="0 0 320 110" aria-hidden="true" focusable="false">
@@ -66,7 +64,7 @@ layout: default
           <div><dt>Qué recibes</dt><dd>Un tablero en Power BI conectado a SAP HANA, SQL Server, Excel o APIs, con los indicadores que revisas a diario.</dd></div>
         </dl>
       </article>
-      <article class="servicio">
+      <article class="servicio js-repite">
         <h3>Analítica comercial</h3>
         <figure>
           <svg class="micro" viewBox="0 0 320 110" aria-hidden="true" focusable="false">
@@ -83,7 +81,7 @@ layout: default
           <div><dt>Qué recibes</dt><dd>Sell-in y sell-out, rotación, demanda, precios e inventario en un solo modelo.</dd></div>
         </dl>
       </article>
-      <article class="servicio">
+      <article class="servicio js-repite">
         <h3>Inteligencia territorial</h3>
         <figure>
           <svg class="micro" viewBox="0 0 320 110" aria-hidden="true" focusable="false">
@@ -98,7 +96,7 @@ layout: default
           <div><dt>Qué recibes</dt><dd>Clientes ubicados en el mapa, zonas por potencial y rutas de venta para todo el país.</dd></div>
         </dl>
       </article>
-      <article class="servicio">
+      <article class="servicio js-repite">
         <h3>Visualizaciones a medida</h3>
         <figure>
           <svg class="micro" viewBox="0 0 320 110" aria-hidden="true" focusable="false">
@@ -132,7 +130,7 @@ layout: default
         <div class="cifra"><dt>despliegues de mis plantillas en Railway</dt><dd><span class="js-cuenta">65</span></dd></div>
       </dl>
     </div>
-    <figure class="cifras__mapa">
+    <figure class="cifras__mapa js-repite">
       {% include mapa-comercios.html %}
       <figcaption>Cada punto vale 1 000 comercios. La ubicación es ilustrativa.</figcaption>
     </figure>
@@ -186,22 +184,7 @@ layout: default
   </div>
 </section>
 
-<section class="seccion" aria-labelledby="stack-titulo">
-  <div class="wrap">
-    <h2 id="stack-titulo">Con qué trabajo</h2>
-    <dl class="stack" id="stack">
-      {%- for g in site.data.stack %}
-      <div>
-        <dt>{{ g.categoria }}</dt>
-        {%- for i in g.items %}
-        <dd>{% if i.logo %}<svg aria-hidden="true" focusable="false"><use href="{{ '/media/stack.svg' | relative_url }}#{{ i.logo }}"/></svg>{% endif %}{{ i.nombre }}</dd>
-        {%- endfor %}
-      </div>
-      {%- endfor %}
-    </dl>
-    <button class="btn btn--linea js-stack" type="button" aria-controls="stack" aria-expanded="false" hidden>Ver todas las herramientas</button>
-  </div>
-</section>
+{% include sobre-mi.html %}
 
 {% include testimonios.html %}
 

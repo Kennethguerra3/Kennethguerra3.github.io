@@ -8,10 +8,12 @@
   const oscuro = matchMedia("(prefers-color-scheme: dark)");
   const sistema = () => (oscuro.matches ? "dark" : "light");
 
+  // Escribir el mismo valor también obliga a recalcular los estilos de toda la página: solo se escribe si cambia
+  const poner = (m, valor) => { if (m.content !== valor) m.content = valor; };
   const aplicar = (tema) => {
-    meta.content = tema ?? "light dark";
+    poner(meta, tema ?? "light dark");
     // Color de la barra del navegador en celular: [claro, oscuro]
-    barra.forEach((m, i) => { m.content = tema ? colores[tema === "dark" ? 1 : 0] : colores[i]; });
+    barra.forEach((m, i) => poner(m, tema ? colores[tema === "dark" ? 1 : 0] : colores[i]));
   };
   const guardado = () => { try { return localStorage.getItem("tema"); } catch { return null; } };
 
@@ -70,20 +72,40 @@ document.querySelectorAll(".js-correo").forEach((s) => {
   document.querySelectorAll(".js-cuenta").forEach((el) => ojo.observe(el));
 })();
 
-// Herramientas: en celular se ven dos categorías y un botón muestra el resto
+// Mapa de la portada: su código y sus datos llegan cuando la página ya abrió y el navegador está libre
 (() => {
-  const boton = document.querySelector(".js-stack");
-  if (!boton) return;
-  const lista = document.getElementById(boton.getAttribute("aria-controls"));
-  const plegar = (si) => {
-    lista.classList.toggle("esta-plegado", si);
-    boton.setAttribute("aria-expanded", String(!si));
-    boton.textContent = si ? "Ver todas las herramientas" : "Ver menos herramientas";
+  const mapa = document.querySelector(".js-portada");
+  if (!mapa) return;
+  let pedido = false;
+  const cargar = () => {
+    if (pedido) return;
+    pedido = true;
+    const s = document.createElement("script");
+    s.src = mapa.dataset.codigo;
+    document.body.append(s);
   };
-  boton.addEventListener("click", () => plegar(!lista.classList.contains("esta-plegado")));
-  boton.hidden = false;
-  plegar(true);
+  const acercarse = () => {
+    if (!("IntersectionObserver" in window)) return cargar();
+    const ojo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ojo.disconnect(); cargar(); } }, { rootMargin: "300px 0px" });
+    ojo.observe(mapa);
+  };
+  const libre = () => ("requestIdleCallback" in window ? requestIdleCallback(acercarse, { timeout: 2000 }) : setTimeout(acercarse, 300));
+  document.readyState === "complete" ? libre() : addEventListener("load", libre, { once: true });
 })();
+
+// Gráficos de servicios y mapa de comercios: se vuelven a dibujar al pasar el mouse o al tocarlos.
+// Lo inicia la persona, así que también funciona con movimiento reducido.
+document.querySelectorAll(".js-repite").forEach((el) => {
+  let fin = 0;
+  const repetir = () => {
+    if (el.classList.contains("is-repite")) return;
+    el.classList.add("is-repite");
+    clearTimeout(fin);
+    fin = setTimeout(() => el.classList.remove("is-repite"), 1600);
+  };
+  el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") repetir(); });
+  el.addEventListener("click", (e) => { if (e.target.closest("svg")) repetir(); });
+});
 
 // Mapa 3D de sismos: su código y sus datos se descargan recién al acercarse
 document.querySelectorAll(".js-sismos").forEach((seccion) => {

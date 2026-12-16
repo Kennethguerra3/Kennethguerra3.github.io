@@ -22,6 +22,9 @@ Para ocultar un caso sin borrarlo, agrega `published: false` en su encabezado.
 - `404.html`: página de error.
 - `styles.css` y `main.js`: estilos, tema claro y oscuro, videos, pantalla completa de los tableros y visor de imágenes.
 - `sismos.js` y `media/inicio/sismos.bin`: el mapa 3D del caso de riesgos y sus datos (25 949 sismos del catálogo del tablero, hasta el 13/12/2026). No se actualizan solos. `media/inicio/sismos.jpg` es la imagen fija para navegadores sin WebGL.
+- `portada.js`, `media/inicio/portada.json` e `_includes/portada-mapa.html`: el mapa de sismos de la portada, con su línea de tiempo, filtro y notas. Se carga después de la página; si falla, queda el dibujo fijo. Los datos son un resumen de `sismos.bin` por celda y año (813 celdas con sismos, unos 30 KB comprimidos).
+- `_herramientas/sismos_portada.py`: vuelve a generar `portada.json`. Córrelo cada vez que cambie `sismos.bin`: `python _herramientas/sismos_portada.py`. Jekyll no publica esa carpeta.
+- `_includes/whatsapp.html`: botón flotante. El número está en `_config.yml` (`whatsapp`, con código de país y sin signos); si se borra esa línea, el botón no aparece.
 - `_includes/mapa-sismos.html` y `_includes/mapa-comercios.html`: mapas de puntos ya generados; no se editan a mano. El de comercios es ilustrativo: cada punto vale 1 000.
 - `fuentes/`: Geist y Geist Mono, con su licencia.
 
@@ -29,7 +32,8 @@ Para ocultar un caso sin borrarlo, agrega `published: false` en su encabezado.
 
 Los huecos marcados entre corchetes se ven solo al trabajar en local y nunca se publican:
 
-- Resultado de cada caso: agrega `resultado` en su archivo de `_casos/`. Mientras falte, se muestra `prueba`.
+- Impacto de cada caso: agrega `impacto` en su archivo de `_casos/`. Mientras falte, en "Resultado" solo se publica la prueba técnica (`prueba`).
+- Foto: guarda `img/kenneth.jpg` (vertical 4:5, 960 × 1200 px) y, para que cargue rápido, sus versiones `kenneth-960` y `kenneth-480` en `.avif` y `.webp`. Mientras falte, "Sobre mí" se publica sin foto.
 - Testimonios: agrégalos en `_data/testimonios.yml`, con permiso de quien los dijo. Con la lista vacía, la sección no aparece.
 
 ## Diseño

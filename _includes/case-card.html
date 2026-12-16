@@ -1,6 +1,6 @@
 {%- comment -%}
   Tarjeta de un caso: video corto y la historia en tres partes. Parámetro: caso.
-  El hueco [RESULTADO: X%] solo se ve al trabajar en local; publicado, el caso muestra su prueba comprobada.
+  "Resultado" tiene dos líneas: impacto para el negocio y prueba técnica. Mientras falte "impacto", su hueco solo se ve en local.
 {%- endcomment -%}
 {%- assign c = include.caso -%}
 <article class="caso">
@@ -14,7 +14,12 @@
       <div><dt>Qué construí</dt><dd>{{ c.construi }}</dd></div>
       {%- endif %}
       <div class="historia__fin"><dt>Resultado</dt><dd>
-        {%- if c.resultado %}{{ c.resultado }}{% else %}{{ c.prueba }}{% if jekyll.environment == "development" %} <mark class="pendiente">[RESULTADO: X%]</mark>{% endif %}{% endif -%}
+        {%- if c.impacto or jekyll.environment == "development" %}
+        <p class="impacto"><span class="rotulo">Impacto para el negocio</span> {% if c.impacto %}{{ c.impacto }}{% else %}<mark class="pendiente">[IMPACTO: tiempo ahorrado / decisión que habilitó / error evitado]</mark>{% endif %}</p>
+        {%- endif %}
+        {%- if c.prueba %}
+        <p class="prueba"><span class="rotulo">Prueba técnica</span> {{ c.prueba }}</p>
+        {%- endif %}
       </dd></div>
     </dl>
     <a class="btn btn--linea" href="{{ c.url | relative_url }}" aria-label="Ver el caso: {{ c.title | escape }}">Ver el caso</a>

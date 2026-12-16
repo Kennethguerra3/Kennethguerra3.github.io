@@ -10,8 +10,8 @@ title: Nombre del caso
 orden: 2                      # posición en la lista; el 1 sale primero en la portada
 sector: Retail
 resumen: Una o dos frases sobre qué resolvía el tablero y para quién.
-prueba: Una cifra o un hecho comprobado del caso, en una frase. Es lo que se lee en "Resultado" mientras no haya uno medido.
-# resultado: Opcional. El cambio medido en el negocio, por ejemplo horas ahorradas. Reemplaza a "prueba".
+prueba: Una cifra o un hecho comprobado del caso, en una frase. Se lee en "Resultado", como prueba técnica.
+# impacto: Opcional. Qué cambió en el negocio (tiempo ahorrado, decisión que habilitó o error evitado). Va primero en "Resultado".
 problema: Qué pasaba antes, en una o dos frases.
 construi: Qué hiciste, en una o dos frases.
 # Opcional. Video corto sin sonido para la tarjeta del caso, de 960 × 540 px y menos de 1,5 MB.
