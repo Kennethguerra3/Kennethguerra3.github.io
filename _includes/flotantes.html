@@ -1,0 +1,7 @@
+{%- comment -%}
+  Botones fijos: agendar (solo celular, al pasar la portada) y volver arriba (desde la mitad de la página).
+  Salen ocultos; main.js los muestra. .mitad marca la segunda mitad de la página.
+{%- endcomment -%}
+<div class="mitad js-mitad" aria-hidden="true"></div>
+<div class="barra js-barra"><a class="btn" href="{{ site.agenda }}" data-evento="click_agendar" data-lugar="barra">Agendar 30 minutos</a></div>
+<a class="arriba js-arriba" href="#top" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V5M5.500 11.500 12 5l6.500 6.500"/></svg></a>

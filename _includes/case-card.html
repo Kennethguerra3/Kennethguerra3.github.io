@@ -22,6 +22,6 @@
         {%- endif %}
       </dd></div>
     </dl>
-    <a class="btn btn--linea" href="{{ c.url | relative_url }}" aria-label="Ver el caso: {{ c.title | escape }}">Ver el caso</a>
+    <a class="btn btn--linea" href="{{ c.url | relative_url }}" aria-label="Ver el caso: {{ c.title | escape }}" data-evento="abrir_caso" data-caso="{{ c.title | escape }}">Ver el caso</a>
   </div>
 </article>

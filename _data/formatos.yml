@@ -1,0 +1,29 @@
+# Formatos de trabajo. Lo que falta completar sale marcado solo en local y nunca se publica.
+#   plazo   plazo típico, por ejemplo "4 semanas". Vacío: no se muestra.
+#   desde   precio inicial, solo el número: 1500 se lee "Desde S/ 1500". Vacío: no se muestra.
+#   dibujo  ritmo del trabajo en el tiempo: cerrado, mensual o sesiones.
+- titulo: Proyecto cerrado
+  dibujo: cerrado
+  para: Equipos que necesitan un tablero nuevo, de punta a punta.
+  incluye:
+    - Diagnóstico y modelo de datos
+    - Tablero en Power BI
+    - Actualización programada
+  plazo:
+  desde:
+- titulo: Soporte mensual
+  dibujo: mensual
+  para: Empresas que ya tienen tableros y quieren que sigan al día.
+  incluye:
+    - Mantenimiento de los tableros
+    - Vistas nuevas
+  plazo:
+  desde:
+- titulo: Capacitación a tu equipo
+  dibujo: sesiones
+  para: Equipos que quieren usar y mantener sus propios tableros.
+  incluye:
+    - Sesiones prácticas en Power BI
+    - Ejercicios para tu equipo
+  plazo:
+  desde:

@@ -30,11 +30,185 @@
   boton.hidden = false;
 })();
 
-// Menú del celular: se cierra al elegir una sección
-document.querySelectorAll(".cab__menu a").forEach((a) => a.addEventListener("click", () => {
-  const menu = a.parentElement;
-  if (menu.hidePopover && menu.matches(":popover-open")) menu.hidePopover();
-}));
+// ---------- Medición ----------
+// Los eventos van a Plausible solo si _config.yml tiene su script; la lista está en docs/medicion.md.
+// Un enlace o botón se mide con data-evento; sus otros data- son los detalles. Un botón ya activo (pausar) no cuenta.
+const medir = (evento, props) => window.plausible?.(evento, { props });
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-evento]");
+  if (!el || el.getAttribute("aria-pressed") === "true") return;
+  const { evento, ...props } = el.dataset;
+  medir(evento, props);
+}, true);
+
+// ---------- Menú ----------
+// Celular: abierto, el foco da la vuelta entre el botón y los enlaces, y el resto de la página no responde. Esc o un toque afuera lo cierran.
+(() => {
+  const menu = document.querySelector(".cab__menu"), boton = document.querySelector(".cab__abrir"), cab = document.querySelector(".cab");
+  if (!menu?.hidePopover) return;
+  const enlaces = [...menu.querySelectorAll("a")];
+  const resto = document.querySelectorAll("main, footer, .wsp, .barra, .arriba");
+  const abierto = () => menu.matches(":popover-open");
+  const cerrar = () => { if (abierto()) menu.hidePopover(); };
+  menu.addEventListener("beforetoggle", (e) => {
+    const abre = e.newState === "open";
+    if (abre) menu.style.setProperty("--bajo", `${cab.getBoundingClientRect().bottom}px`);
+    resto.forEach((el) => { el.inert = abre; });
+  });
+  menu.addEventListener("toggle", (e) => { if (e.newState === "open") enlaces[0].focus(); });
+  cab.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || !abierto()) return;
+    const vuelta = [boton, ...enlaces], i = vuelta.indexOf(document.activeElement), n = vuelta.length;
+    e.preventDefault();
+    vuelta[(Math.max(i, 0) + (e.shiftKey ? n - 1 : 1)) % n].focus();
+  });
+  enlaces.forEach((a) => a.addEventListener("click", cerrar));
+  matchMedia("(min-width: 52.5rem)").addEventListener("change", cerrar);
+})();
+
+// Sección a la vista: la que cruza el 45 % de la ventana se marca en el menú. Un caso y Khipu ya traen la suya marcada.
+(() => {
+  if (!("IntersectionObserver" in window) || document.querySelector(".cab__menu [aria-current]")) return;
+  const enlaces = new Map([...document.querySelectorAll(".cab__menu a")].filter((a) => a.pathname === location.pathname).map((a) => [a.hash.slice(1), a]));
+  let actual;
+  const marcar = (a) => {
+    if (a === actual) return;
+    actual?.removeAttribute("aria-current");
+    a?.setAttribute("aria-current", "true");
+    actual = a;
+  };
+  let aLaVista;
+  const ojo = new IntersectionObserver((entradas) => {
+    for (const { target, isIntersecting } of entradas) {
+      if (isIntersecting) aLaVista = target;
+      else if (aLaVista === target) aLaVista = undefined;
+    }
+    marcar(aLaVista && enlaces.get(aLaVista.dataset.menu ?? aLaVista.id));
+  }, { rootMargin: "-45% 0px -55% 0px" });
+  document.querySelectorAll("main > section").forEach((s) => ojo.observe(s));
+})();
+
+// Botones fijos: "Agendar" sale al pasar la portada y se va al llegar al cierre, que ya tiene el suyo;
+// "Volver arriba" sale desde la mitad del recorrido.
+(() => {
+  const barra = document.querySelector(".js-barra"), arriba = document.querySelector(".js-arriba"), mitad = document.querySelector(".js-mitad");
+  const portada = document.querySelector(".portada, .ficha > header, .khipu"), cierre = document.querySelector("#contacto");
+  if (!("IntersectionObserver" in window) || !barra) return;
+  let paso = false, fin = false;
+  const ver = () => barra.classList.toggle("se-ve", paso && !fin);
+  const pasada = (e) => !e.isIntersecting && e.boundingClientRect.top < 0;
+  if (portada && cierre) {
+    new IntersectionObserver((es) => { paso = pasada(es.at(-1)); ver(); }).observe(portada);
+    new IntersectionObserver((es) => { fin = es.at(-1).isIntersecting || pasada(es.at(-1)); ver(); }).observe(cierre);
+  }
+  new IntersectionObserver((es) => arriba.classList.toggle("se-ve", es.at(-1).isIntersecting), { rootMargin: "-50% 0px -50% 0px" }).observe(mitad);
+})();
+
+// ---------- Formulario "Cuéntame tu reto" ----------
+// Con clave de Web3Forms envía sin salir de la página. Sin clave, o si el envío falla, lo escrito se puede mandar por WhatsApp.
+(() => {
+  const form = document.querySelector(".js-reto");
+  if (!form) return;
+  const { servicio, access_key: clave } = form.elements;
+  const boton = form.querySelector("[type=submit]"), estado = form.querySelector(".js-reto-estado");
+  const campos = [...form.querySelectorAll("[data-error]")];
+  const rotulo = boton.textContent;
+
+  // El error que se ve y el que se lee en voz alta aparecen a la vez, cuando la persona ya pasó por el campo
+  const ayudas = new Map(campos.map((c) => [c, c.getAttribute("aria-describedby")]));
+  const revisar = (c) => {
+    const mal = c.matches(":user-invalid");
+    c.setAttribute("aria-invalid", String(mal));
+    const ids = [ayudas.get(c), mal && c.dataset.error].filter(Boolean).join(" ");
+    ids ? c.setAttribute("aria-describedby", ids) : c.removeAttribute("aria-describedby");
+  };
+  campos.forEach((c) => {
+    revisar(c);
+    for (const tipo of ["input", "change", "blur"]) c.addEventListener(tipo, () => revisar(c));
+  });
+  // Al enviar con errores: en vez del globo del navegador, el foco va al primer campo por corregir
+  form.addEventListener("invalid", (e) => {
+    e.preventDefault();
+    if (e.target !== campos.find((c) => !c.validity.valid)) return;
+    e.target.focus();
+    requestAnimationFrame(() => campos.forEach(revisar));
+  }, true);
+
+  // "Quiero esto" y los enlaces con ?servicio= llegan con la opción ya elegida
+  const elegir = (id) => { if (id && [...servicio.options].some((o) => o.value === id)) { servicio.value = id; revisar(servicio); } };
+  elegir(new URLSearchParams(location.search).get("servicio"));
+  document.querySelectorAll(".js-quiero").forEach((a) => a.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    listo(false);
+    elegir(a.dataset.servicio);
+    history.pushState(null, "", a.href);
+    form.scrollIntoView();
+    form.querySelector("#reto-titulo").focus({ preventScroll: true });
+  }));
+
+  form.addEventListener("input", () => medir("form_start", {}), { once: true });
+
+  const crear = (tag, texto, extra = {}) => Object.assign(document.createElement(tag), { textContent: texto }, extra);
+  const listo = (si) => { form.classList.toggle("reto--listo", si); if (!si) estado.replaceChildren(); };
+  const porWhatsapp = (d) => {
+    const filas = [["Empresa", d.empresa], ["Cargo", d.cargo], ["Necesito", d.servicio], ["Contacto", d.contacto]];
+    const texto = [`Hola, Kenneth. Soy ${d.nombre}.`, ...filas.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`), "", d.mensaje].join("\n");
+    return `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(texto)}`;
+  };
+
+  let enviando = false;
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const datos = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
+    if (enviando || datos.botcheck) return;
+    const id = datos.servicio;
+    datos.servicio = servicio.selectedOptions[0].textContent;
+    listo(false);
+
+    if (!clave) {
+      medir("form_submit", { servicio: id, medio: "whatsapp" });
+      const url = porWhatsapp(datos), ventana = window.open(url, "_blank");
+      if (ventana) ventana.opener = null; else location.href = url;
+      estado.replaceChildren(crear("p", "Abrí WhatsApp con tu mensaje. Falta que lo envíes desde ahí."));
+      return;
+    }
+
+    enviando = true;
+    boton.setAttribute("aria-disabled", "true");
+    boton.textContent = "Enviando…";
+    try {
+      // Con un correo como contacto, responder el aviso le escribe directo a la persona
+      const cuerpo = { ...datos, ...(datos.contacto.includes("@") && { email: datos.contacto }) };
+      const r = await fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(cuerpo),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!r.ok || !(await r.json()).success) throw new Error(r.status);
+      medir("form_submit", { servicio: id, medio: "formulario" });
+      const otro = crear("button", "Enviar otro mensaje", { type: "button", className: "btn btn--linea btn--chico" });
+      otro.addEventListener("click", () => { listo(false); form.elements.nombre.focus(); });
+      const titulo = crear("p", `Recibí tu mensaje, ${datos.nombre}.`, { className: "reto__titular", tabIndex: -1 });
+      form.reset();
+      campos.forEach(revisar);
+      listo(true);
+      estado.replaceChildren(titulo, crear("p", `Te respondo a ${datos.contacto}. Si quieres adelantar, agenda los 30 minutos.`), otro);
+      titulo.focus();
+    } catch {
+      const p = crear("p", "No se pudo enviar y tu mensaje sigue aquí. Vuelve a intentarlo");
+      if (form.dataset.whatsapp) p.append(" o ", crear("a", "mándalo por WhatsApp", { href: porWhatsapp(datos), target: "_blank", rel: "noopener" }));
+      p.append(".");
+      p.className = "reto__fallo";
+      estado.replaceChildren(p);
+    } finally {
+      enviando = false;
+      boton.removeAttribute("aria-disabled");
+      boton.textContent = rotulo;
+    }
+  });
+})();
 
 // ---------- Movimiento automático ----------
 // Si la persona pide menos movimiento, nada arranca solo: todo se ve completo y los botones siguen funcionando.

@@ -1,0 +1,67 @@
+# Medición del sitio
+
+El sitio usa Plausible porque no guarda cookies ni pide un aviso de consentimiento. Está apagado: mientras `plausible:` esté vacío en `_config.yml`, no se carga ningún script y no se mide nada.
+
+Esta carpeta no se publica con el sitio.
+
+## Cómo activarlo
+
+1. Crea la cuenta en plausible.io y agrega el sitio `kennethguerra3.github.io`. La prueba dura 30 días y después es de pago.
+2. Plausible entrega un fragmento con una dirección como `https://plausible.io/js/pa-XXXXX.js`. Copia solo esa dirección en `_config.yml`:
+
+   ```yaml
+   plausible: https://plausible.io/js/pa-XXXXX.js
+   ```
+
+3. En Plausible, entra a la configuración del sitio y crea un objetivo (Goal) de tipo evento por cada nombre de la tabla siguiente, escrito igual. Sin el objetivo, el evento no aparece en el panel.
+4. Publica el cambio, abre el sitio y prueba un botón. El evento debe verse en el panel a los pocos segundos.
+
+Los detalles de cada evento (por ejemplo, qué botón se usó) son propiedades personalizadas. Plausible las muestra en su plan Business. Con un plan menor se ve cuántas veces ocurrió el evento, sin el detalle.
+
+## Eventos
+
+| Evento | Cuándo se envía | Detalles |
+|---|---|---|
+| `click_agendar` | Al pulsar un botón que abre la agenda | `lugar`: `encabezado`, `portada`, `contacto` o `barra` |
+| `servicio_quiero_esto` | Al pulsar "Quiero esto" en un servicio | `servicio`: el valor que queda marcado en el formulario |
+| `form_start` | La primera vez que se escribe o elige algo en el formulario | Ninguno |
+| `form_submit` | Al enviar el formulario | `servicio` y `medio`: `formulario` o `whatsapp` |
+| `abrir_caso` | Al pulsar "Ver el caso" | `caso`: título del caso |
+| `play_mapa` | Al pulsar Reproducir o Repetir en un mapa | `mapa`: `sismos` o `comercios` |
+
+Para leer bien los datos:
+
+- `form_submit` con `medio: formulario` se envía cuando Web3Forms confirma que recibió el mensaje. Con `medio: whatsapp` solo indica que se abrió la conversación; no confirma que la persona la envió.
+- `play_mapa` no cuenta las pausas ni el arranque automático.
+- Ningún evento lleva nombre, correo, teléfono ni el texto del mensaje.
+
+## Cómo agregar un evento
+
+Agrega `data-evento` al enlace o botón. Los demás atributos `data-` se envían como detalles:
+
+```html
+<a href="/archivo.pdf" data-evento="bajar_pdf" data-lugar="contacto">Bajar el PDF</a>
+```
+
+Después crea el objetivo con el mismo nombre en Plausible y súmalo a la tabla de este archivo.
+
+## Enlaces con UTM
+
+Usa estos enlaces en tus perfiles. Plausible lee los parámetros UTM sin configurar nada.
+
+| Dónde va | Enlace |
+|---|---|
+| LinkedIn, sitio web del perfil | `https://kennethguerra3.github.io/?utm_source=linkedin&utm_medium=perfil` |
+| LinkedIn, publicaciones | `https://kennethguerra3.github.io/?utm_source=linkedin&utm_medium=publicacion&utm_campaign=TEMA` |
+| Resumlo | `https://kennethguerra3.github.io/?utm_source=resumlo&utm_medium=perfil` |
+| GitHub, sitio web del perfil y README | `https://kennethguerra3.github.io/?utm_source=github&utm_medium=perfil` |
+
+Cambia `TEMA` por una palabra corta en minúsculas y sin tildes, por ejemplo `riesgos-peru`. Para enlazar un caso, pon los mismos parámetros al final de su dirección:
+
+`https://kennethguerra3.github.io/casos/riesgos-peru-3d/?utm_source=linkedin&utm_medium=publicacion&utm_campaign=riesgos-peru`
+
+Para abrir el formulario con un servicio ya marcado, los parámetros van antes de `#reto`:
+
+`https://kennethguerra3.github.io/?servicio=analitica-comercial&utm_source=linkedin&utm_medium=publicacion#reto`
+
+Los valores de `servicio` están en `_data/necesidades.yml`.

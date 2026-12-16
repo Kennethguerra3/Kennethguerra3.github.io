@@ -17,7 +17,11 @@ Para ocultar un caso sin borrarlo, agrega `published: false` en su encabezado.
 
 - `index.html`: la portada y sus secciones.
 - `_casos/`: un archivo por caso.
-- `_data/productos.yml`, `_data/stack.yml`, `_data/testimonios.yml` y `_data/trayectoria.yml`: productos, herramientas, citas e hitos de la línea de tiempo. Para cambiar esas secciones se edita solo el dato.
+- `khipu.html`: la página del modelo Khipu, en `/khipu/`. El inicio solo muestra su tarjeta en Productos.
+- `_data/productos.yml`, `_data/stack.yml`, `_data/testimonios.yml`, `_data/clientes.yml`, `_data/formatos.yml`, `_data/preguntas.yml` y `_data/trayectoria.yml`: productos, herramientas, citas, logos, formatos de trabajo, preguntas frecuentes e hitos de la línea de tiempo. Para cambiar esas secciones se edita solo el dato.
+- `_includes/formulario.html` y `_data/necesidades.yml`: el formulario "Cuéntame tu reto" y las opciones de "¿Qué necesitas?". `/?servicio=mapas#reto` lo abre con una opción marcada; el valor es el `id` de la opción.
+- `_includes/flotantes.html`: el botón "volver arriba" y, en celular, la barra con "Agendar 30 minutos".
+- `docs/medicion.md`: eventos que se miden, cómo activar Plausible y enlaces con UTM. No se publica.
 - `_layouts/` e `_includes/`: plantillas de las páginas y piezas reutilizables.
 - `404.html`: página de error.
 - `styles.css` y `main.js`: estilos, tema claro y oscuro, videos, pantalla completa de los tableros y visor de imágenes.
@@ -38,8 +42,13 @@ Los huecos marcados entre corchetes se ven solo al trabajar en local y nunca se 
 
 - Comercios por departamento: prepara un CSV con las columnas `departamento,cantidad` y corre `python _herramientas/comercios_mapa.py comercios.csv`. Mientras falte, los puntos se reparten por igual en todo el país y la nota de cada departamento no muestra cantidad.
 - Impacto de cada caso: agrega `impacto` en su archivo de `_casos/`. Con él, la tarjeta dice "Resultado"; mientras falte, dice "Comprobación" y muestra `prueba`.
-- Foto: guarda `img/kenneth.jpg` (vertical 4:5, 960 × 1200 px) y, para que cargue rápido, sus versiones `kenneth-960` y `kenneth-480` en `.avif` y `.webp`. Mientras falte, "Sobre mí" muestra el logo en su lugar.
+- Foto: guarda `img/kenneth.jpg` (vertical 4:5, 960 × 1200 px) y, para que cargue rápido, sus versiones `kenneth-960` y `kenneth-480` en `.avif` y `.webp`. Mientras falte, "Sobre mí" muestra tres cifras en su lugar.
 - Testimonios: agrégalos en `_data/testimonios.yml`, con permiso de quien los dijo. Con la lista vacía, la sección no aparece.
+- Logos de clientes: agrégalos en `_data/clientes.yml`. Solo se publican los que llevan `permiso: true`.
+- Plazo y precio de cada formato de trabajo: campos `plazo` y `desde` de `_data/formatos.yml`. Vacíos, no se muestran.
+- Preguntas frecuentes: en `_data/preguntas.yml`, corrige cada respuesta y borra su línea `validar`. La sección se publica cuando hay tres o más listas.
+- Formulario: crea una clave (Access Key) en web3forms.com con el correo donde quieres recibir los mensajes y ponla en `web3forms` de `_config.yml`. Es pública y no muestra tu correo. Mientras falte, el formulario abre WhatsApp con el mensaje escrito.
+- Medición: pon la dirección del script de Plausible en `plausible` de `_config.yml`. Los pasos están en `docs/medicion.md`.
 
 ## Diseño
 

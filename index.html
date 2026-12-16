@@ -9,14 +9,16 @@ layout: default
       <h1 id="titular">Tu operación ya tiene los datos. Yo hago que se entiendan de un vistazo.</h1>
       <p class="entrada">Soy {{ site.title }}, analista de BI en Lima. Construyo tableros en Power BI, modelos de datos y mapas para gerentes de operaciones y comerciales.</p>
       <div class="acciones">
-        <a class="btn" href="{{ site.agenda }}">Agendar 30 minutos</a>
-        <a class="btn btn--linea" href="#casos">Ver casos</a>
+        <a class="btn" href="{{ site.agenda }}" data-evento="click_agendar" data-lugar="portada">Agendar 30 minutos</a>
+        <a class="btn btn--linea" href="#reto">Cuéntame tu reto</a>
       </div>
       <p class="portada__prueba"><span>230&nbsp;000 comercios geocodificados</span> <span>BI desde 2010</span> <span>Minería, FMCG, retail</span></p>
     </div>
     {% include mapa-comercios.html %}
   </div>
 </section>
+
+{% include clientes.html %}
 
 <section class="sectores" aria-labelledby="sectores-titulo">
   <div class="wrap">
@@ -42,6 +44,8 @@ layout: default
   </div>
 </section>
 
+{% include testimonios.html %}
+
 <section class="seccion seccion--2" id="servicios" aria-labelledby="servicios-titulo">
   <div class="wrap servicios">
     <div class="servicios__intro">
@@ -63,6 +67,7 @@ layout: default
           <div><dt>Para quién es</dt><dd>Equipos que arman el mismo reporte a mano cada semana.</dd></div>
           <div><dt>Qué recibes</dt><dd>Un tablero en Power BI conectado a SAP HANA, SQL Server, Excel o APIs, con los indicadores que revisas a diario.</dd></div>
         </dl>
+        <p class="servicio__quiero"><a class="js-quiero" href="{{ '/' | relative_url }}?servicio=tablero-nuevo#reto" data-evento="servicio_quiero_esto" data-servicio="tablero-nuevo" aria-label="Quiero esto: Tableros que se actualizan solos">Quiero esto</a></p>
       </article>
       <article class="servicio js-repite">
         <h3>Analítica comercial</h3>
@@ -80,6 +85,7 @@ layout: default
           <div><dt>Para quién es</dt><dd>Gerentes comerciales que necesitan saber qué se vende, dónde y cuánto reponer.</dd></div>
           <div><dt>Qué recibes</dt><dd>Sell-in y sell-out, rotación, demanda, precios e inventario en un solo modelo.</dd></div>
         </dl>
+        <p class="servicio__quiero"><a class="js-quiero" href="{{ '/' | relative_url }}?servicio=analitica-comercial#reto" data-evento="servicio_quiero_esto" data-servicio="analitica-comercial" aria-label="Quiero esto: Analítica comercial">Quiero esto</a></p>
       </article>
       <article class="servicio js-repite">
         <h3>Inteligencia territorial</h3>
@@ -95,6 +101,7 @@ layout: default
           <div><dt>Para quién es</dt><dd>Jefes de ventas y distribución que reparten zonas, cartera y rutas.</dd></div>
           <div><dt>Qué recibes</dt><dd>Clientes ubicados en el mapa, zonas por potencial y rutas de venta para todo el país.</dd></div>
         </dl>
+        <p class="servicio__quiero"><a class="js-quiero" href="{{ '/' | relative_url }}?servicio=mapas#reto" data-evento="servicio_quiero_esto" data-servicio="mapas" aria-label="Quiero esto: Inteligencia territorial">Quiero esto</a></p>
       </article>
       <article class="servicio js-repite">
         <h3>Visualizaciones a medida</h3>
@@ -114,10 +121,13 @@ layout: default
           <div><dt>Para quién es</dt><dd>Operaciones que un gráfico común no alcanza a explicar: plantas, flotas, territorio.</dd></div>
           <div><dt>Qué recibes</dt><dd>Un mapa, una escena 3D o una vista web con los mismos datos y reglas de tu tablero.</dd></div>
         </dl>
+        <p class="servicio__quiero"><a class="js-quiero" href="{{ '/' | relative_url }}?servicio=mejorar-tablero#reto" data-evento="servicio_quiero_esto" data-servicio="mejorar-tablero" aria-label="Quiero esto: Visualizaciones a medida">Quiero esto</a></p>
       </article>
     </div>
   </div>
 </section>
+
+{% include formatos.html %}
 
 <section class="cifras marca" aria-labelledby="cifras-titulo">
   <div class="wrap cifras__cuerpo">
@@ -128,7 +138,7 @@ layout: default
       <div class="cifra"><dt>productos propios en producción</dt><dd><span class="js-cuenta">5</span></dd></div>
       <div class="cifra"><dt>despliegues de mis plantillas en Railway</dt><dd><span class="js-cuenta">65</span></dd></div>
     </dl>
-    <div class="linea js-repite" data-dura="3300">
+    <div class="linea js-repite" data-dura="2100">
       <h3 class="solo-lector">Línea de tiempo, de 2010 a 2026</h3>
       <ol>
         {%- for h in site.data.trayectoria %}
@@ -190,13 +200,15 @@ layout: default
       </li>
       {%- endfor %}
     </ul>
+    <a class="laboratorio" href="{{ '/khipu/' | relative_url }}">
+      <svg viewBox="0 0 56 56" aria-hidden="true" focusable="false"><path d="M14 10v36M28 10v40M42 10v32"/><path class="laboratorio__nudo" d="M14 22h0M14 29h0M28 20h0M28 27h0M28 34h0M42 25h0"/><path class="laboratorio__cuerda" d="M5 10q12-5 23 0t23 0"/></svg>
+      <span><strong>Laboratorio: Khipu, modelo de lenguaje en español</strong> <span>Lo entreno desde cero. Está en desarrollo, todavía no es un producto.</span></span>
+    </a>
   </div>
 </section>
 
-{% include khipu.html %}
-
 {% include sobre-mi.html %}
 
-{% include testimonios.html %}
+{% include preguntas.html %}
 
 {% include contacto.html titulo="¿Tienes un reto de datos, territorio u operación comercial?" texto="Cuéntame tu caso. Si no puedo ayudarte, te lo digo en la misma llamada." %}

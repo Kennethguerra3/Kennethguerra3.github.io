@@ -1,14 +1,17 @@
 {%- comment -%} Citas reales de _data/testimonios.yml. Sin citas no se publica nada; en local se ven los huecos por llenar. {%- endcomment -%}
 {%- if site.data.testimonios.size > 0 or jekyll.environment == "development" %}
-<section class="seccion" aria-labelledby="testimonios-titulo">
+<section class="seccion" id="testimonios" aria-labelledby="testimonios-titulo">
   <div class="wrap">
-    <h2 id="testimonios-titulo">Lo que dicen quienes ya lo usan</h2>
+    <h2 id="testimonios-titulo">Lo que dicen</h2>
     <ul class="citas">
       {%- for t in site.data.testimonios %}
-      <li><figure><blockquote><p>{{ t.cita }}</p></blockquote><figcaption><strong>{{ t.nombre }}</strong> {{ t.cargo }}{% if t.empresa %}, {{ t.empresa }}{% endif %}</figcaption></figure></li>
+      <li><figure>
+        <blockquote><p>{{ t.cita }}</p></blockquote>
+        <figcaption>{% if t.foto %}<img src="{{ t.foto | relative_url }}" alt="" width="56" height="56" loading="lazy" decoding="async">{% endif %}<span><strong>{{ t.nombre }}</strong> {{ t.cargo }}{% if t.empresa %}, {{ t.empresa }}{% endif %}{% if t.sector %}<br>{{ t.sector }}{% endif %}</span></figcaption>
+      </figure></li>
       {%- else %}
-      <li><p><mark class="pendiente">[TESTIMONIO 1: cita, nombre, cargo y empresa]</mark></p></li>
-      <li><p><mark class="pendiente">[TESTIMONIO 2: cita, nombre, cargo y empresa]</mark></p></li>
+      <li><p><mark class="pendiente">[TESTIMONIO 1: cita, nombre, cargo, sector y foto opcional]</mark></p></li>
+      <li><p><mark class="pendiente">[TESTIMONIO 2: cita, nombre, cargo, sector y foto opcional]</mark></p></li>
       <li><p><mark class="pendiente">[TESTIMONIO 3: opcional]</mark></p></li>
       {%- endfor %}
     </ul>

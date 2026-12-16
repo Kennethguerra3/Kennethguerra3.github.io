@@ -4,7 +4,7 @@
   {%- if page.portada -%}{%- assign imagen = page.portada | absolute_url -%}{%- else -%}{%- assign imagen = "/media/og.png" | absolute_url -%}{%- endif -%}
 {%- else -%}
   {%- if page.title -%}{%- assign titulo = page.title | append: ", " | append: site.title -%}{%- else -%}{%- assign titulo = site.title | append: ", " | append: site.tagline -%}{%- endif -%}
-  {%- assign descripcion = site.description -%}
+  {%- assign descripcion = page.description | default: site.description -%}
   {%- assign imagen = "/media/og.png" | absolute_url -%}
 {%- endif -%}
 <meta charset="utf-8">
@@ -31,6 +31,14 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
 <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
 <link rel="preload" href="{{ '/fuentes/geist.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{%- if site.plausible %}
+{%- comment %} Visitas y eventos, sin cookies. Los eventos están en docs/medicion.md. {% endcomment %}
+<script async src="{{ site.plausible }}"></script>
+<script>
+window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+plausible.init()
+</script>
+{%- endif %}
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.title }}">

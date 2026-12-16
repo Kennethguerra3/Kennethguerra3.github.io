@@ -1,0 +1,34 @@
+{%- comment -%} Formatos de trabajo, de _data/formatos.yml. Plazo y precio salen solo si están completos. {%- endcomment -%}
+<section class="seccion" id="formatos" data-menu="servicios" aria-labelledby="formatos-titulo">
+  <div class="wrap">
+    <h2 id="formatos-titulo">Cómo podemos trabajar</h2>
+    <ul class="formatos">
+      {%- for f in site.data.formatos %}
+      <li class="formato">
+        <svg class="ritmo" viewBox="0 0 240 24" aria-hidden="true" focusable="false">
+          {%- case f.dibujo %}
+          {%- when "cerrado" %}<path class="ritmo__eje" d="M6 12H234"/><path class="ritmo__tramo" d="M6 12H234"/><circle cx="6" cy="12" r="6"/><circle class="ritmo__fin" cx="234" cy="12" r="6"/>
+          {%- when "mensual" %}<path class="ritmo__eje" d="M6 12H240"/><circle cx="6" cy="12" r="6"/><circle cx="51" cy="12" r="6"/><circle cx="96" cy="12" r="6"/><circle cx="141" cy="12" r="6"/><circle cx="186" cy="12" r="6"/><circle cx="231" cy="12" r="6"/>
+          {%- when "sesiones" %}<path class="ritmo__eje" d="M0 12H240"/><path class="ritmo__tramo" d="M4 12H44M98 12H138M192 12H232"/>
+          {%- endcase %}
+        </svg>
+        <h3>{{ f.titulo }}</h3>
+        <p>{{ f.para }}</p>
+        <dl>
+          <div><dt>Qué incluye</dt>{% for i in f.incluye %}<dd>{{ i }}</dd>{% endfor %}</div>
+          {%- if f.plazo %}
+          <div><dt>Plazo típico</dt><dd>{{ f.plazo }}</dd></div>
+          {%- elsif jekyll.environment == "development" %}
+          <div><dt>Plazo típico</dt><dd><mark class="pendiente">[PLAZO]</mark></dd></div>
+          {%- endif %}
+        </dl>
+        {%- if f.desde %}
+        <p class="formato__precio">Desde S/&nbsp;{{ f.desde }}</p>
+        {%- elsif jekyll.environment == "development" %}
+        <p class="formato__precio"><mark class="pendiente">[DESDE S/ X]</mark></p>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

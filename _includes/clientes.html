@@ -1,0 +1,16 @@
+{%- comment -%} Franja de logos, de _data/clientes.yml. Solo salen los que tienen permiso; sin ninguno, la franja no existe. {%- endcomment -%}
+{%- assign con_permiso = site.data.clientes | where: "permiso", true -%}
+{%- if con_permiso.size > 0 or jekyll.environment == "development" %}
+<section class="clientes" aria-labelledby="clientes-titulo">
+  <div class="wrap">
+    <h2 id="clientes-titulo">Empresas con las que he trabajado</h2>
+    <ul>
+      {%- for c in con_permiso %}
+      <li><img src="{{ c.logo | relative_url }}" alt="{{ c.nombre | escape }}" width="{{ c.ancho }}" height="{{ c.alto }}" loading="lazy" decoding="async"></li>
+      {%- else %}
+      <li><mark class="pendiente">[LOGO 1]</mark></li><li><mark class="pendiente">[LOGO 2]</mark></li><li><mark class="pendiente">[LOGO 3]</mark></li><li><mark class="pendiente">[LOGO 4]</mark></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
