@@ -1,4 +1,4 @@
-"""Resume media/inicio/sismos.bin para el mapa de la portada: por celda y por año, cuántos sismos y el mayor.
+"""Resume media/inicio/sismos.bin para el mapa de sismos del caso Riesgos del Perú: por celda y por año, cuántos sismos y el mayor.
 
 Uso, desde la raíz del repositorio:  python _herramientas/sismos_portada.py
 Escribe media/inicio/portada.json. Volver a correrlo cada vez que cambie sismos.bin.

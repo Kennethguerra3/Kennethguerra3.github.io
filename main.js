@@ -36,45 +36,160 @@ document.querySelectorAll(".cab__menu a").forEach((a) => a.addEventListener("cli
   if (menu.hidePopover && menu.matches(":popover-open")) menu.hidePopover();
 }));
 
-// Correo: se arma aquí para que no quede escrito en el HTML
-document.querySelectorAll(".js-correo").forEach((s) => {
-  const correo = `${s.dataset.u}@${s.dataset.d}`;
-  const a = document.createElement("a");
-  a.href = `mailto:${correo}`;
-  a.textContent = correo;
-  s.replaceChildren(a);
+// ---------- Movimiento automático ----------
+// Si la persona pide menos movimiento, nada arranca solo: todo se ve completo y los botones siguen funcionando.
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window);
+
+// Dibuja un gráfico desde cero con las animaciones de .is-repite. También lo usan el mouse y los botones.
+const relojes = new WeakMap();
+const dibujar = (el) => {
+  clearTimeout(relojes.get(el));
+  el.classList.remove("is-repite", "en-espera");
+  void el.getBoundingClientRect(); // sin esta lectura el navegador no vuelve a empezar la animación
+  el.classList.add("is-repite", "ya-visto"); // .ya-visto impide que la entrada de la portada arranque otra vez al terminar
+  relojes.set(el, setTimeout(() => el.classList.remove("is-repite"), Number(el.dataset.dura) || 1800));
+};
+
+// Gráficos, pasos, línea de tiempo y mapa: cada uno se dibuja solo, una vez, al entrar en pantalla.
+// Mientras no llega su turno queda detenido en el primer cuadro (.en-espera), para que no se vea completo y luego salte.
+(() => {
+  if (quieto) return;
+  let primera = true;
+  const ojo = new IntersectionObserver((entradas) => {
+    for (const { target: el, isIntersecting } of entradas) {
+      if (isIntersecting) {
+        ojo.unobserve(el);
+        // El mapa de la portada ya arrancó con el CSS de la página si estaba a la vista al abrir
+        // Si no (celular), se dibuja al entrar, con su contador a la par
+        const total = el.closest(".js-comercios")?.querySelector(".js-total");
+        if (!(primera && total)) [el, total].forEach((x) => x && dibujar(x));
+      } else if (primera) el.classList.add("is-repite", "en-espera");
+    }
+    primera = false;
+  }, { threshold: 0.35 });
+  document.querySelectorAll(".js-repite").forEach((el) => ojo.observe(el));
+})();
+
+// Los gráficos de servicios se dibujan otra vez al pasar el mouse o tocarlos, también con movimiento reducido
+document.querySelectorAll(".servicio.js-repite").forEach((el) => {
+  const otra = () => { if (!el.classList.contains("is-repite")) dibujar(el); };
+  el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") otra(); });
+  el.addEventListener("click", (e) => { if (e.target.closest("svg")) otra(); });
 });
 
 // Cifras: cuentan una sola vez al aparecer. El número final ya está en el HTML y es el que se lee en voz alta.
 (() => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-  const DURACION = 1400;
-  const contar = (el) => {
+  if (quieto) return;
+  const DURACION = 1600;
+  const partida = new Map();
+  const preparar = (el) => {
     const final = el.textContent;
-    const total = Number(final.replace(/\D/g, ""));
     const lectura = document.createElement("span");
     lectura.className = "solo-lector";
     lectura.textContent = final;
     el.before(lectura);
     el.setAttribute("aria-hidden", "true");
+    const desde = Number(el.dataset.desde ?? 0);
+    // Un año no lleva separador de miles
+    const escribir = (n) => (el.dataset.desde ? String(n) : String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0"));
+    partida.set(el, { final, desde, escribir, total: Number(final.replace(/\D/g, "")) });
+    el.textContent = escribir(desde);
+  };
+  const contar = (el) => {
+    const { final, desde, escribir, total } = partida.get(el);
     const inicio = performance.now();
     const paso = (ahora) => {
-      const p = Math.min(1, (ahora - inicio) / DURACION);
-      const n = Math.round(total * (1 - (1 - p) ** 4));
-      el.textContent = p < 1 ? String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0") : final;
+      const p = Math.min(1, Math.max(0, (ahora - inicio) / DURACION));
+      el.textContent = p < 1 ? escribir(Math.round(desde + (total - desde) * (1 - (1 - p) ** 4))) : final;
       if (p < 1) requestAnimationFrame(paso);
     };
     requestAnimationFrame(paso);
   };
   const ojo = new IntersectionObserver((entradas) => {
-    for (const e of entradas) if (e.isIntersecting) { ojo.unobserve(e.target); contar(e.target); }
-  }, { threshold: 1 });
+    for (const e of entradas) {
+      if (!partida.has(e.target)) preparar(e.target);
+      if (e.isIntersecting) { ojo.unobserve(e.target); contar(e.target); }
+    }
+  }, { threshold: 0.6 });
   document.querySelectorAll(".js-cuenta").forEach((el) => ojo.observe(el));
 })();
 
-// Mapa de la portada: su código y sus datos llegan cuando la página ya abrió y el navegador está libre
+// Mapa de comercios de la portada: nota de cada departamento con mouse, toque o teclado, y botón para repetir la entrada
 (() => {
-  const mapa = document.querySelector(".js-portada");
+  const raiz = document.querySelector(".js-comercios");
+  if (!raiz) return;
+  const mapa = raiz.querySelector(".mapa"), svg = mapa.querySelector("svg"), nota = mapa.querySelector(".js-nota");
+  const caja = svg.viewBox.baseVal;
+  const miles = new Intl.NumberFormat("es-PE", { useGrouping: "always" });
+  const formas = [...svg.querySelectorAll(".dep__forma")];
+  const deps = [...svg.querySelectorAll(".dep")].map((el, i) => {
+    const { nombre, cantidad, x, y } = el.dataset;
+    const cuantos = cantidad ? `${miles.format(cantidad).replace(/[,.\s]/g, "\u00a0")} comercios` : nota.dataset.falta ?? "";
+    return { partes: [el, formas[i]], nombre, cuantos, x: (x - caja.x) / caja.width, y: (y - caja.y) / caja.height };
+  });
+  let elegido = -1;
+  const ubicar = () => {
+    if (elegido < 0) return;
+    const { x, y } = deps[elegido], ancho = mapa.clientWidth, w = nota.offsetWidth, h = nota.offsetHeight, aire = 14;
+    const px = x * ancho, py = y * mapa.clientHeight;
+    nota.style.transform = `translate(${Math.round(Math.min(ancho - w, Math.max(0, px - w / 2)))}px, ${Math.round(py - h - aire < -20 ? py + aire : py - h - aire)}px)`;
+  };
+  const elegir = (i) => {
+    if (i === elegido) return;
+    deps[elegido]?.partes.forEach((p) => p.classList.remove("is-elegido"));
+    elegido = i;
+    svg.classList.toggle("hay-elegido", i >= 0);
+    nota.hidden = i < 0;
+    if (i < 0) return;
+    const { partes, nombre, cuantos } = deps[i];
+    partes.forEach((p) => p.classList.add("is-elegido"));
+    const [titulo, dato] = nota.children;
+    titulo.textContent = nombre;
+    dato.textContent = cuantos;
+    dato.hidden = !cuantos;
+    ubicar();
+  };
+  const bajo = (e) => formas.indexOf(e.target);
+  svg.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") elegir(bajo(e)); });
+  svg.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") elegir(-1); });
+  svg.addEventListener("click", (e) => elegir(bajo(e)));
+  document.addEventListener("pointerdown", (e) => { if (elegido >= 0 && !mapa.contains(e.target)) elegir(-1); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") elegir(-1); });
+  addEventListener("resize", ubicar);
+
+  // Con teclado: una sola parada de tabulador; las flechas recorren los departamentos de norte a sur
+  const botones = deps.map((d, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.tabIndex = i ? -1 : 0;
+    b.style.left = `${d.x * 100}%`;
+    b.style.top = `${d.y * 100}%`;
+    b.setAttribute("aria-label", [d.nombre, d.cuantos].filter(Boolean).join(": "));
+    b.addEventListener("focus", () => elegir(i));
+    b.addEventListener("blur", () => elegir(-1));
+    return b;
+  });
+  const puntos = mapa.querySelector(".js-puntos");
+  puntos.replaceChildren(...botones);
+  puntos.addEventListener("keydown", (e) => {
+    const k = botones.indexOf(document.activeElement), n = botones.length;
+    const a = { ArrowRight: k + 1, ArrowDown: k + 1, ArrowLeft: k - 1, ArrowUp: k - 1, Home: 0, End: n - 1 }[e.key];
+    if (k < 0 || a === undefined) return;
+    e.preventDefault();
+    const b = botones[(a + n) % n];
+    botones[k].tabIndex = -1;
+    b.tabIndex = 0;
+    b.focus({ preventScroll: true });
+  });
+
+  const repetir = raiz.querySelector(".js-repetir");
+  repetir.hidden = false;
+  repetir.addEventListener("click", () => { dibujar(mapa); dibujar(raiz.querySelector(".js-total")); });
+})();
+
+// Mapa de sismos del caso Riesgos: su código y sus datos llegan al acercarse, cuando la página ya abrió
+(() => {
+  const mapa = document.querySelector(".js-mapa-sismos");
   if (!mapa) return;
   let pedido = false;
   const cargar = () => {
@@ -93,20 +208,6 @@ document.querySelectorAll(".js-correo").forEach((s) => {
   document.readyState === "complete" ? libre() : addEventListener("load", libre, { once: true });
 })();
 
-// Gráficos de servicios y mapa de comercios: se vuelven a dibujar al pasar el mouse o al tocarlos.
-// Lo inicia la persona, así que también funciona con movimiento reducido.
-document.querySelectorAll(".js-repite").forEach((el) => {
-  let fin = 0;
-  const repetir = () => {
-    if (el.classList.contains("is-repite")) return;
-    el.classList.add("is-repite");
-    clearTimeout(fin);
-    fin = setTimeout(() => el.classList.remove("is-repite"), 1600);
-  };
-  el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") repetir(); });
-  el.addEventListener("click", (e) => { if (e.target.closest("svg")) repetir(); });
-});
-
 // Mapa 3D de sismos: su código y sus datos se descargan recién al acercarse
 document.querySelectorAll(".js-sismos").forEach((seccion) => {
   const cargar = () => {
@@ -119,57 +220,31 @@ document.querySelectorAll(".js-sismos").forEach((seccion) => {
   ojo.observe(seccion);
 });
 
-// Videos de los casos: cada uno se reproduce solo cuando está a la vista, salvo
-// que la persona pida menos movimiento o ahorro de datos. Su botón lo pausa o lo reanuda.
+// Videos de los casos: arrancan solos con la mitad a la vista y se pausan al salir, salvo que la persona
+// pida menos movimiento o ahorro de datos. Si los pausa con su botón, no vuelven a arrancar solos.
 (() => {
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const saveData = Boolean(navigator.connection && navigator.connection.saveData);
-
+  const detenidos = quieto || Boolean(navigator.connection?.saveData);
   document.querySelectorAll(".js-video").forEach((video) => {
-    const toggle = video.parentElement.querySelector(".js-video-toggle");
-    let pausedByUser = reduceMotion || saveData;
-
-    const render = () => {
-      if (!toggle) return;
-      const accion = video.paused ? "Reproducir" : "Pausar";
-      toggle.classList.toggle("esta-andando", !video.paused);
-      toggle.querySelector(".js-video-texto").textContent = accion;
-      toggle.setAttribute("aria-label", `${accion} video: ${toggle.dataset.titulo}`);
+    const boton = video.parentElement.querySelector(".js-video-toggle");
+    let manual = detenidos;
+    const rotular = () => {
+      boton.classList.toggle("esta-andando", !video.paused);
+      boton.setAttribute("aria-label", `${video.paused ? "Reproducir" : "Pausar"} video: ${boton.dataset.titulo}`);
     };
-
-    const play = () => {
-      const attempt = video.play();
-      if (attempt && attempt.catch) attempt.catch(render);
-    };
-
-    video.addEventListener("play", render);
-    video.addEventListener("pause", render);
-
-    if (toggle) {
-      toggle.addEventListener("click", () => {
-        if (video.paused) {
-          pausedByUser = false;
-          play();
-        } else {
-          pausedByUser = true;
-          video.pause();
-        }
-      });
-    }
-
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          // Un video dentro de un <details> cerrado no tiene tamaño y no se reproduce.
-          if (entry.isIntersecting && !pausedByUser) play();
-          else if (!entry.isIntersecting && !video.paused) video.pause();
-        }
-      }, { threshold: 0.35 }).observe(video);
-    } else if (!pausedByUser) {
-      play();
-    }
-
-    render();
+    const andar = () => video.play()?.catch(rotular);
+    video.addEventListener("play", rotular);
+    video.addEventListener("pause", rotular);
+    boton.addEventListener("click", () => {
+      manual = !video.paused;
+      manual ? video.pause() : andar();
+    });
+    rotular();
+    if (!("IntersectionObserver" in window)) return;
+    new IntersectionObserver((entradas) => {
+      const visto = entradas.at(-1).intersectionRatio >= 0.5;
+      if (visto && !manual) andar();
+      else if (!visto && !video.paused) video.pause();
+    }, { threshold: [0, 0.5] }).observe(video);
   });
 })();
 
@@ -188,7 +263,7 @@ document.querySelectorAll(".js-cine").forEach((marco) => {
   const tarde = setTimeout(() => {
     marco.classList.remove("is-cargando");
     if (aviso) aviso.hidden = false;
-  }, 15000);
+  }, 15e3);
   marco.querySelector("iframe").addEventListener("load", () => {
     clearTimeout(tarde);
     if (aviso) aviso.hidden = true;

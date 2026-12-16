@@ -1,7 +1,7 @@
 <a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="cab">
   <div class="wrap cab__cuerpo">
-    <a class="cab__nombre" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <a class="cab__nombre" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, inicio">{% include logo.html %}<span>{{ site.title }}</span></a>
     {%- comment %} Un solo menú: en pantallas anchas va en línea; en celular se abre con el botón. {% endcomment %}
     <nav class="cab__menu" id="menu" popover aria-label="Secciones">
       <a href="{{ '/#casos' | relative_url }}"{% if page.layout == "caso" %} aria-current="true"{% endif %}>Casos</a>

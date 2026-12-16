@@ -1,8 +1,8 @@
-// Portada: el mapa de puntos con línea de tiempo, filtro de magnitud y detalle por zona.
-// main.js lo carga cuando la página ya terminó de abrir. Hasta entonces se ve el SVG, que es el mismo mapa en 2026.
+// Caso Riesgos: el mapa de sismos con línea de tiempo, filtro de magnitud y detalle por zona.
+// main.js lo carga al acercarse a él. Hasta entonces se ve el SVG, que es el mismo mapa en 2026.
 // Los datos salen de media/inicio/portada.json; su formato está en _herramientas/sismos_portada.py.
 (() => {
-  const raiz = document.querySelector(".js-portada");
+  const raiz = document.querySelector(".js-mapa-sismos");
   if (!raiz || raiz.dataset.lista) return;
   raiz.dataset.lista = "1";
   const $ = (s) => raiz.querySelector(s);
@@ -64,10 +64,11 @@
 
     // ---------- Estado ----------
     // tiempo = años completos desde 1960: 0 es el mapa vacío y TRAMO, el de hoy
-    let tiempo = TRAMO, corte = 0, andando = false, sola = false;
+    let tiempo = TRAMO, corte = 0, andando = false;
     let antes = 0, pedido = 0, visible = true, elegida = -1, escala = 1;
     let vistos = todo[0][TRAMO], vistosGrandes = todo[3][TRAMO];
     let pulsos = [];
+    let espera = false; // le toca arrancar, o seguir, en cuanto el mapa esté a la vista
     let color = {};
 
     const entre = (serie, t) => {
@@ -302,7 +303,7 @@
       poner(boton.querySelector(".js-play-texto"), andando ? "Pausar" : "Reproducir");
     };
     function pausar() {
-      andando = sola = false;
+      andando = false;
       tiempo = Math.max(1, Math.ceil(tiempo)); // el año en pantalla siempre queda completo
       rotular();
       anunciar();
@@ -315,8 +316,9 @@
       pedir();
     };
 
-    boton.addEventListener("click", () => { andando ? pausar() : reproducir(); pedir(); });
+    boton.addEventListener("click", () => { espera = false; andando ? pausar() : reproducir(); pedir(); });
     control.addEventListener("input", () => {
+      espera = false;
       const previo = Math.ceil(tiempo), nuevo = +control.value - desde + 1;
       tiempo = nuevo;
       // Al avanzar, pulsan los años recorridos; en un salto largo, solo el de llegada
@@ -358,33 +360,24 @@
       new MutationObserver(colores).observe(document.querySelector('meta[name="color-scheme"]'), { attributes: true });
       matchMedia("(prefers-color-scheme: dark)").addEventListener("change", colores);
 
-      // Una sola reproducción automática, y solo si la persona no pidió menos movimiento
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const ojo = new IntersectionObserver(([e]) => {
-        if (!e.isIntersecting) return;
-        ojo.disconnect();
-        sola = true;
-        reproducir();
-      }, { threshold: 0.6 });
-      ojo.observe(mapa);
-      const parar = (e) => {
-        ojo.disconnect();
-        removeEventListener("pointerdown", parar, true);
-        removeEventListener("keydown", parar, true);
-        // El propio botón ya pausa con su clic
-        if (sola && !boton.contains(e.target)) pausar();
-      };
-      addEventListener("pointerdown", parar, true);
-      addEventListener("keydown", parar, true);
+      // Se reproduce sola una vez, de 1960 a 2026, con la mitad del mapa a la vista. Al salir se pausa y al volver sigue.
+      // Con movimiento reducido espera a que la persona pulse el botón.
+      espera = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let primera = true;
+      new IntersectionObserver((entradas) => {
+        const visto = entradas.at(-1).intersectionRatio >= 0.5;
+        // Todavía fuera de la vista: parte del mapa vacío para no mostrarlo lleno y luego vaciarlo
+        if (primera && espera && !entradas.at(-1).isIntersecting) { tiempo = 0; dibujar(0); contar(0); anunciar(); }
+        primera = false;
+        if (visto && espera) { espera = false; reproducir(); }
+        else if (!visto && andando) { pausar(); espera = true; }
+      }, { threshold: [0, 0.5] }).observe(mapa);
     };
-    // Primero terminan de llegar los puntos del SVG; después el canvas toma su lugar
-    const llegada = mapa.querySelector("svg").getAnimations?.({ subtree: true }) ?? [];
-    // y en una tarea aparte, para no juntar la lectura de los datos con el primer dibujo
-    Promise.allSettled(llegada.map((a) => a.finished)).then(() => setTimeout(listo));
+    setTimeout(listo); // en una tarea aparte, para no juntar la lectura de los datos con el primer dibujo
   };
 
   fetch(raiz.dataset.datos)
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(montar)
-    .catch((e) => console.warn("Mapa de la portada sin cargar:", e.message));
+    .catch((e) => console.warn("Mapa de sismos sin cargar:", e.message));
 })();

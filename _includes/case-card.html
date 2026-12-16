@@ -1,10 +1,10 @@
 {%- comment -%}
-  Tarjeta de un caso: video corto y la historia en tres partes. Parámetro: caso.
-  "Resultado" tiene dos líneas: impacto para el negocio y prueba técnica. Mientras falte "impacto", su hueco solo se ve en local.
+  Tarjeta de un caso: video corto (o el mapa de sismos, con mapa_sismos: true) y la historia en tres partes. Parámetro: caso.
+  Sin "impacto", la última parte se llama "Comprobación" y muestra "prueba". Con "impacto" pasa a llamarse "Resultado".
 {%- endcomment -%}
 {%- assign c = include.caso -%}
 <article class="caso">
-  <div class="caso__medio">{% include bucle.html caso=c %}</div>
+  <div class="caso__medio">{% if c.mapa_sismos %}{% include panel-sismos.html %}{% else %}{% include bucle.html caso=c %}{% endif %}</div>
   <div class="caso__texto">
     <h3>{{ c.title }}</h3>
     <p class="caso__sector">{{ c.sector }}</p>
@@ -13,12 +13,12 @@
       {%- if c.construi %}
       <div><dt>Qué construí</dt><dd>{{ c.construi }}</dd></div>
       {%- endif %}
-      <div class="historia__fin"><dt>Resultado</dt><dd>
-        {%- if c.impacto or jekyll.environment == "development" %}
-        <p class="impacto"><span class="rotulo">Impacto para el negocio</span> {% if c.impacto %}{{ c.impacto }}{% else %}<mark class="pendiente">[IMPACTO: tiempo ahorrado / decisión que habilitó / error evitado]</mark>{% endif %}</p>
+      <div class="historia__fin"><dt>{% if c.impacto %}Resultado{% else %}Comprobación{% endif %}</dt><dd>
+        {%- if c.impacto %}
+        <p class="impacto">{{ c.impacto }}</p>
         {%- endif %}
         {%- if c.prueba %}
-        <p class="prueba"><span class="rotulo">Prueba técnica</span> {{ c.prueba }}</p>
+        <p{% if c.impacto %} class="prueba"{% endif %}>{{ c.prueba }}</p>
         {%- endif %}
       </dd></div>
     </dl>

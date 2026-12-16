@@ -17,29 +17,34 @@ Para ocultar un caso sin borrarlo, agrega `published: false` en su encabezado.
 
 - `index.html`: la portada y sus secciones.
 - `_casos/`: un archivo por caso.
-- `_data/productos.yml`, `_data/stack.yml` y `_data/testimonios.yml`: productos, herramientas y citas. Para cambiar esas secciones se edita solo el dato.
+- `_data/productos.yml`, `_data/stack.yml`, `_data/testimonios.yml` y `_data/trayectoria.yml`: productos, herramientas, citas e hitos de la línea de tiempo. Para cambiar esas secciones se edita solo el dato.
 - `_layouts/` e `_includes/`: plantillas de las páginas y piezas reutilizables.
 - `404.html`: página de error.
 - `styles.css` y `main.js`: estilos, tema claro y oscuro, videos, pantalla completa de los tableros y visor de imágenes.
 - `sismos.js` y `media/inicio/sismos.bin`: el mapa 3D del caso de riesgos y sus datos (25 949 sismos del catálogo del tablero, hasta el 13/12/2026). No se actualizan solos. `media/inicio/sismos.jpg` es la imagen fija para navegadores sin WebGL.
-- `portada.js`, `media/inicio/portada.json` e `_includes/portada-mapa.html`: el mapa de sismos de la portada, con su línea de tiempo, filtro y notas. Se carga después de la página; si falla, queda el dibujo fijo. Los datos son un resumen de `sismos.bin` por celda y año (813 celdas con sismos, unos 30 KB comprimidos).
+- `_includes/mapa-comercios.html` y `_data/comercios.yml`: el mapa de la portada, un punto por cada 1 000 comercios. Los datos los escribe `_herramientas/comercios_mapa.py`; no se editan a mano.
+- `mapa-sismos.js`, `media/inicio/portada.json` e `_includes/panel-sismos.html`: el mapa de sismos del caso de riesgos, con su línea de tiempo, filtro y notas. Sale en la tarjeta del inicio y en la página del caso, que lo pide con `mapa_sismos: true`. Se carga al acercarse; si falla, queda el dibujo fijo. Los datos son un resumen de `sismos.bin` por celda y año (813 celdas con sismos, unos 30 KB comprimidos).
 - `_herramientas/sismos_portada.py`: vuelve a generar `portada.json`. Córrelo cada vez que cambie `sismos.bin`: `python _herramientas/sismos_portada.py`. Jekyll no publica esa carpeta.
 - `_includes/whatsapp.html`: botón flotante. El número está en `_config.yml` (`whatsapp`, con código de país y sin signos); si se borra esa línea, el botón no aparece.
-- `_includes/mapa-sismos.html` y `_includes/mapa-comercios.html`: mapas de puntos ya generados; no se editan a mano. El de comercios es ilustrativo: cada punto vale 1 000.
+- `_includes/mapa-sismos.html`: el dibujo fijo del mapa de sismos, ya generado; no se edita a mano.
+- `_includes/logo.html`: el logo del encabezado y del pie, que toma los colores del tema. En `media/marca/` están los archivos sueltos: `logo.svg` para fondo claro, `logo-oscuro.svg` para fondo oscuro, `logo-negro.svg` y `logo-blanco.svg` de un solo color.
+- `favicon.svg` (cambia con el tema del navegador), `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` y `site.webmanifest`: íconos de pestaña y de celular. Si cambian, sube el `?v=` de `_includes/head.html`.
+- `media/og.png`: imagen que sale al compartir el enlace, 1200 × 630 px.
 - `fuentes/`: Geist y Geist Mono, con su licencia.
 
 ## Datos por completar
 
 Los huecos marcados entre corchetes se ven solo al trabajar en local y nunca se publican:
 
-- Impacto de cada caso: agrega `impacto` en su archivo de `_casos/`. Mientras falte, en "Resultado" solo se publica la prueba técnica (`prueba`).
-- Foto: guarda `img/kenneth.jpg` (vertical 4:5, 960 × 1200 px) y, para que cargue rápido, sus versiones `kenneth-960` y `kenneth-480` en `.avif` y `.webp`. Mientras falte, "Sobre mí" se publica sin foto.
+- Comercios por departamento: prepara un CSV con las columnas `departamento,cantidad` y corre `python _herramientas/comercios_mapa.py comercios.csv`. Mientras falte, los puntos se reparten por igual en todo el país y la nota de cada departamento no muestra cantidad.
+- Impacto de cada caso: agrega `impacto` en su archivo de `_casos/`. Con él, la tarjeta dice "Resultado"; mientras falte, dice "Comprobación" y muestra `prueba`.
+- Foto: guarda `img/kenneth.jpg` (vertical 4:5, 960 × 1200 px) y, para que cargue rápido, sus versiones `kenneth-960` y `kenneth-480` en `.avif` y `.webp`. Mientras falte, "Sobre mí" muestra el logo en su lugar.
 - Testimonios: agrégalos en `_data/testimonios.yml`, con permiso de quien los dijo. Con la lista vacía, la sección no aparece.
 
 ## Diseño
 
 - Los colores están al inicio de `styles.css`, cada uno con su versión clara y oscura. La base es `#170F49`; el cian se usa en los gráficos y el naranja, en la acción principal y en los datos que hay que mirar.
 - El sitio sigue el tema del sistema hasta que la persona elige otro con el botón del encabezado.
-- El movimiento al bajar es solo CSS. Si el navegador no lo admite o la persona pide menos movimiento, todo se ve completo y quieto.
+- Los gráficos se dibujan una vez al entrar en pantalla: `main.js` les pone la clase `.is-repite` y la animación está en `styles.css`. Los videos y el mapa de sismos arrancan con la mitad a la vista y se pausan al salir. Si la persona pide menos movimiento, nada arranca solo, todo se ve completo y los botones siguen funcionando.
 - Una imagen con versiones `-<ancho>.avif` o `-<ancho>.webp` en su misma carpeta las usa sola.
 - Los enlaces a CSS y JavaScript llevan la fecha de publicación (`?v=`) para que el navegador no mezcle una página nueva con estilos guardados. Cualquier archivo nuevo debe llevarla.

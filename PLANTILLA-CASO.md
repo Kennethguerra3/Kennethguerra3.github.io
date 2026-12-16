@@ -10,14 +10,14 @@ title: Nombre del caso
 orden: 2                      # posición en la lista; el 1 sale primero en la portada
 sector: Retail
 resumen: Una o dos frases sobre qué resolvía el tablero y para quién.
-prueba: Una cifra o un hecho comprobado del caso, en una frase. Se lee en "Resultado", como prueba técnica.
-# impacto: Opcional. Qué cambió en el negocio (tiempo ahorrado, decisión que habilitó o error evitado). Va primero en "Resultado".
+prueba: Una cifra o un hecho comprobado del caso, en una frase. Sale como "Comprobación" mientras no haya impacto.
+# impacto: Opcional. Qué cambió en el negocio (tiempo ahorrado, decisión que habilitó o error evitado). Con él, la tarjeta dice "Resultado".
 problema: Qué pasaba antes, en una o dos frases.
 construi: Qué hiciste, en una o dos frases.
 # Opcional. Video corto sin sonido para la tarjeta del caso, de 960 × 540 px y menos de 1,5 MB.
 # Junto a bucle.mp4 va su imagen fija, bucle-960.webp. Sin video se usa la portada.
 bucle: /media/casos/nombre-del-caso/bucle.mp4
-bucle_titulo: Nombre corto del video, para el botón Reproducir
+bucle_titulo: Nombre corto del video; lo lee el botón de reproducir y pausar
 bucle_descripcion: Qué se ve en el video, para quien no lo ve.
 herramientas: [Power BI, DAX, Power Query, SQL Server]
 portada: /media/casos/nombre-del-caso/portada.jpg     # captura 16:9, unos 1600 px de ancho

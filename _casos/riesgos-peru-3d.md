@@ -9,6 +9,7 @@ construi: Un solo tablero de Power BI sobre un mapa 3D. Muestra la fuente y la f
 bucle: /media/casos/riesgos-peru-3d/bucle.mp4
 bucle_titulo: sismos del Perú desde 1960
 bucle_descripcion: Mapa 3D del Perú donde aparecen, año por año desde 1960, los sismos registrados. Se concentran a lo largo de la costa, junto a la fosa Perú-Chile.
+mapa_sismos: true
 escena3d: true
 herramientas: [Power BI, DAX, Power Query, Python, PostgreSQL, TypeScript, three.js]
 portada: /media/casos/riesgos-peru-3d/portada.jpg

@@ -1,11 +1,11 @@
 {%- if page.layout == "caso" -%}
   {%- assign titulo = page.title | append: ", caso de Power BI de " | append: site.title -%}
   {%- assign descripcion = page.resumen | default: site.description -%}
-  {%- if page.portada -%}{%- assign imagen = page.portada | absolute_url -%}{%- else -%}{%- assign imagen = "/media/og.jpg" | absolute_url -%}{%- endif -%}
+  {%- if page.portada -%}{%- assign imagen = page.portada | absolute_url -%}{%- else -%}{%- assign imagen = "/media/og.png" | absolute_url -%}{%- endif -%}
 {%- else -%}
   {%- if page.title -%}{%- assign titulo = page.title | append: ", " | append: site.title -%}{%- else -%}{%- assign titulo = site.title | append: ", " | append: site.tagline -%}{%- endif -%}
   {%- assign descripcion = site.description -%}
-  {%- assign imagen = "/media/og.jpg" | absolute_url -%}
+  {%- assign imagen = "/media/og.png" | absolute_url -%}
 {%- endif -%}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,7 +24,11 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
 {%- else %}
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 {%- endif %}
-<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+{%- comment %} Si cambia el logo, sube el número de ?v=: los navegadores guardan estos íconos por mucho tiempo. {% endcomment %}
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=2" sizes="32x32">
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}?v=2">
+<link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
 <link rel="preload" href="{{ '/fuentes/geist.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
@@ -42,11 +46,11 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
 {%- if page.url == "/" %}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mapa del Perú hecho con puntos junto al titular del portafolio de {{ site.title }}">
+<meta property="og:image:alt" content="Logo de {{ site.title }}, una K de puntos con un pin de mapa, junto al titular: Tu operación ya tiene los datos. Yo hago que se entiendan de un vistazo.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Person","@id":"{{ '/' | absolute_url }}#persona","name":"{{ site.title }}","url":"{{ '/' | absolute_url }}","jobTitle":"Analista de Business Intelligence","knowsAbout":["Power BI","DAX","Modelado de datos","Analítica comercial","Inteligencia territorial"],"address":{"@type":"PostalAddress","addressLocality":"Lima","addressCountry":"PE"},"sameAs":["{{ site.linkedin }}","https://github.com/Kennethguerra3"]},
-{"@type":"ProfessionalService","@id":"{{ '/' | absolute_url }}#servicio","name":"{{ site.title }}, consultoría en Power BI","url":"{{ '/' | absolute_url }}","image":"{{ '/media/og.jpg' | absolute_url }}","description":{{ site.description | jsonify }},"address":{"@type":"PostalAddress","addressLocality":"Lima","addressCountry":"PE"},"areaServed":{"@type":"Country","name":"Perú"},"founder":{"@id":"{{ '/' | absolute_url }}#persona"},"potentialAction":{"@type":"ReserveAction","name":"Agendar 30 minutos","target":"{{ site.agenda }}"}}
+{"@type":"ProfessionalService","@id":"{{ '/' | absolute_url }}#servicio","name":"{{ site.title }}, consultoría en Power BI","url":"{{ '/' | absolute_url }}","logo":{"@type":"ImageObject","url":"{{ '/icon-512.png' | absolute_url }}","width":512,"height":512},"image":"{{ '/media/og.png' | absolute_url }}","description":{{ site.description | jsonify }},"address":{"@type":"PostalAddress","addressLocality":"Lima","addressCountry":"PE"},"areaServed":{"@type":"Country","name":"Perú"},"founder":{"@id":"{{ '/' | absolute_url }}#persona"},"potentialAction":{"@type":"ReserveAction","name":"Agendar 30 minutos","target":"{{ site.agenda }}"}}
 ]}
 </script>
 {%- endif %}

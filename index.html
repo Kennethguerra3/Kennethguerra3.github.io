@@ -12,9 +12,9 @@ layout: default
         <a class="btn" href="{{ site.agenda }}">Agendar 30 minutos</a>
         <a class="btn btn--linea" href="#casos">Ver casos</a>
       </div>
-      <p class="portada__prueba"><span>230&nbsp;000 comercios geocodificados ·</span> <span>BI desde 2010 ·</span> <span>Minería, FMCG, retail</span></p>
+      <p class="portada__prueba"><span>230&nbsp;000 comercios geocodificados</span> <span>BI desde 2010</span> <span>Minería, FMCG, retail</span></p>
     </div>
-    {% include portada-mapa.html %}
+    {% include mapa-comercios.html %}
   </div>
 </section>
 
@@ -121,26 +121,35 @@ layout: default
 
 <section class="cifras marca" aria-labelledby="cifras-titulo">
   <div class="wrap cifras__cuerpo">
-    <div class="cifras__texto">
-      <h2 id="cifras-titulo">Trayectoria en cifras</h2>
-      <dl>
-        <div class="cifra cifra--mayor"><dt>comercios geocodificados en el Perú</dt><dd><span class="js-cuenta">230 000</span></dd></div>
-        <div class="cifra"><dt>año en que empecé en analítica comercial</dt><dd>2010</dd></div>
-        <div class="cifra"><dt>productos propios en producción</dt><dd>5</dd></div>
-        <div class="cifra"><dt>despliegues de mis plantillas en Railway</dt><dd><span class="js-cuenta">65</span></dd></div>
-      </dl>
+    <h2 id="cifras-titulo">Trayectoria en cifras</h2>
+    <dl class="cifras__lista">
+      <div class="cifra cifra--mayor"><dt>comercios geocodificados en el Perú</dt><dd><span class="js-cuenta">230 000</span></dd></div>
+      <div class="cifra"><dt>año en que empecé en analítica comercial</dt><dd><span class="js-cuenta" data-desde="2026">2010</span></dd></div>
+      <div class="cifra"><dt>productos propios en producción</dt><dd><span class="js-cuenta">5</span></dd></div>
+      <div class="cifra"><dt>despliegues de mis plantillas en Railway</dt><dd><span class="js-cuenta">65</span></dd></div>
+    </dl>
+    <div class="linea js-repite" data-dura="2600">
+      <h3 class="solo-lector">Línea de tiempo, de 2010 a 2026</h3>
+      <ol>
+        {%- for h in site.data.trayectoria %}
+        <li style="--i:{{ forloop.index0 }}">
+          <p class="linea__anio">{{ h.anio }}{% if h.mes %} <span>{{ h.mes }}</span>{% endif %}</p>
+          <h4>{{ h.titulo }}</h4>
+          <p>{{ h.texto }}</p>
+          {%- if h.falta and jekyll.environment == "development" %}
+          <p><mark class="pendiente">[{{ h.falta }}]</mark></p>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ol>
     </div>
-    <figure class="cifras__mapa js-repite">
-      {% include mapa-comercios.html %}
-      <figcaption>Cada punto vale 1 000 comercios. La ubicación es ilustrativa.</figcaption>
-    </figure>
   </div>
 </section>
 
 <section class="seccion" aria-labelledby="proceso-titulo">
   <div class="wrap">
     <h2 id="proceso-titulo">Del desorden al tablero, en cuatro pasos</h2>
-    <ol class="proceso">
+    <ol class="proceso js-repite" data-dura="2600">
       <li>
         <svg class="paso" viewBox="0 0 140 72" aria-hidden="true" focusable="false"><path d="M66 43h0M39 29h0M127 46h0M22 44h0M9 64h0M126 22h0M65 18h0M44 61h0M105 53h0M9 48h0M22 16h0M115 31h0M119 65h0M99 12h0M83 32h0M104 42h0M65 63h0M92 49h0M77 44h0M47 50h0M32 51h0M37 10h0M129 60h0M129 11h0"/></svg>
         <h3>Diagnóstico</h3>

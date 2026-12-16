@@ -1,0 +1,27 @@
+# Línea de tiempo de "Trayectoria en cifras". Fechas comprobadas:
+#   productos   registro del dominio de cada uno (RDAP)
+#   plantillas  creación de cada repositorio en GitHub
+#   casos       publicación en este sitio
+# Finanzas PE no aparece porque no tiene dominio propio del que sacar su fecha.
+- anio: 2010
+  titulo: Empiezo en analítica comercial
+  texto: El inicio de más de 15 años entre FMCG, distribución, retail y minería.
+  falta: "AÑOS: en qué año entraste a cada sector"
+- anio: 2022
+  titulo: Sumo programación
+  texto: Publico mis primeros proyectos en Python.
+- anio: 2025
+  titulo: WaryPos, StatDeck y Resumlo
+  texto: Registro los dominios de tres productos propios.
+- anio: 2026
+  mes: Enero y febrero
+  titulo: Plantillas en Railway
+  texto: Publico SQL Server, Tailscale, SFTP, Plex y MySQL, listas para desplegar.
+- anio: 2026
+  mes: Agosto
+  titulo: WabaOmni
+  texto: Registro el dominio de mi producto de atención por WhatsApp.
+- anio: 2026
+  mes: Diciembre
+  titulo: Dos casos en 3D
+  texto: Mantenimiento minero y riesgos del Perú, dentro de Power BI.

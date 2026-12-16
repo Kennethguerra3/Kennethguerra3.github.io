@@ -1,13 +1,29 @@
-{%- comment -%} 230 puntos dentro del Perú: cada uno vale 1 000 comercios. La posición es ilustrativa. {%- endcomment -%}
-<svg class="mapa-comercios" viewBox="-12 -6 568 792" aria-hidden="true" focusable="false">
-<path class="pt" style="--i:0" d="M271 34h0M271 61h0M298 61h0M271 88h0M298 88h0M325 88h0M244 116h0M271 116h0M298 116h0M325 116h0M405 116h0M432 116h0M164 143h0M191 143h0M217 143h0M244 143h0M271 143h0M298 143h0M325 143h0M352 143h0M378 143h0M405 143h0M432 143h0"/>
-<path class="pt" style="--i:1" d="M459 143h0M56 170h0M164 170h0M191 170h0M217 170h0M244 170h0M271 170h0M298 170h0M325 170h0M352 170h0M378 170h0M405 170h0M432 170h0M30 197h0M56 197h0M137 197h0M164 197h0M191 197h0M217 197h0M244 197h0M271 197h0M298 197h0M325 197h0"/>
-<path class="pt" style="--i:2" d="M352 197h0M378 197h0M405 197h0M432 197h0M56 224h0M83 224h0M110 224h0M137 224h0M164 224h0M191 224h0M217 224h0M244 224h0M271 224h0M298 224h0M325 224h0M352 224h0M56 252h0M83 252h0M110 252h0M137 252h0M164 252h0M191 252h0M217 252h0"/>
-<path class="pt" style="--i:3" d="M244 252h0M271 252h0M298 252h0M325 252h0M56 279h0M83 279h0M110 279h0M137 279h0M164 279h0M191 279h0M217 279h0M244 279h0M271 279h0M298 279h0M325 279h0M110 306h0M137 306h0M164 306h0M191 306h0M217 306h0M244 306h0M271 306h0M298 306h0"/>
-<path class="pt" style="--i:4" d="M110 333h0M137 333h0M164 333h0M191 333h0M217 333h0M244 333h0M271 333h0M298 333h0M137 360h0M164 360h0M191 360h0M217 360h0M244 360h0M271 360h0M298 360h0M325 360h0M137 388h0M164 388h0M191 388h0M217 388h0M244 388h0M271 388h0M298 388h0"/>
-<path class="pt" style="--i:5" d="M325 388h0M352 388h0M164 415h0M191 415h0M217 415h0M244 415h0M271 415h0M298 415h0M325 415h0M352 415h0M378 415h0M432 415h0M164 442h0M191 442h0M217 442h0M244 442h0M271 442h0M298 442h0M325 442h0M352 442h0M378 442h0M405 442h0M432 442h0"/>
-<path class="pt" style="--i:6" d="M191 469h0M217 469h0M244 469h0M271 469h0M298 469h0M325 469h0M352 469h0M378 469h0M405 469h0M432 469h0M459 469h0M486 469h0M191 496h0M217 496h0M244 496h0M271 496h0M298 496h0M325 496h0M352 496h0M378 496h0M405 496h0M432 496h0M459 496h0"/>
-<path class="pt" style="--i:7" d="M486 496h0M217 524h0M244 524h0M271 524h0M298 524h0M325 524h0M352 524h0M378 524h0M405 524h0M432 524h0M459 524h0M486 524h0M512 524h0M244 551h0M271 551h0M298 551h0M325 551h0M352 551h0M378 551h0M405 551h0M432 551h0M459 551h0M486 551h0"/>
-<path class="pt" style="--i:8" d="M512 551h0M217 578h0M244 578h0M271 578h0M298 578h0M325 578h0M352 578h0M378 578h0M405 578h0M432 578h0M459 578h0M486 578h0M244 605h0M271 605h0M298 605h0M325 605h0M352 605h0M378 605h0M405 605h0M432 605h0M459 605h0M486 605h0M271 632h0"/>
-<path class="pt" style="--i:9" d="M298 632h0M325 632h0M352 632h0M378 632h0M405 632h0M432 632h0M459 632h0M486 632h0M325 660h0M352 660h0M378 660h0M405 660h0M432 660h0M459 660h0M378 687h0M405 687h0M432 687h0M459 687h0M486 687h0M432 714h0M459 714h0M486 714h0M459 741h0"/>
-</svg>
+{%- comment -%}
+  Mapa de la portada: un punto por cada 1 000 comercios geocodificados. Lee _data/comercios.yml, que escribe _herramientas/comercios_mapa.py.
+  Mientras no haya CSV (real: false), el texto avisa que la ubicación es ilustrativa; con el CSV dice "agrupados por departamento".
+  La entrada es solo CSS; main.js agrega la nota de cada departamento, el teclado y el botón "Repetir".
+{%- endcomment -%}
+{%- assign m = site.data.comercios -%}
+<figure class="lamina js-comercios">
+  <div class="lectura lectura--comercios">
+    <p class="total"><span class="total__n js-total" data-dura="2600" style="--meta: {{ m.puntos }}" aria-hidden="true"></span><span class="solo-lector">230&nbsp;000</span> <span class="total__que">comercios geocodificados en&nbsp;el&nbsp;Perú</span></p>
+    <button class="btn btn--linea btn--chico js-repetir" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12a7 7 0 1 1 2 5M5 20v-4h4"/></svg>
+      Repetir
+    </button>
+  </div>
+  <div class="mapa js-repite" data-dura="2600">
+    {%- comment -%} Primero todos los contornos y encima los puntos: así ningún contorno tapa los del vecino {%- endcomment %}
+    <svg class="mapa-comercios" viewBox="-12 -6 568 792" style="--grosor: {{ m.grosor }}" role="img" aria-label="Mapa del Perú con {{ m.puntos }} puntos{% if m.real %} agrupados por departamento{% endif %}. Cada punto representa 1 000 comercios{% unless m.real %}; la ubicación es ilustrativa{% endunless %}">
+      {%- for d in m.departamentos %}
+      <path class="dep__forma" d="{{ d.forma }}"/>
+      {%- endfor %}
+      {%- for d in m.departamentos %}
+      <g class="dep" style="--i:{{ forloop.index0 }}" data-x="{{ d.x }}" data-y="{{ d.y }}" data-nombre="{{ d.nombre }}" data-cantidad="{{ d.cantidad }}"><path class="dep__puntos" d="{{ d.puntos }}"/></g>
+      {%- endfor %}
+    </svg>
+    <div class="mapa__puntos js-puntos" role="toolbar" aria-label="Departamentos, de norte a sur. Recórrelos con las flechas"></div>
+    <div class="mapa__nota js-nota"{% if jekyll.environment == "development" and m.real != true %} data-falta="[CANTIDAD: falta el CSV por departamento]"{% endif %} hidden><strong></strong><span></span></div>
+  </div>
+  <figcaption class="leyenda-punto">Cada punto representa 1&nbsp;000 comercios{% if m.real %}, agrupados por departamento.{% else %}. La ubicación es ilustrativa.{% endif %}</figcaption>
+</figure>

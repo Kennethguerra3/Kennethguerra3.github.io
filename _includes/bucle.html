@@ -1,6 +1,7 @@
 {%- comment -%}
   Video corto de un caso, en bucle y sin sonido. Parámetro: caso.
-  Se descarga al acercarse y se reproduce solo a la vista. Si la persona pide menos movimiento, espera a que pulse el botón.
+  Arranca solo con la mitad a la vista y se pausa al salir (main.js). Sin "autoplay" en la etiqueta: ese atributo arranca antes
+  y no respeta a quien pide menos movimiento, que aquí ve la imagen fija y el botón.
 {%- endcomment -%}
 {%- assign c = include.caso -%}
 {%- assign tema = c.bucle_titulo | default: c.title -%}
@@ -12,7 +13,6 @@
   </video>
   <button class="bucle__boton js-video-toggle" type="button" data-titulo="{{ tema | escape }}" aria-label="Reproducir video: {{ tema | escape }}">
     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="ico-play" d="M4 2.5v11l9-5.5z"/><path class="ico-pausa" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>
-    <span class="js-video-texto">Reproducir</span>
   </button>
 </div>
 {%- elsif c.portada -%}

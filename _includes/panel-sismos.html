@@ -1,9 +1,10 @@
 {%- comment -%}
-  Mapa de sismos de la portada. Al abrir se ve el SVG con todos los años; portada.js lo reemplaza por un canvas
-  y activa los controles cuando la página ya cargó. Los totales escritos aquí salen de _herramientas/sismos_portada.py.
+  Mapa interactivo de sismos del caso Riesgos: va en su tarjeta y en su página, una sola vez por página.
+  Al abrir se ve el SVG con todos los años; mapa-sismos.js lo reemplaza por un canvas y activa los controles al acercarse.
+  Los totales escritos aquí salen de _herramientas/sismos_portada.py.
 {%- endcomment -%}
 {%- assign version = site.time | date: '%s' -%}
-<figure class="portada__mapa js-portada" data-codigo="{{ '/portada.js' | relative_url }}?v={{ version }}" data-datos="{{ '/media/inicio/portada.json' | relative_url }}?v={{ version }}">
+<figure class="lamina lamina--sismos js-mapa-sismos" data-codigo="{{ '/mapa-sismos.js' | relative_url }}?v={{ version }}" data-datos="{{ '/media/inicio/portada.json' | relative_url }}?v={{ version }}">
   <div class="lectura">
     <p class="lectura__anio js-lee-anio">2026</p>
     <div class="lectura__datos">
@@ -41,7 +42,6 @@
       <label><input class="js-magnitud" type="radio" name="magnitud" value="{{ m }}" autocomplete="off"><span aria-hidden="true">≥ {{ m }}</span><span class="solo-lector">Magnitud {{ m }} o más</span></label>
       {%- endfor %}
     </fieldset>
-    <a class="mandos__enlace" href="{{ '/casos/riesgos-peru-3d/' | relative_url }}">Abrir el tablero completo <span aria-hidden="true">→</span></a>
   </div>
   <figcaption>Hoy se registran más sismos pequeños que en los años 60, por eso la cuenta se acelera. 2&nbsp;481 ocurrieron fuera del dibujo.</figcaption>
 </figure>

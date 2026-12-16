@@ -1,16 +1,15 @@
 {%- comment -%}
-  Quién soy y con qué trabajo. La foto sale sola cuando existe /img/kenneth.jpg (vertical 4:5, mínimo 960 x 1200 px);
-  mientras falte, el hueco se ve solo en local y la sección publicada queda con el texto a todo el ancho.
+  Quién soy y con qué trabajo, a dos columnas. La foto sale sola cuando existe /img/kenneth.jpg (vertical 4:5, mínimo 960 x 1200 px);
+  mientras falte, su lugar lo ocupa el logo (_includes/logo.html), nunca un hueco.
 {%- endcomment -%}
 {%- assign foto = site.static_files | where: "path", "/img/kenneth.jpg" -%}
-{%- if foto.size > 0 or jekyll.environment == "development" %}{% assign con_foto = true %}{% else %}{% assign con_foto = false %}{% endif %}
 <section class="seccion" id="sobre-mi" aria-labelledby="sobre-titulo">
   <div class="wrap">
-    <div class="sobre{% if con_foto %} sobre--foto{% endif %}">
+    <div class="sobre">
       {%- if foto.size > 0 %}
       <div class="sobre__foto">{% include imagen.html src="/img/kenneth.jpg" alt="Retrato de Kenneth Guerra, analista de BI en Lima" ancho=960 alto=1200 sizes="(min-width: 60rem) 30vw, (min-width: 36rem) 22rem, 92vw" %}</div>
-      {%- elsif con_foto %}
-      <div class="sobre__foto sobre__foto--falta"><p><mark class="pendiente">[FOTO: /img/kenneth.jpg, vertical 4:5]</mark></p></div>
+      {%- else %}
+      <div class="sobre__foto sobre__foto--logo marca">{% include logo.html %}{% if jekyll.environment == "development" %}<p><mark class="pendiente">[FOTO: /img/kenneth.jpg, vertical 4:5]</mark></p>{% endif %}</div>
       {%- endif %}
       <h2 id="sobre-titulo">Sobre mí</h2>
       <div class="sobre__texto">

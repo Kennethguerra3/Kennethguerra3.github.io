@@ -27,5 +27,6 @@ defaults:
 exclude:
   - README.md
   - PLANTILLA-CASO.md
+  - preview
   - Gemfile
   - Gemfile.lock

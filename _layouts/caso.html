@@ -59,6 +59,22 @@ layout: default
   </section>
   {%- endif %}
 
+  {%- if page.mapa_sismos %}
+  <section class="seccion" aria-labelledby="mapa-titulo">
+    <div class="wrap mapa-caso">
+      <div class="mapa-caso__texto">
+        <h2 id="mapa-titulo">Los sismos del Perú, año por año</h2>
+        <p class="entrada">El mapa avanza solo de 1960 a 2026. Después puedes mover el año, filtrar por magnitud y ver el detalle de cada zona.</p>
+        <figure>
+          {% include bucle.html caso=page %}
+          <figcaption>La misma historia en 3D, grabada en el tablero de Power BI.</figcaption>
+        </figure>
+      </div>
+      {% include panel-sismos.html %}
+    </div>
+  </section>
+  {%- endif %}
+
   {%- if page.escena3d %}
   {%- comment %} El mapa 3D (sismos.js) se descarga recién al acercarse a esta sección; antes solo está la imagen fija. {% endcomment %}
   <section class="sismos marca js-sismos" aria-labelledby="sismos-titulo" data-sismos="{{ '/media/inicio/sismos.bin' | relative_url }}" data-codigo="{{ '/sismos.js' | relative_url }}?v={{ site.time | date: '%s' }}">
