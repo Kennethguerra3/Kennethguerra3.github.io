@@ -4,10 +4,12 @@
   El tablero pesa unos 7 MB: primero se ve su captura (tapa) y main.js lo carga al tocarla o, con carga_sola: true, al acercarse
   a esta parte de la página. Así cargado, el primer clic lo activa: antes, la rueda del mouse baja la página y no mueve el mapa.
   Sin JavaScript, la captura abre Power BI.
+  Con "demo" en lugar de "embed", el marco muestra una página propia del sitio (la simulación con datos de muestra), aislada con sandbox.
   Parámetros: caso (obligatorio), interactivo (true/false).
 {%- endcomment -%}
 {%- assign c = include.caso -%}
-{%- if c.embed.size > 0 and include.interactivo -%}
+{%- if c.demo %}{% assign abre = c.demo | relative_url %}{% assign cosa = "la simulación" %}{% else %}{% assign abre = c.embed %}{% assign cosa = "el tablero" %}{% endif -%}
+{%- if abre.size > 0 and include.interactivo -%}
 <div class="cine-abrir">
   {%- if c.paginas > 1 %}
   <button class="btn btn--linea btn--chico js-cine-paginas" type="button" aria-pressed="false" hidden>
@@ -21,18 +23,27 @@
   </button>
 </div>
 {%- comment %} Sin allowfullscreen a propósito: la pantalla completa de Power BI deja barras blancas. {% endcomment %}
-<div class="screen__frame screen__frame--embed js-cine"{% if c.carga_sola %} data-sola{% endif %}>
+<div class="screen__frame screen__frame--embed{% if c.demo %} es-demo{% endif %} js-cine"{% if c.carga_sola %} data-sola{% endif %}>
   <div class="cine__pagina">
-    {%- if c.tapa %}
+    {%- if c.demo %}
+    <picture>
+      <source media="(max-width: 640px)" srcset="{{ c.tapa | append: '-movil.webp' | relative_url }}" width="780" height="1040">
+      <img class="cine__captura" src="{{ c.tapa | append: '-1366.webp' | relative_url }}" srcset="{{ c.tapa | append: '-683.webp' | relative_url }} 683w, {{ c.tapa | append: '-1366.webp' | relative_url }} 1366w" sizes="90vw" width="1366" height="768" alt="{{ c.tapa_alt | escape }}" loading="lazy" decoding="async">
+    </picture>
+    {%- elsif c.tapa %}
     <img class="cine__captura" src="{{ c.tapa | append: '-1366.webp' | relative_url }}" srcset="{{ c.tapa | append: '-683.webp' | relative_url }} 683w, {{ c.tapa | append: '-1366.webp' | relative_url }} 1366w" sizes="(max-width: 640px) 100vw, 90vw" width="1366" height="768" alt="{{ c.tapa_alt | default: c.leyenda | escape }}" loading="lazy" decoding="async">
     {%- else %}
     <img class="cine__captura" src="{{ c.portada | relative_url }}" alt="{{ c.tapa_alt | default: c.leyenda | escape }}" loading="lazy" decoding="async">
     {%- endif %}
-    <a class="cine__tapa js-cine-tapa" href="{{ c.embed }}" aria-label="Abrir el tablero: {{ c.title | escape }}"><span class="btn">Abrir el tablero</span></a>
-    <p class="cine__espera js-cine-espera" role="status"></p>
+    <a class="cine__tapa js-cine-tapa" href="{{ abre }}" aria-label="Abrir {{ cosa }}: {{ c.title | escape }}"><span class="btn">Abrir {{ cosa }}</span></a>
+    <p class="cine__espera js-cine-espera" role="status" data-texto="Cargando {{ cosa }}"></p>
+    {%- if c.demo %}
+    <template><iframe class="screen__embed" title="Simulación 3D con datos de muestra: {{ c.title | escape }}" src="{{ abre }}" sandbox="allow-scripts"></iframe></template>
+    {%- else %}
     <template><iframe class="screen__embed" title="Tablero de Power BI: {{ c.title | escape }}" src="{{ c.embed }}" loading="lazy"></iframe></template>
+    {%- endif %}
     {%- if c.carga_sola %}
-    <button class="cine__velo js-cine-velo" type="button" hidden><span class="btn">Usar el tablero</span></button>
+    <button class="cine__velo js-cine-velo" type="button" hidden><span class="btn">Usar {{ cosa }}</span></button>
     {%- endif %}
   </div>
   <div class="cine__controles">
@@ -48,7 +59,9 @@
     </button>
   </div>
 </div>
+{%- unless c.demo %}
 <p class="cine__aviso js-cine-aviso" hidden>El tablero está tardando más de lo normal. <a href="{{ c.embed }}">Ábrelo directamente en Power BI</a>.</p>
+{%- endunless %}
 {%- elsif c.video -%}
 <div class="screen__frame">
   <video class="screen__video js-video" muted loop playsinline preload="none" loading="lazy" width="1920" height="1080" poster="{{ c.video_portada | default: c.portada | relative_url }}" aria-label="Video del caso: {{ c.title | escape }}">

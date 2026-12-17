@@ -2,7 +2,6 @@
 // Los textos y las cifras de ejemplo llegan en el HTML, desde _data/sectores.json, hoja.json y diagnostico.json. Sin librerías.
 (() => {
   const raiz = document.documentElement;
-  const enMovimiento = () => raiz.dataset.mov !== "no";
   const uno = (s, en = document) => en.querySelector(s);
   const todos = (s, en = document) => [...en.querySelectorAll(s)];
   const crear = (etiqueta, clase, texto) => {
@@ -116,7 +115,6 @@
 
     const viajar = (desde) => {
       cancelAnimationFrame(cuadro);
-      if (!enMovimiento()) return alFinal();
       colores();
       const s = datos[actual], hasta = actual ? enPanel(s, paneles[actual]) : enMapa();
       const origen = puntos.length ? puntos.map((p) => ({ ...p })) : desde;
@@ -149,7 +147,7 @@
       if (viaje) viajar(desde); else { cancelAnimationFrame(cuadro); alFinal(); }
       // La pestaña elegida queda a la vista en pantallas angostas, sin mover la página
       const fila = pestanas[0].parentElement, t = pestanas[i];
-      fila.scrollTo({ left: t.offsetLeft - fila.offsetLeft - (fila.clientWidth - t.offsetWidth) / 2, behavior: viaje && enMovimiento() ? "smooth" : "instant" });
+      fila.scrollTo({ left: t.offsetLeft - fila.offsetLeft - (fila.clientWidth - t.offsetWidth) / 2, behavior: viaje ? "smooth" : "instant" });
       entrada.textContent = s.entrada;
       boton.textContent = s.boton;
       const tarjetas = [...casos.children], orden = (c) => { const k = s.casos.indexOf(c.dataset.sector); return k < 0 ? 99 : k; };
@@ -172,7 +170,6 @@
     const tema = () => { if (actual) alFinal(); };
     new MutationObserver(tema).observe(uno('meta[name="color-scheme"]'), { attributes: true });
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", tema);
-    document.addEventListener("movimiento", () => { if (actual) { cancelAnimationFrame(cuadro); alFinal(); } });
 
     // /?sector=mineria abre la portada de ese sector; si no, vuelve al que se eligió en esta pestaña del navegador
     let pedido = new URLSearchParams(location.search).get("sector");
@@ -401,7 +398,7 @@
       [pasos[3], tramos([[0.88, 0, 12, { o: 0, curva: "linear", ver: "hidden" }], [0.885, 0, 12, { o: 0, curva: "linear", ver: "visible" }], [0.94, 0, 0, { ver: "visible" }]])],
     ];
 
-    let animaciones = [], lista, medida = "", pintarViva, ultimo;
+    let animaciones = [], medida = "", pintarViva, ultimo;
     const soltar = () => { animaciones.forEach((a) => a.cancel()); animaciones = []; pintarViva = ultimo = undefined; };
 
     const avance = () => {
@@ -419,133 +416,73 @@
     };
     const alBajar = () => { if (!pedido && pintarViva) pedido = requestAnimationFrame(mover); };
 
-    const montarViva = () => {
+    // Arma la escena por partes y entre ellas suelta el procesador: así un celular lento no se traba durante la carga.
+    // Si cambia el tamaño a mitad de camino, el armado nuevo deja sin efecto al anterior (turno)
+    const ceder = () => (globalThis.scheduler?.yield ? scheduler.yield() : new Promise((sigue) => setTimeout(sigue)));
+    let turno = 0;
+    const montarViva = async () => {
       raiz.dataset.sec = "si"; // head.html la quita si este código tardó en llegar
       const ancho = cuerpo.clientWidth, alto = lienzo.clientHeight, clave = `${innerWidth}x${alto}`;
       if (clave === medida) return;
       medida = clave;
+      const mio = ++turno;
       soltar();
-      lista?.remove(); lista = undefined;
       marco.classList.remove("esta-lista");
       marco.style.width = marco.style.height = "";
       const escena = original.cloneNode(true);
       uno(".js-escena", marco).replaceWith(escena);
+      await ceder();
+      if (mio !== turno) return;
       const lado = innerWidth >= 1200, relleno = parseFloat(getComputedStyle(lienzo).paddingTop), PIE = 32;
       const libreW = lado ? marco.clientWidth : ancho, libreH = alto - relleno - PIE - (lado ? 48 : texto.offsetHeight + 32);
       const escenario = encajar(marco, escena, libreW, libreH), partes = [...escenario.partes, ...guionTextos()];
-      if (conLinea) {
-        // Sin "inset", el navegador descuenta el scroll-padding y la secuencia acaba antes de llegar al final
-        const timeline = new ViewTimeline({ subject: pista, axis: "block", inset: [CSS.px(0), CSS.px(0)] });
-        animaciones = partes.flatMap(([el, t]) => animar(el, t, ({ a, b }) => ({ timeline, rangeStart: `contain ${a * 100}%`, rangeEnd: `contain ${b * 100}%` })));
-      } else {
-        animaciones = partes.flatMap(([el, t]) => animar(el, t, porTiempo));
-        animaciones.forEach((a) => a.pause());
+      // Sin "inset", el navegador descuenta el scroll-padding y la secuencia acaba antes de llegar al final
+      const timeline = conLinea && new ViewTimeline({ subject: pista, axis: "block", inset: [CSS.px(0), CSS.px(0)] });
+      const opciones = conLinea ? ({ a, b }) => ({ timeline, rangeStart: `contain ${a * 100}%`, rangeEnd: `contain ${b * 100}%` }) : porTiempo;
+      for (let i = 0; i < partes.length; i += 10) {
+        await ceder();
+        if (mio !== turno) return;
+        const nuevas = partes.slice(i, i + 10).flatMap(([el, t]) => animar(el, t, opciones));
+        if (!conLinea) nuevas.forEach((a) => a.pause());
+        animaciones.push(...nuevas);
       }
       pintarViva = escenario.pintar;
       mover();
       marco.classList.add("esta-lista");
     };
 
-    // Animaciones pausadas o "reducir movimiento": cuatro cuadros fijos, uno debajo de otro, cada uno con su subtítulo
-    const montarFija = () => {
-      const ancho = cuerpo.clientWidth, clave = `fija${ancho}`;
-      if (clave === medida) return;
-      medida = clave;
-      soltar();
-      lista?.remove();
-      const mia = (lista = crear("div", "cuadros"));
-      const cajas = pasos.map((paso) => {
-        const cuadro = crear("div", "cuadro"), caja = crear("div", "escena-marco"), lado = crear("div", "cuadro__texto");
-        const firma = uno("p", paso), acciones = uno(".acciones", paso);
-        lado.append(crear("h3", "", (firma ?? paso).textContent));
-        if (acciones) lado.append(acciones.cloneNode(true));
-        caja.append(uno(".estrella__ejemplo", marco).cloneNode(true));
-        cuadro.append(lado, caja);
-        mia.append(cuadro);
-        return caja;
-      });
-      cuerpo.append(mia);
-      // Primero se reserva el sitio de los cuatro; cada escena se dibuja cuando la persona se acerca, para no trabar la carga
-      const anchos = cajas.map((caja) => caja.clientWidth);
-      cajas.forEach((caja, i) => reservar(caja, anchos[i]));
-      const dibujar = (i) => {
-        if (lista !== mia) return;
-        const punto = [0, 0.49, 0.795, 1][i], escena = original.cloneNode(true);
-        cajas[i].prepend(escena);
-        const { partes, pintar } = encajar(cajas[i], escena, anchos[i]);
-        pintar(punto);
-        partes.forEach(([el, t]) => animar(el, t, porTiempo).forEach((a) => {
-          a.pause();
-          a.currentTime = punto * 1000;
-          animaciones.push(a);
-        }));
-      };
-      const cerca = new IntersectionObserver((entradas) => entradas.forEach(({ isIntersecting, target }) => {
-        if (!isIntersecting) return;
-        cerca.unobserve(target);
-        setTimeout(dibujar, 0, cajas.indexOf(target));
-      }), { rootMargin: "400px 0px" });
-      // Con la letra de la marca ya cargada: sus medidas fijan dónde va cada cifra
-      (document.fonts?.ready ?? Promise.resolve()).then(() => cajas.forEach((caja) => cerca.observe(caja)));
-    };
-
-    const animada = () => raiz.dataset.sec !== "no";
-    const montar = () => (animada() ? montarViva() : montarFija());
-    // "Ver la animación": la página avanza sola de un extremo a otro de la secuencia. Cualquier gesto de la persona la detiene
-    const DURA = 11000, GESTOS = ["wheel", "touchstart", "pointerdown", "keydown"];
-    let sola = 0;
-    const detener = () => {
-      cancelAnimationFrame(sola);
-      sola = 0;
-      GESTOS.forEach((g) => removeEventListener(g, detener));
-    };
-    const reproducir = () => {
-      detener();
-      let inicio;
-      const paso = (ahora) => {
-        inicio ??= ahora;
-        const u = Math.min(1, Math.max(0, (ahora - inicio - 400) / DURA)), arriba = pista.getBoundingClientRect().top + scrollY;
-        scrollTo({ top: arriba + u * (pista.offsetHeight - lienzo.offsetHeight), behavior: "instant" });
-        if (u < 1) sola = requestAnimationFrame(paso); else detener();
-      };
-      sola = requestAnimationFrame(paso);
-      GESTOS.forEach((g) => addEventListener(g, detener, { passive: true }));
-    };
-    document.addEventListener("movimiento", ({ detail }) => {
-      medida = "";
-      detener();
-      montar();
-      if (detail.reproducir) reproducir();
-    });
     addEventListener("scroll", alBajar, { passive: true });
     let espera;
-    addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(montar, 120); });
-    if (!animada()) return montar();
+    addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(montarViva, 120); });
     // Con la página ya abierta, o antes si la persona baja rápido
-    const ojo = new IntersectionObserver(([e]) => { if (e.isIntersecting) montar(); }, { rootMargin: "400px 0px" });
+    const ojo = new IntersectionObserver(([e]) => { if (e.isIntersecting) montarViva(); }, { rootMargin: "400px 0px" });
     ojo.observe(seccion);
-    const libre = () => ("requestIdleCallback" in window ? requestIdleCallback(montar, { timeout: 2500 }) : setTimeout(montar, 400));
+    const libre = () => ("requestIdleCallback" in window ? requestIdleCallback(montarViva, { timeout: 2500 }) : setTimeout(montarViva, 400));
     document.readyState === "complete" ? libre() : addEventListener("load", libre, { once: true });
     // La letra de la marca cambia medidas al llegar
-    document.fonts?.ready.then(() => { if (medida) { medida = ""; montar(); } });
+    document.fonts?.ready.then(() => { if (medida) { medida = ""; montarViva(); } });
   })();
 
   // ---------- 3. Diagnóstico ----------
-  // Cinco preguntas de un clic. Las respuestas se quedan en la página: solo salen si la persona envía el WhatsApp.
+  // Diez pasos. Las respuestas viven solo en esta página: no se guardan ni se miden, y salen si la persona envía el WhatsApp.
   (() => {
     const seccion = uno(".js-diag");
     if (!seccion) return;
     const D = JSON.parse(uno(".js-diag-datos", seccion).textContent), R = D.resultado, total = D.preguntas.length;
+    const ES = JSON.parse(uno(".js-diag-es", seccion)?.textContent ?? "null") ?? D; // el mensaje de WhatsApp va siempre en español
     const intro = uno(".js-diag-intro", seccion), zona = uno(".js-diag-pregunta", seccion), caja = uno(".js-diag-caja", seccion), salida = uno(".js-diag-resultado", seccion);
     const paso = uno(".js-diag-paso", seccion), barra = todos(".diag__barra i", seccion), atras = uno(".js-diag-atras", seccion);
-    const respuestas = []; // índice elegido en cada pregunta
-    const anotado = {}; // { servicio, formato }: lo que se eligió antes de llegar
-    let personas, n = 0, empezo = false;
+    // Por id de pregunta: el índice elegido. "tipos" es la lista de fuentes; nombre, empresa y cargo, el texto escrito
+    const resp = { tipos: new Set(), pedidos: false, nombre: "", empresa: "", cargo: "" };
+    let n = 0, empezo = false, comprobar = () => "";
     const poner = (plantilla, datos) => plantilla.replace(/\{(\w+)\}/g, (_, k) => datos[k]);
-    const elegida = (i) => D.preguntas[i].opciones[respuestas[i]];
+    const pregunta = (id, en = D) => en.preguntas.find((p) => p.id === id);
+    const elegida = (id, en = D) => pregunta(id, en).opciones[resp[id]];
+    // La pregunta del paso 9 que toca según el sector: reparto, SUNAT o ninguna
+    const segun = (en = D) => pregunta("operacion", en).segun.find((s) => s.sectores.includes(elegida("sector")?.sector));
 
-    const grupo = (opciones, marcada, etiqueta, alElegir, enFila) => {
-      const g = crear("div", `diag__opciones${enFila ? " diag__opciones--fila" : ""}`);
+    const grupo = (opciones, marcada, etiqueta, alElegir, { clase = "", quitar = false } = {}) => {
+      const g = crear("div", `diag__opciones ${clase}`.trim());
       g.setAttribute("role", "group");
       g.setAttribute("aria-labelledby", etiqueta);
       opciones.forEach((o, i) => {
@@ -554,21 +491,71 @@
         b.setAttribute("aria-pressed", String(i === marcada));
         b.addEventListener("click", (e) => {
           if (e.detail > 1) return; // un doble clic no responde también la pregunta siguiente
-          [...g.children].forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-          if (!empezo) { empezo = true; medir("diag_start"); }
-          alElegir(i);
+          const suelta = quitar && b.getAttribute("aria-pressed") === "true";
+          [...g.children].forEach((x) => x.setAttribute("aria-pressed", String(x === b && !suelta)));
+          empezar();
+          alElegir(suelta ? undefined : i);
         });
         g.append(b);
       });
       return g;
     };
+    const casilla = (texto, marcada, alCambiar) => {
+      const l = crear("label", "diag__casilla"), c = crear("input");
+      c.type = "checkbox";
+      c.checked = marcada;
+      c.addEventListener("change", () => { empezar(); alCambiar(c.checked); });
+      l.append(c, crear("span", "", texto));
+      return l;
+    };
+    const subtitulo = (texto, id) => { const s = crear("p", "diag__sub", texto); s.id = id; return s; };
+    const empezar = () => { if (!empezo) { empezo = true; medir("diag_start"); } uno(".diag__error", caja)?.remove(); };
 
     // Al responder se ve un instante la opción marcada y pasa a la siguiente
     let cambio;
-    const avanzar = () => {
+    const avanzar = (espera = 180) => {
       clearTimeout(cambio);
       medir(`diag_step_${n + 1}`);
-      cambio = setTimeout(() => (n + 1 < total ? preguntar(n + 1) : mostrar()), enMovimiento() ? 180 : 0);
+      cambio = setTimeout(() => (n + 1 < total ? preguntar(n + 1) : mostrar()), espera);
+    };
+
+    // Pasos con más de un dato: se confirman con un botón. Cada uno devuelve sus partes y deja en "comprobar" lo que falta
+    const PASOS = {
+      fuentes(p) {
+        const tipos = crear("div", "diag__opciones diag__opciones--fila diag__opciones--dos");
+        tipos.setAttribute("role", "group");
+        tipos.setAttribute("aria-labelledby", "diag-sub");
+        const pinta = () => [...tipos.children].forEach((l, i) => { uno("input", l).checked = resp.tipos.has(i); });
+        // "No sé" y las demás se excluyen
+        tipos.append(...p.tipos.map((t, i) => casilla(t.texto, resp.tipos.has(i), (si) => {
+          if (si && t.sola) resp.tipos.clear();
+          if (si) { p.tipos.forEach((x, k) => { if (x.sola) resp.tipos.delete(k); }); resp.tipos.add(i); } else resp.tipos.delete(i);
+          pinta();
+        })));
+        comprobar = () => (resp.fuentes === undefined ? p.falta : resp.tipos.size ? "" : p.falta2);
+        return [grupo(p.opciones, resp.fuentes, "diag-pregunta", (k) => { resp.fuentes = k; }, { clase: "diag__opciones--fila" }), subtitulo(p.cuales, "diag-sub"), tipos];
+      },
+      operacion(p) {
+        const s = segun(), pedidos = casilla(p.casilla, resp.pedidos, (si) => { resp.pedidos = si; });
+        comprobar = () => (s && resp[s.id] === undefined ? s.falta : "");
+        return [...(s ? [grupo(s.opciones, resp[s.id], "diag-pregunta", (k) => { resp[s.id] = k; })] : []), pedidos];
+      },
+      datos(p) {
+        const campos = crear("div", "diag__campos");
+        campos.append(...p.campos.map((c) => {
+          const d = crear("div"), l = crear("label", "", c.texto), x = crear("input");
+          x.type = "text";
+          x.id = l.htmlFor = `diag-${c.id}`;
+          x.name = c.id;
+          x.autocomplete = c.autocompletar;
+          x.maxLength = 80;
+          x.value = resp[c.id];
+          x.addEventListener("input", () => { empezar(); resp[c.id] = x.value; });
+          d.append(l, x);
+          return d;
+        }));
+        return [crear("p", "diag__ayuda", p.ayuda), campos, subtitulo(p.cuando, "diag-sub"), grupo(p.opciones, resp.datos, "diag-sub", (k) => { resp.datos = k; }, { clase: "diag__opciones--fila", quitar: true })];
+      },
     };
 
     const preguntar = (i, conFoco = true) => {
@@ -577,29 +564,42 @@
       paso.textContent = poner(D.paso, { n: i + 1, total });
       barra.forEach((b, k) => b.classList.toggle("esta-hecha", k < i));
       atras.hidden = i === 0;
-      const titulo = crear("h3", "", p.texto);
+      const titulo = crear("h3", "", (p.tipo === "operacion" && segun()?.texto) || p.texto);
       titulo.id = "diag-pregunta";
       titulo.tabIndex = -1;
-      const partes = [titulo];
-      if (p.opciones2) {
-        const listo = () => { if (respuestas[i] !== undefined && personas !== undefined) avanzar(); };
-        const sub = crear("p", "diag__sub", p.corta2);
-        sub.id = "diag-sub";
-        partes.push(grupo(p.opciones, respuestas[i], titulo.id, (k) => { respuestas[i] = k; listo(); }, true), sub, grupo(p.opciones2, personas, sub.id, (k) => { personas = k; listo(); }, true));
-      } else partes.push(grupo(p.opciones, respuestas[i], titulo.id, (k) => { respuestas[i] = k; avanzar(); }));
-      caja.replaceChildren(...partes);
+      titulo.setAttribute("aria-describedby", paso.id);
+      comprobar = () => "";
+      const partes = p.tipo ? PASOS[p.tipo](p) : [grupo(p.opciones, resp[p.id], titulo.id, (k) => { resp[p.id] = k; avanzar(); }, { clase: p.opciones.length > 5 ? "diag__opciones--dos" : "" })];
+      // Un paso de un clic muestra el botón solo si ya llega respondido
+      if (p.tipo || resp[p.id] !== undefined) {
+        const b = crear("button", "btn", i + 1 < total ? D.seguir : D.terminar);
+        b.type = "submit";
+        partes.push(b);
+      }
+      caja.replaceChildren(titulo, ...partes);
       caja.classList.toggle("se-arma", conFoco);
       if (conFoco) titulo.focus({ preventScroll: true });
+      // En una pantalla baja, el paso nuevo empieza a la vista
+      if (conFoco && zona.getBoundingClientRect().top < 72) zona.scrollIntoView({ behavior: "instant", block: "start" });
     };
+    caja.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const falta = comprobar();
+      uno(".diag__error", caja)?.remove();
+      if (!falta) { empezar(); avanzar(0); return; }
+      const aviso = crear("p", "diag__error", falta);
+      aviso.setAttribute("role", "alert");
+      uno("[type=submit]", caja).before(aviso);
+    });
     atras.addEventListener("click", () => { clearTimeout(cambio); preguntar(n - 1); });
 
     // Horas al mes: horas por semana x 52 / 12
-    const horasAlMes = () => {
-      const { desde, hasta } = elegida(0), mes = (h) => Math.round((h * 52) / 12), a = desde && mes(desde), b = hasta && mes(hasta);
-      return { a, b, texto: poner(a && b ? R.rango : b ? R.menos : R.mas, { a, b }) };
+    const horasAlMes = (en = D) => {
+      const { desde, hasta } = elegida("horas"), mes = (h) => Math.round((h * 52) / 12), a = desde && mes(desde), b = hasta && mes(hasta), T = en.resultado;
+      return { a, b, texto: poner(a && b ? T.rango : b ? T.menos : T.mas, { a, b }) };
     };
     const nivelar = () => {
-      const opciones = D.preguntas.map((_, i) => elegida(i)), puntos = opciones.reduce((s, o) => s + (o.puntos ?? 0), 0);
+      const opciones = ["horas", "actualizacion", "numeros"].map((id) => elegida(id)), puntos = opciones.reduce((s, o) => s + o.puntos, 0);
       const tope = Math.min(D.niveles.length, ...opciones.map((o) => o.tope ?? Infinity));
       return { puntos, nivel: Math.min(D.niveles.findIndex((x) => puntos <= x.hasta) + 1, tope) };
     };
@@ -620,8 +620,47 @@
       return svg;
     };
 
+    // Los valores de cada respuesta en un idioma, para la ficha y para el mensaje
+    const valores = (en) => {
+      const t = (id) => elegida(id, en)?.texto ?? "—", s = segun(en), op = pregunta("operacion", en), f = pregunta("fuentes", en);
+      return {
+        necesito: t("necesito"), sector: t("sector"), sedes: t("sedes"), horas: t("horas"), actualizacion: t("actualizacion"), numeros: t("numeros"), personas: t("personas"), plazo: t("datos"),
+        fuentes: `${t("fuentes")} (${f.tipos.filter((_, i) => resp.tipos.has(i)).map((x) => x.texto).join(", ")})`,
+        segun: s && [s.id, s.corta, s.opciones[resp[s.id]].texto], pedidos: resp.pedidos ? op.si : op.no,
+      };
+    };
+
+    // Mensaje de WhatsApp. Claude Duet lo lee: el orden y las etiquetas son fijos. Si cambian, sube la versión (DIAG v2).
+    const mensaje = (nivel) => {
+      const v = valores(ES), tipo = v.segun?.[0];
+      // De lo escrito a mano salen los emojis y los caracteres invisibles, que romperían el formato
+      const escrito = (id) => resp[id].replace(/[\p{Extended_Pictographic}\p{Cc}\p{Cf}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}️⃣]/gu, " ").replace(/\s+/g, " ").trim() || "—";
+      const fecha = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Lima" }).format().replace(/\D/g, "");
+      const azar = [...crypto.getRandomValues(new Uint8Array(4))].map((x) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x % 32]).join("");
+      return [
+        "Hola, Kenneth. Hice el diagnóstico de tu página.",
+        `[DIAG v2 · ID D-${fecha}-${azar}]`,
+        `Nombre: ${escrito("nombre")}`,
+        `Empresa: ${escrito("empresa")}`,
+        `Cargo: ${escrito("cargo")}`,
+        `Necesito: ${v.necesito}`,
+        `Sector: ${v.sector}`,
+        `Empresas o sedes: ${v.sedes}`,
+        `Fuentes: ${v.fuentes}`,
+        `Horas por semana: ${v.horas} (${horasAlMes(ES).texto}/mes)`,
+        `Actualización: ${v.actualizacion}`,
+        `Mismos números: ${v.numeros}`,
+        `Personas que los usan: ${v.personas}`,
+        ...(tipo === "reparto" ? [`Reparto: ${v.segun[2]}`] : []),
+        ...(tipo === "sunat" ? [`Facturación SUNAT: ${v.segun[2]}`] : []),
+        `Pedidos por WhatsApp: ${v.pedidos}`,
+        `Plazo: ${v.plazo}`,
+        `Nivel: ${nivel} de 4 (${ES.niveles[nivel - 1].nombre})`,
+      ].join("\n");
+    };
+
     const mostrar = () => {
-      const horas = horasAlMes(), { puntos, nivel } = nivelar(), N = D.niveles[nivel - 1];
+      const horas = horasAlMes(), { puntos, nivel } = nivelar(), N = D.niveles[nivel - 1], v = valores(D), { valor } = elegida("necesito");
       medir("diag_complete");
       const bloque = (titulo, ...hijos) => { const d = crear("div"); d.append(crear("h4", "", titulo), ...hijos); return d; };
 
@@ -631,38 +670,37 @@
       otra.addEventListener("click", () => { cerrar(); preguntar(0); seccion.scrollIntoView(); });
       cabeza.append(titulo, otra);
 
-      const formula = crear("p", "diag__nota", `${poner(R.formula, { horas: elegida(0).texto })}. ${R.puntos}`);
+      const formula = crear("p", "diag__nota", `${poner(R.formula, { horas: v.horas })}. ${R.puntos}`);
       const niveles = crear("ol", "diag__niveles");
       niveles.setAttribute("aria-hidden", "true");
       D.niveles.forEach((_, i) => { const li = crear("li", i + 1 === nivel ? "esta" : i + 1 < nivel ? "va" : ""); li.style.setProperty("--n", i + 1); niveles.append(li); });
       const calculo = crear("details"), cuenta = crear("p", "diag__nota", poner(R.calculo_texto, { p: puntos }));
       calculo.append(crear("summary", "", R.calculo), cuenta);
-      const ficha = crear("dl", "diag__datos"), pares = [];
-      D.preguntas.forEach((p, i) => { if (i) pares.push([p.corta, elegida(i).texto]); });
-      const ultima = D.preguntas.at(-1);
-      pares.push([ultima.corta2, ultima.opciones2[personas].texto]);
-      Object.entries(anotado).forEach(([k, v]) => pares.push([R[k], v]));
-      pares.forEach(([k, v]) => { const d = crear("div"); d.append(crear("dt", "", k), crear("dd", "", v)); ficha.append(d); });
+      const ficha = crear("dl", "diag__datos");
+      const pares = ["necesito", "sector", "sedes", "fuentes", "actualizacion", "numeros", "personas"].map((id) => [pregunta(id).corta, v[id]]);
+      if (v.segun) pares.push(v.segun.slice(1));
+      pares.push([pregunta("operacion").corta, v.pedidos]);
+      if (resp.datos !== undefined) pares.push([pregunta("datos").corta, v.plazo]);
+      pares.forEach(([k, x]) => { const d = crear("div"); d.append(crear("dt", "", k), crear("dd", "", x)); ficha.append(d); });
 
       const panel = crear("div", "diag__panel se-arma");
-      const respuestasTitulo = crear("div");
-      respuestasTitulo.append(ficha);
       panel.append(
         bloque(R.horas, crear("p", "diag__grande", horas.texto), dibujoHoras(horas), formula),
         bloque(poner(R.nivel, { n: nivel }), crear("p", "diag__grande diag__grande--texto", N.nombre), niveles, crear("p", "", N.que), calculo),
-        respuestasTitulo,
+        bloque(R.respuestas, ficha),
       );
       [...panel.children].forEach((el, i) => el.style.setProperty("--i", i));
 
+      const esApp = valor === "aplicacion";
       const primero = crear("div", "diag__primero"), acciones = crear("div", "acciones"), agendar = crear("button", "btn", R.agendar), wsp = crear("a", "btn btn--linea", R.whatsapp);
       agendar.type = "button";
-      const mensaje = [R.mensaje, "", `${D.preguntas[0].corta}: ${elegida(0).texto}`, `${R.horasmes}: ${horas.texto}`, `${poner(R.nivel, { n: nivel })}: ${N.nombre}`, ...pares.map(([k, v]) => `${k}: ${v}`)].join("\n");
-      wsp.href = `https://wa.me/${seccion.dataset.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+      wsp.href = `https://wa.me/${seccion.dataset.whatsapp}?text=${encodeURIComponent(mensaje(nivel))}`;
       wsp.target = "_blank";
       wsp.rel = "noopener";
-      wsp.addEventListener("click", () => medir("diag_whatsapp"));
+      // El enlace lleva las respuestas. El clic no sigue hacia el documento para que la analítica, que puede anotar los enlaces externos, no lo lea
+      for (const tipo of ["click", "auxclick"]) wsp.addEventListener(tipo, (e) => { e.stopPropagation(); if (e.button < 2) medir("diag_send_whatsapp", { necesito: valor }); });
       acciones.append(agendar, wsp);
-      primero.append(crear("h4", "", R.primero), crear("p", "", N.primero), acciones, crear("p", "diag__nota", R.hora));
+      primero.append(crear("h4", "", esApp ? R.aplicacion_titulo : R.primero), crear("p", "", esApp ? R.aplicacion : N.primero), acciones, crear("p", "diag__nota", R.privacidad), crear("p", "diag__nota", R.hora));
 
       // La agenda se pide solo cuando la persona la abre
       agendar.setAttribute("aria-expanded", "false");
@@ -694,31 +732,25 @@
     };
     const cerrar = () => { salida.hidden = true; intro.hidden = zona.hidden = false; seccion.classList.remove("tiene-resultado"); };
 
-    // Lo que ya se eligió arriba llega marcado: el sector de la portada, el servicio de "Quiero esto" y el formato de "Me interesa".
-    // Servicio y formato se ven sobre la pregunta, con un botón para quitarlos, y van en el resultado y en el mensaje de WhatsApp
-    const elegidos = uno(".js-diag-elegido", seccion);
-    const verElegidos = () => elegidos.replaceChildren(...Object.entries(anotado).map(([k, v]) => {
-      const p = crear("p"), quitar = crear("button", "", R.quitar);
-      p.append(crear("span", "", `${R[k]}: `), crear("strong", "", v), quitar);
-      quitar.type = "button";
-      quitar.setAttribute("aria-label", `${R.quitar}: ${v}`);
-      quitar.addEventListener("click", () => { delete anotado[k]; verElegidos(); uno("#diag-pregunta", seccion).focus({ preventScroll: true }); });
-      return p;
-    }));
-    const ultima = total - 1;
+    // Lo que ya se eligió arriba llega marcado y se puede cambiar: el sector de la portada y, desde "Me interesa", qué necesita
     alElegirSector = (id) => {
       if (empezo) return;
-      const k = D.preguntas[ultima].opciones.findIndex((o) => id && o.sector === id);
-      respuestas[ultima] = k < 0 ? undefined : k;
+      const k = pregunta("sector").opciones.findIndex((o) => o.sector === id);
+      resp.sector = k < 0 ? undefined : k;
     };
     todos(".js-quiero").forEach((a) => a.addEventListener("click", () => {
-      anotado[a.dataset.formato ? "formato" : "servicio"] = a.dataset.nombre;
-      verElegidos();
-      // Con un resultado a la vista, el diagnóstico vuelve a empezar; las respuestas siguen marcadas
-      if (!salida.hidden) { cerrar(); preguntar(0, false); }
+      const k = pregunta("necesito").opciones.findIndex((o) => o.formato && o.formato === a.dataset.formato);
+      if (k >= 0) resp.necesito = k;
+      clearTimeout(cambio);
+      if (!salida.hidden) cerrar();
+      preguntar(0, false);
     }));
     const elegido = uno('.js-sectores [role="tab"][aria-selected="true"]')?.dataset.sector;
     if (elegido) alElegirSector(elegido);
     preguntar(0, false);
   })();
+
+  // ---------- 4. Preguntas frecuentes ----------
+  // Un enlace a otra respuesta la abre. Los navegadores nuevos lo hacen solos
+  todos('.preguntas__lista a[href^="#"]').forEach((a) => a.addEventListener("click", () => { uno(a.getAttribute("href"))?.closest("details")?.setAttribute("open", ""); }));
 })();

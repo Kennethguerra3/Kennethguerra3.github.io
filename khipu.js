@@ -55,7 +55,7 @@
     let inicio;
     const paso = (ahora) => {
       inicio ??= ahora;
-      const n = quieto() ? texto.length : Math.floor((ahora - inicio) / 22);
+      const n = Math.floor((ahora - inicio) / 22);
       visto.textContent = texto.slice(0, n);
       falta.textContent = texto.slice(n);
       if (n < texto.length) requestAnimationFrame(paso); else el.textContent = texto;
@@ -71,7 +71,7 @@
         const a = atados.find((x) => x.el === target);
         if (isIntersecting) {
           ojo.unobserve(target);
-          if (quieto()) { if (a) terminar(a); } else if (a) atar(a, 140 * turno++); else escribir(target);
+          if (a) atar(a, 140 * turno++); else escribir(target);
         } else if (primera && a) vaciar(a);
       }
       primera = false;
@@ -79,7 +79,6 @@
     atados.forEach((a) => ojo.observe(a.el));
     document.querySelectorAll(".js-escribe").forEach((el) => ojo.observe(el));
   }
-  document.addEventListener("movimiento", ({ detail: { activar } }) => { if (!activar) atados.forEach(terminar); });
   document.querySelectorAll(".js-atar-otra").forEach((b) => {
     b.hidden = false;
     b.addEventListener("click", () => atar(atados.find((a) => a.el.contains(b))));

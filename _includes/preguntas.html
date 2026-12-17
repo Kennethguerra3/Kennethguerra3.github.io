@@ -1,8 +1,9 @@
 {%- comment -%}
-  Preguntas frecuentes, de _data/preguntas.yml. Se ven siempre, y FAQPage lleva las mismas. Lo que falta confirmar ("validar")
-  sale marcado solo en local.
+  Preguntas frecuentes, de _data/preguntas.yml. FAQPage lleva las mismas, con el mismo texto. Lo que falta confirmar ("validar")
+  sale marcado solo en local, y lo que lleva "espera" no se publica.
 {%- endcomment -%}
 {%- assign visibles = site.data.preguntas -%}
+{%- if jekyll.environment != "development" %}{% assign visibles = visibles | where_exp: "p", "p.espera != true" %}{% endif -%}
 <section class="seccion" id="preguntas" aria-labelledby="preguntas-titulo">
   <div class="wrap preguntas">
     <h2 id="preguntas-titulo">Preguntas frecuentes</h2>
@@ -10,7 +11,7 @@
       {%- for p in visibles %}
       <details>
         <summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path class="cruz" d="M12 5v14"/></svg>{{ p.pregunta }}</summary>
-        <div><p>{{ p.respuesta }}</p>{% if p.validar and jekyll.environment == "development" %}<p><mark class="pendiente">[VALIDAR: {{ p.validar }}]</mark></p>{% endif %}</div>
+        <div{% if p.id %} id="{{ p.id }}"{% endif %}><p>{{ p.respuesta }}</p>{% if p.validar and jekyll.environment == "development" %}<p><mark class="pendiente">[VALIDAR: {{ p.validar }}]</mark></p>{% endif %}</div>
       </details>
       {%- endfor %}
     </div>
@@ -19,7 +20,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {%- for p in visibles %}
-{"@type":"Question","name":{{ p.pregunta | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ p.respuesta | jsonify }}}}{% unless forloop.last %},{% endunless %}
+{"@type":"Question","name":{{ p.pregunta | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ p.respuesta | strip_html | jsonify }}}}{% unless forloop.last %},{% endunless %}
 {%- endfor %}
 ]}
 </script>

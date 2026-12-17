@@ -19,7 +19,6 @@
   const [LO0, LO1, LA0, LA1] = [-84, -66, -24, 2];
   const DEPARTAMENTOS = ["", "Amazonas", "Áncash", "Apurímac", "Arequipa", "Ayacucho", "Cajamarca", "Callao", "Cusco", "Huancavelica", "Huánuco", "Ica", "Junín", "La Libertad", "Lambayeque", "Lima", "Loreto", "Madre de Dios", "Moquegua", "Pasco", "Piura", "Puno", "San Martín", "Tacna", "Tumbes", "Ucayali"];
   const CIUDADES = [["Lima", -77.04, -12.05], ["Arequipa", -71.54, -16.4], ["Iquitos", -73.25, -3.75], ["Piura", -80.63, -5.19]];
-  const menosMovimiento = document.documentElement.dataset.mov === "no";
   const entero = new Intl.NumberFormat("es-PE", { useGrouping: "always" });
   const miles = (n) => entero.format(n).replace(/[,.]/g, " ");
   const decimal = (n) => n.toFixed(1).replace(".", ",");
@@ -323,8 +322,7 @@
     lienzo.addEventListener("webglcontextlost", () => raiz.classList.remove("is-lista"));
 
     raiz.classList.add("is-lista");
-    if (menosMovimiento) refrescar(); else reproducir();
-    document.addEventListener("movimiento", ({ detail: { activar } }) => { if (!activar && andando) { pausar(); refrescar(); } });
+    reproducir();
   };
 
   fetch(raiz.dataset.sismos)

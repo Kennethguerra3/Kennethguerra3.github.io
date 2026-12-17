@@ -11,22 +11,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <script>
-// Aplica el tema elegido antes de pintar, para que no parpadee, y las animaciones. El resto está en main.js.
-// data-mov: todo el sitio se anima salvo que la persona lo pause. data-sec: la secuencia del inicio, que es la que más se mueve,
-// además respeta "reducir movimiento" del sistema hasta que la persona pulse "Ver la animación".
-(() => {
-  let elegido = null;
-  try { elegido = localStorage.getItem("animaciones"); } catch {}
-  const raiz = document.documentElement.dataset;
-  raiz.mov = elegido === "no" ? "no" : "si";
-  raiz.sec = elegido ?? (matchMedia("(prefers-reduced-motion: reduce)").matches ? "no" : "si");
-  // Si inicio.js tarda o no llega, la secuencia no deja un hueco de tres pantallas: queda en su versión corta, con título,
-  // textos y botones. Al llegar, inicio.js la vuelve a abrir.
-  setTimeout(() => {
-    const escena = document.querySelector(".js-escena-viva");
-    if (raiz.sec === "si" && escena && !escena.classList.contains("esta-lista")) delete raiz.sec;
-  }, 3000);
-})();
+// Aplica el tema elegido antes de pintar, para que no parpadee, y prepara la secuencia del inicio. El resto está en main.js.
+// Las animaciones son automáticas para todos: no hay botón ni opción guardada que las apague.
+document.documentElement.dataset.sec = "si";
+// Si inicio.js tarda o no llega, la secuencia no deja un hueco de tres pantallas: queda en su versión corta, con título,
+// textos y botones. Al llegar, inicio.js la vuelve a abrir.
+setTimeout(() => {
+  const escena = document.querySelector(".js-escena-viva");
+  if (escena && !escena.classList.contains("esta-lista")) delete document.documentElement.dataset.sec;
+}, 3000);
 try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("tema") ?? "light dark"; } catch {}
 </script>
 <title>{{ titulo }}</title>

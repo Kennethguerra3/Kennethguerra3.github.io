@@ -28,10 +28,10 @@ Los detalles de cada evento (por ejemplo, qué botón se usó) son propiedades p
 | `formato_me_interesa` | Al pulsar "Me interesa" en un formato de trabajo, que lleva al diagnóstico | `formato` y `nombre` |
 | `click_whatsapp` | Al pulsar el botón de WhatsApp del cierre o de la página de Khipu | `lugar`: `cierre` o `khipu` |
 | `diag_start` | Con la primera respuesta del diagnóstico | Ninguno |
-| `diag_step_1` a `diag_step_5` | Al responder cada pregunta. Si la persona vuelve atrás y cambia su respuesta, se envía otra vez | Ninguno |
+| `diag_step_1` a `diag_step_10` | Al completar cada paso. Si la persona vuelve atrás y cambia su respuesta, se envía otra vez | Ninguno |
 | `diag_complete` | Al ver el resultado | Ninguno |
 | `diag_book` | La primera vez que se abre la agenda desde el resultado | Ninguno |
-| `diag_whatsapp` | Al pulsar "Enviar mi diagnóstico por WhatsApp" | Ninguno |
+| `diag_send_whatsapp` | Al pulsar "Enviar mi diagnóstico por WhatsApp" | `necesito`: `integral`, `puntual`, `mantener`, `aplicacion` o `no_se` |
 | `lista_espera` | Al guardarse un correo en la lista de espera de Khipu. El correo no se envía a Plausible | `origen`: `khipu` |
 | `khipu_github` | Al pulsar "Ver el código en GitHub" en la página de Khipu | Ninguno |
 | `abrir_caso` | Al pulsar "Ver el caso", "Caso anterior" o "Siguiente caso" | `caso`: título del caso |
@@ -40,10 +40,11 @@ Los detalles de cada evento (por ejemplo, qué botón se usó) son propiedades p
 Para leer bien los datos:
 
 - `diag_book` y `click_agendar` indican que se abrió la agenda, no que se reservó. Las reservas se ven en Resumlo.
-- `diag_whatsapp` indica que se abrió la conversación; no confirma que la persona envió el mensaje.
+- `diag_send_whatsapp` indica que se abrió la conversación; no confirma que la persona envió el mensaje.
 - Para saber en qué pregunta se va la gente, compara `diag_step_1` con los siguientes y con `diag_complete`.
 - `play_mapa` no cuenta las pausas ni el arranque automático.
-- Ningún evento lleva datos personales ni las respuestas del diagnóstico.
+- Ningún evento lleva datos personales. De las respuestas del diagnóstico solo se mide `necesito`, sin nombre ni empresa.
+- Plausible activa por defecto, en los sitios nuevos, el registro de clics en enlaces externos. El enlace de WhatsApp del diagnóstico lleva las respuestas en su dirección, así que `inicio.js` no deja que ese clic llegue a la analítica. No quites ese bloqueo: la página promete que las respuestas no se guardan.
 
 ## Cómo agregar un evento
 

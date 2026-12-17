@@ -64,17 +64,18 @@ layout: default
         {%- endfor %}
       </div>
     </div>
-    <figure class="screen wrap{% if page.embed.size > 0 %} screen--tablero{% endif %}" id="tablero" style="--proporcion: {{ page.proporcion | default: 1.7778 }}">
+    <figure class="screen wrap{% if page.demo %} screen--tablero screen--demo{% elsif page.embed.size > 0 %} screen--tablero{% endif %}" id="tablero"{% unless page.demo %} style="--proporcion: {{ page.proporcion | default: 1.7778 }}"{% endunless %}>
       {% include media.html caso=page interactivo=true %}
       {%- if page.leyenda %}<figcaption>{{ page.leyenda }}{% if page.embed.size > 0 %} {% if page.carga_sola %}Puedes filtrarlo y recorrerlo aquí mismo.{% else %}Ábrelo para filtrarlo y navegarlo aquí mismo.{% endif %}{% endif %}</figcaption>{% endif %}
     </figure>
 
-    {%- if page.embed.size > 0 and page.video %}
+    {%- assign marco = page.demo | default: page.embed %}
+    {%- if marco.size > 0 and page.video %}
     <div class="wrap bloque">
       <h3 id="video-titulo">Recorrido en video</h3>
       <figure class="screen">
         {% include media.html caso=page interactivo=false %}
-        <figcaption>La simulación grabada en Power BI Desktop.</figcaption>
+        <figcaption>{{ page.video_leyenda }}</figcaption>
       </figure>
       {% include transcripcion.html lineas=page.video_transcripcion %}
     </div>

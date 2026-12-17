@@ -24,12 +24,14 @@ portada: /media/casos/nombre-del-caso/portada.jpg     # captura 16:9, unos 1600 
 video: /media/casos/nombre-del-caso/demo.mp4          # opcional
 video_portada: /media/casos/nombre-del-caso/video.jpg  # opcional; si falta, el video usa la portada
 embed: ""                     # enlace "Publicar en la web" de Power BI (https://app.powerbi.com/view?r=...)
+# demo: /media/casos/nombre-del-caso/demo.html  # en lugar de embed: una página propia del sitio con datos de muestra. Úsala cuando el reporte del cliente no se pueda publicar; pide tapa con sus tres imágenes (-1366, -683 y -movil)
 tapa: ""                      # opcional; captura del tablero que se ve antes de abrirlo, sin "-1366.webp" ni "-683.webp" (los dos anchos). Si falta, usa la portada
 proporcion: 1.7778            # ancho ÷ alto de la página del informe; 1.7778 es 16:9
 paginas: 1                    # páginas visibles del informe; con 2 o más aparece el botón "Cambiar de página"
 # carga_sola: true            # opcional; el tablero se carga al acercarse, sin pulsar "Abrir el tablero"
 tapa_alt: Qué se ve en la captura del tablero, para quien no la ve.
 leyenda: Qué se ve en el tablero o en el video.
+video_leyenda: Qué muestra el video, si el caso lleva tablero y video.
 cita: Opcional. Una frase sobre lo más difícil o lo que más valoró el cliente.
 
 # Ficha. Lo que quede vacío no se muestra.

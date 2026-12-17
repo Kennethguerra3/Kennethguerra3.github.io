@@ -101,6 +101,9 @@ document.addEventListener("click", (e) => {
     new IntersectionObserver((es) => { paso = pasada(es.at(-1)); ver(); }).observe(portada);
     new IntersectionObserver((es) => { fin = es.at(-1).isIntersecting || pasada(es.at(-1)); ver(); }).observe(cierre);
   }
+  // En el celular, el botón de WhatsApp se aparta mientras las preguntas del diagnóstico están a la vista
+  const preguntas = document.querySelector(".js-diag-pregunta"), wsp = document.querySelector(".wsp");
+  if (preguntas && wsp) new IntersectionObserver((es) => wsp.classList.toggle("en-preguntas", es.at(-1).isIntersecting), { rootMargin: "-10% 0px -25% 0px" }).observe(preguntas);
   // La secuencia ocupa toda la ventana y termina con su propio botón de agendar
   const estrella = document.querySelector(".js-estrella");
   if (estrella) new IntersectionObserver((es) => { enEstrella = es.at(-1).isIntersecting; ver(); }, { rootMargin: "-45% 0px -45% 0px" }).observe(estrella);
@@ -108,40 +111,8 @@ document.addEventListener("click", (e) => {
 })();
 
 // ---------- Movimiento automático ----------
-// Las animaciones están activas para todos. Quien no las quiera las pausa con un botón (.js-movimiento, en el pie y en la
-// secuencia de la hoja al tablero); la elección se recuerda y head.html la aplica antes de pintar. Pausadas, todo se ve completo.
-// La secuencia tiene su propio estado (data-sec): si el sistema pide menos movimiento, empieza en cuatro cuadros fijos.
-const quieto = () => document.documentElement.dataset.mov === "no" || !("IntersectionObserver" in window);
-(() => {
-  const botones = document.querySelectorAll(".js-movimiento");
-  const raiz = document.documentElement.dataset;
-  const parado = (b) => (b.closest(".js-estrella") ? raiz.sec === "no" : quieto());
-  const rotular = () => botones.forEach((b) => { b.textContent = parado(b) ? b.dataset.activar : b.dataset.pausar; });
-  botones.forEach((b) => {
-    b.hidden = false;
-    b.addEventListener("click", () => {
-      const activar = parado(b), antes = b.getBoundingClientRect().top;
-      raiz.mov = raiz.sec = activar ? "si" : "no";
-      try { localStorage.setItem("animaciones", raiz.mov); } catch {}
-      if (!activar) document.querySelectorAll(".is-repite").forEach((el) => { el.classList.remove("is-repite", "en-espera"); el.classList.add("ya-visto"); });
-      rotular();
-      // La página cambia de alto: el botón usado sigue en su sitio, y el de la secuencia lleva a su comienzo y la reproduce (inicio.js)
-      const seccion = b.closest(".js-estrella");
-      document.dispatchEvent(new CustomEvent("movimiento", { detail: { activar, reproducir: activar && Boolean(seccion) } }));
-      if (seccion) seccion.scrollIntoView({ behavior: "instant" });
-      else scrollBy({ top: b.getBoundingClientRect().top - antes, behavior: "instant" });
-      b.focus({ preventScroll: true });
-    });
-  });
-  // Si el sistema cambia con la página abierta, la secuencia lo sigue mientras no haya una elección guardada
-  matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", (e) => {
-    try { if (localStorage.getItem("animaciones")) return; } catch {}
-    raiz.sec = e.matches ? "no" : "si";
-    rotular();
-    document.dispatchEvent(new CustomEvent("movimiento", { detail: { activar: !e.matches } }));
-  });
-  rotular();
-})();
+// Las animaciones arrancan solas para todos. Solo un navegador sin IntersectionObserver ve todo completo y quieto.
+const quieto = () => !("IntersectionObserver" in window);
 
 // Dibuja un gráfico desde cero con las animaciones de .is-repite. También lo usan el mouse y los botones.
 const relojes = new WeakMap();
@@ -174,7 +145,7 @@ const dibujar = (el) => {
   document.querySelectorAll(".js-repite").forEach((el) => ojo.observe(el));
 })();
 
-// Los gráficos de servicios y el khipu se dibujan otra vez al pasar el mouse o tocarlos, también con las animaciones pausadas
+// Los gráficos de servicios y el khipu se dibujan otra vez al pasar el mouse o tocarlos
 document.querySelectorAll(".servicio.js-repite, .khipu__figura").forEach((el) => {
   const otra = () => { if (!el.classList.contains("is-repite")) dibujar(el); };
   el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") otra(); });
@@ -287,8 +258,8 @@ document.querySelectorAll(".js-sismos").forEach((seccion) => {
   ojo.observe(seccion);
 });
 
-// Videos de los casos: arrancan solos con la mitad a la vista y se pausan al salir, salvo con las
-// animaciones pausadas o con ahorro de datos. Si los pausa con su botón, no vuelven a arrancar solos.
+// Videos de los casos: arrancan solos con la mitad a la vista y se pausan al salir, salvo con
+// ahorro de datos. Si los pausa con su botón, no vuelven a arrancar solos.
 // Esperan a que la página termine de cargar: descifrar el video a la vez traba un celular lento. Con el botón arrancan al instante.
 (() => {
   const cargada = new Promise((sigue) => {
@@ -310,11 +281,6 @@ document.querySelectorAll(".js-sismos").forEach((seccion) => {
       manual = !video.paused;
       manual ? video.pause() : andar();
     });
-    document.addEventListener("movimiento", ({ detail: { activar } }) => {
-      manual = !activar || ahorro;
-      if (!activar) video.pause();
-      else if (visto && !manual) andar();
-    });
     rotular();
     if (!("IntersectionObserver" in window)) return;
     new IntersectionObserver((entradas) => {
@@ -325,7 +291,7 @@ document.querySelectorAll(".js-sismos").forEach((seccion) => {
   });
 })();
 
-// Modo cine: el tablero de Power BI ocupa toda la pantalla. Se agranda el marco de esta
+// Modo cine: el tablero de Power BI, o la simulación de muestra, ocupa toda la pantalla. Se agranda el marco de esta
 // página, no el de Power BI, para dejar fuera sus barras sin recargar el informe.
 document.querySelectorAll(".js-cine").forEach((marco) => {
   const abrir = marco.parentElement.querySelector(".js-cine-abrir");
@@ -351,11 +317,11 @@ document.querySelectorAll(".js-cine").forEach((marco) => {
     tablero.addEventListener("load", () => {
       clearTimeout(tarde);
       if (aviso) aviso.hidden = true;
-      // Power BI responde antes de dibujar: en ese tramo solo habría un cuadro en blanco.
-      setTimeout(listo, 6000);
+      // Power BI responde antes de dibujar: en ese tramo solo habría un cuadro en blanco. La simulación dibuja casi al instante.
+      setTimeout(listo, marco.classList.contains("es-demo") ? 600 : 6000);
     }, { once: true });
     marco.classList.add("is-cargando");
-    espera.textContent = "Cargando el tablero";
+    espera.textContent = espera.dataset.texto;
     espera.after(tablero);
     tapa.hidden = true;
   };

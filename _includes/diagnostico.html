@@ -1,6 +1,7 @@
 {%- comment -%}
-  Diagnóstico del inicio: cinco preguntas de un clic y un mini-tablero con las respuestas. Preguntas, puntos, niveles y consejos se editan
-  en _data/diagnostico.json. Nada sale del navegador hasta que la persona envía el WhatsApp o abre la agenda.
+  Diagnóstico del inicio: diez pasos y un mini-tablero con las respuestas. Preguntas, puntos, niveles y consejos se editan
+  en _data/diagnostico.json. Nada sale del navegador hasta que la persona envía el WhatsApp, que va siempre en español y con formato fijo
+  (inicio.js). Por eso la página en inglés lleva también los textos en español.
   Sin JavaScript queda el botón para agendar.
 {%- endcomment -%}
 {%- assign dx = site.data.diagnostico[idioma] -%}
@@ -13,14 +14,16 @@
     </div>
     <div class="diag__pregunta js-diag-pregunta">
       <div class="diag__avance">
-        <p class="js-diag-paso"></p>
+        <p class="js-diag-paso" id="diag-paso"></p>
         <div class="diag__barra" aria-hidden="true">{% for p in dx.preguntas %}<i></i>{% endfor %}</div>
       </div>
-      <div class="diag__elegido js-diag-elegido" role="status"></div>
-      <div class="js-diag-caja diag__caja"></div>
+      <form class="js-diag-caja diag__caja" aria-labelledby="diag-pregunta" novalidate></form>
       <button type="button" class="diag__atras js-diag-atras" hidden>{{ dx.atras }}</button>
     </div>
     <div class="diag__resultado js-diag-resultado" hidden></div>
   </div>
   <script type="application/json" class="js-diag-datos">{{ dx | jsonify }}</script>
+  {%- if idioma != "es" %}
+  <script type="application/json" class="js-diag-es">{{ site.data.diagnostico.es | jsonify }}</script>
+  {%- endif %}
 </section>

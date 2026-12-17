@@ -1,11 +1,35 @@
 {
   "es": {
     "titulo": "¿Cuántas horas se te van en reportes?",
-    "entrada": "Cinco preguntas de un clic. No te pido nombre ni correo.",
+    "entrada": "Diez pasos cortos, casi todos de un clic. Al final puedes dejar tu nombre, pero no hace falta.",
     "sin": "Agendar 30 minutos sin diagnóstico",
-    "paso": "Pregunta {n} de {total}",
+    "paso": "Paso {n} de {total}",
     "atras": "Atrás",
+    "seguir": "Continuar",
+    "terminar": "Ver mi resultado",
     "preguntas": [
+      { "id": "necesito", "corta": "Necesitas", "texto": "¿Qué necesitas?",
+        "opciones": [
+          { "texto": "Que se encarguen de todo (datos, tableros y plataforma)", "valor": "integral" },
+          { "texto": "Un tablero o proyecto puntual", "valor": "puntual", "formato": "proyecto" },
+          { "texto": "Mantener lo que ya tengo", "valor": "mantener", "formato": "soporte" },
+          { "texto": "Una aplicación a medida", "valor": "aplicacion" },
+          { "texto": "Todavía no lo sé", "valor": "no_se" }
+        ] },
+      { "id": "sector", "corta": "Sector", "texto": "¿En qué sector estás?",
+        "opciones": [
+          { "texto": "Distribución", "sector": "distribucion" }, { "texto": "Minería", "sector": "mineria" }, { "texto": "FMCG", "sector": "fmcg" }, { "texto": "Retail", "sector": "retail" },
+          { "texto": "Restaurante u hotel", "sector": "restaurante" }, { "texto": "Servicios", "sector": "servicios" }, { "texto": "Otro", "sector": "otro" }
+        ] },
+      { "id": "sedes", "corta": "Empresas o sedes", "texto": "¿Cuántas empresas o sedes reportan?",
+        "opciones": [ { "texto": "1" }, { "texto": "2–3" }, { "texto": "4–6" }, { "texto": "7 o más" } ] },
+      { "id": "fuentes", "tipo": "fuentes", "corta": "Fuentes", "texto": "¿Cuántas fuentes de datos usas?",
+        "opciones": [ { "texto": "1" }, { "texto": "2–3" }, { "texto": "4–6" }, { "texto": "7 o más" } ],
+        "cuales": "¿Cuáles? Marca todas las que uses",
+        "tipos": [
+          { "texto": "Excel o CSV" }, { "texto": "SQL Server" }, { "texto": "MySQL o PostgreSQL" }, { "texto": "SAP" }, { "texto": "Oracle" }, { "texto": "Otro ERP" }, { "texto": "API o sistema en la nube" }, { "texto": "No sé", "sola": true }
+        ],
+        "falta": "Elige cuántas fuentes son.", "falta2": "Marca al menos una fuente o «No sé»." },
       { "id": "horas", "corta": "Horas por semana", "texto": "¿Cuántas horas a la semana arma tu equipo los reportes, sumando a todos?",
         "opciones": [
           { "texto": "Menos de 3", "puntos": 3, "hasta": 3 },
@@ -13,8 +37,6 @@
           { "texto": "De 11 a 20", "puntos": 1, "desde": 11, "hasta": 20 },
           { "texto": "Más de 20", "puntos": 0, "desde": 20 }
         ] },
-      { "id": "fuentes", "corta": "Fuentes", "texto": "¿De cuántas fuentes salen los datos? Cuenta el ERP, SAP, Excel y otras.",
-        "opciones": [ { "texto": "Una" }, { "texto": "2 o 3" }, { "texto": "De 4 a 6" }, { "texto": "Más de 6" } ] },
       { "id": "actualizacion", "corta": "Actualización", "texto": "¿Cada cuánto se actualizan tus indicadores?",
         "opciones": [
           { "texto": "Cada mes o cuando alguien los pide", "puntos": 0 },
@@ -29,12 +51,24 @@
           { "texto": "Casi siempre", "puntos": 2 },
           { "texto": "Sí, salen de la misma fuente", "puntos": 3 }
         ] },
-      { "id": "sector", "corta": "Sector", "texto": "¿En qué sector estás y cuántas personas usan los reportes?",
-        "opciones": [
-          { "texto": "Minería", "sector": "mineria" }, { "texto": "FMCG", "sector": "fmcg" }, { "texto": "Retail", "sector": "retail" }, { "texto": "Distribución", "sector": "distribucion" }, { "texto": "Otro" }
+      { "id": "personas", "corta": "Personas que los usan", "texto": "¿Cuántas personas ven los reportes?",
+        "opciones": [ { "texto": "Hasta 10" }, { "texto": "De 11 a 50" }, { "texto": "Más de 50" } ] },
+      { "id": "operacion", "tipo": "operacion", "texto": "¿Atiendes pedidos por WhatsApp?",
+        "segun": [
+          { "id": "reparto", "corta": "Reparto", "texto": "¿Hacen reparto?", "sectores": ["distribucion", "fmcg"],
+            "opciones": [ { "texto": "Flota propia" }, { "texto": "Tercerizado" }, { "texto": "No hacemos reparto" } ], "falta": "Elige cómo hacen el reparto." },
+          { "id": "sunat", "corta": "Facturación SUNAT", "texto": "¿Facturan con SUNAT desde un sistema de caja?", "sectores": ["retail", "restaurante"],
+            "opciones": [ { "texto": "Sí" }, { "texto": "No" }, { "texto": "Lo hacemos a mano" } ], "falta": "Elige cómo facturan." }
         ],
-        "corta2": "Personas que los usan",
-        "opciones2": [ { "texto": "Hasta 10" }, { "texto": "De 11 a 50" }, { "texto": "Más de 50" } ] }
+        "corta": "Pedidos por WhatsApp", "casilla": "Vendemos o atendemos pedidos por WhatsApp", "si": "Sí", "no": "No" },
+      { "id": "datos", "tipo": "datos", "texto": "Si quieres, dime quién eres", "ayuda": "Todo es opcional. Puedes dejarlo vacío y ver tu resultado.",
+        "campos": [
+          { "id": "nombre", "texto": "Nombre", "autocompletar": "name" },
+          { "id": "empresa", "texto": "Empresa", "autocompletar": "organization" },
+          { "id": "cargo", "texto": "Cargo", "autocompletar": "organization-title" }
+        ],
+        "corta": "Plazo", "cuando": "¿Para cuándo lo necesitas?",
+        "opciones": [ { "texto": "Este mes" }, { "texto": "En 1 a 3 meses" }, { "texto": "Solo explorando" } ] }
     ],
     "resultado": {
       "titulo": "Tu diagnóstico",
@@ -48,17 +82,16 @@
       "nivel": "Nivel {n} de 4",
       "calculo": "Cómo se calcula",
       "calculo_texto": "Sumaste {p} de 9 puntos: hasta 3 por las horas, 3 por la actualización y 3 por usar los mismos números. Si cada área tiene los suyos, el nivel no pasa de 2. Es una escala mía, orientativa.",
+      "respuestas": "Tus respuestas",
       "primero": "Lo primero que haría yo",
+      "aplicacion_titulo": "Sobre tu aplicación",
+      "aplicacion": "Una aplicación se estima por módulos. Agenda 30 minutos y la dimensionamos juntos.",
       "agendar": "Ver horarios y agendar",
       "whatsapp": "Enviar mi diagnóstico por WhatsApp",
+      "privacidad": "Tus respuestas no se guardan en esta página. Solo me llegan si las envías por WhatsApp.",
       "agenda": "Agenda de 30 minutos con Kenneth Guerra",
       "hora": "Atiendo en horario de Lima, Perú (UTC−5).",
-      "nueva": "Abrir la agenda en otra pestaña",
-      "mensaje": "Hola, Kenneth. Hice el diagnóstico de tu página.",
-      "servicio": "Servicio",
-      "formato": "Formato",
-      "quitar": "Quitar",
-      "horasmes": "Horas al mes"
+      "nueva": "Abrir la agenda en otra pestaña"
     },
     "niveles": [
       { "hasta": 2, "nombre": "A mano", "que": "Cada reporte se arma desde cero.", "primero": "Elegiría el reporte que más horas consume y lo conectaría a su fuente." },
@@ -69,11 +102,35 @@
   },
   "en": {
     "titulo": "How many hours do your reports eat up?",
-    "entrada": "Five one-click questions. No name or email needed.",
+    "entrada": "Ten short steps, mostly one click each. You can leave your name at the end, but you don’t have to.",
     "sin": "Skip this and book 30 minutes",
-    "paso": "Question {n} of {total}",
+    "paso": "Step {n} of {total}",
     "atras": "Back",
+    "seguir": "Continue",
+    "terminar": "See my results",
     "preguntas": [
+      { "id": "necesito", "corta": "You need", "texto": "What do you need?",
+        "opciones": [
+          { "texto": "Someone to handle it all (data, dashboards and platform)", "valor": "integral" },
+          { "texto": "A single dashboard or project", "valor": "puntual", "formato": "proyecto" },
+          { "texto": "Upkeep for what I already have", "valor": "mantener", "formato": "soporte" },
+          { "texto": "A custom application", "valor": "aplicacion" },
+          { "texto": "I don’t know yet", "valor": "no_se" }
+        ] },
+      { "id": "sector", "corta": "Industry", "texto": "What’s your industry?",
+        "opciones": [
+          { "texto": "Distribution", "sector": "distribucion" }, { "texto": "Mining", "sector": "mineria" }, { "texto": "FMCG", "sector": "fmcg" }, { "texto": "Retail", "sector": "retail" },
+          { "texto": "Restaurant or hotel", "sector": "restaurante" }, { "texto": "Services", "sector": "servicios" }, { "texto": "Other", "sector": "otro" }
+        ] },
+      { "id": "sedes", "corta": "Companies or sites", "texto": "How many companies or sites report?",
+        "opciones": [ { "texto": "1" }, { "texto": "2–3" }, { "texto": "4–6" }, { "texto": "7 or more" } ] },
+      { "id": "fuentes", "tipo": "fuentes", "corta": "Sources", "texto": "How many data sources do you use?",
+        "opciones": [ { "texto": "1" }, { "texto": "2–3" }, { "texto": "4–6" }, { "texto": "7 or more" } ],
+        "cuales": "Which ones? Check all that apply",
+        "tipos": [
+          { "texto": "Excel or CSV" }, { "texto": "SQL Server" }, { "texto": "MySQL or PostgreSQL" }, { "texto": "SAP" }, { "texto": "Oracle" }, { "texto": "Another ERP" }, { "texto": "API or cloud system" }, { "texto": "Not sure", "sola": true }
+        ],
+        "falta": "Pick how many sources you use.", "falta2": "Check at least one source, or “Not sure”." },
       { "id": "horas", "corta": "Hours per week", "texto": "How many hours a week does your whole team spend building reports?",
         "opciones": [
           { "texto": "Under 3", "puntos": 3, "hasta": 3 },
@@ -81,8 +138,6 @@
           { "texto": "11 to 20", "puntos": 1, "desde": 11, "hasta": 20 },
           { "texto": "Over 20", "puntos": 0, "desde": 20 }
         ] },
-      { "id": "fuentes", "corta": "Sources", "texto": "How many sources does the data come from? Count your ERP, SAP, Excel and others.",
-        "opciones": [ { "texto": "One" }, { "texto": "2 or 3" }, { "texto": "4 to 6" }, { "texto": "Over 6" } ] },
       { "id": "actualizacion", "corta": "Updates", "texto": "How often are your metrics updated?",
         "opciones": [
           { "texto": "Monthly or on request", "puntos": 0 },
@@ -97,12 +152,24 @@
           { "texto": "Nearly always", "puntos": 2 },
           { "texto": "Yes, from a single source", "puntos": 3 }
         ] },
-      { "id": "sector", "corta": "Industry", "texto": "What’s your industry, and how many people use the reports?",
-        "opciones": [
-          { "texto": "Mining", "sector": "mineria" }, { "texto": "FMCG", "sector": "fmcg" }, { "texto": "Retail", "sector": "retail" }, { "texto": "Distribution", "sector": "distribucion" }, { "texto": "Other" }
+      { "id": "personas", "corta": "People using them", "texto": "How many people view the reports?",
+        "opciones": [ { "texto": "Up to 10" }, { "texto": "11 to 50" }, { "texto": "Over 50" } ] },
+      { "id": "operacion", "tipo": "operacion", "texto": "Do you take orders on WhatsApp?",
+        "segun": [
+          { "id": "reparto", "corta": "Deliveries", "texto": "Do you make deliveries?", "sectores": ["distribucion", "fmcg"],
+            "opciones": [ { "texto": "Own fleet" }, { "texto": "Outsourced" }, { "texto": "We don’t deliver" } ], "falta": "Pick how you deliver." },
+          { "id": "sunat", "corta": "SUNAT invoicing", "texto": "Do you issue SUNAT invoices (Peru) from a point-of-sale system?", "sectores": ["retail", "restaurante"],
+            "opciones": [ { "texto": "Yes" }, { "texto": "No" }, { "texto": "We do it by hand" } ], "falta": "Pick how you invoice." }
         ],
-        "corta2": "People using them",
-        "opciones2": [ { "texto": "Up to 10" }, { "texto": "11 to 50" }, { "texto": "Over 50" } ] }
+        "corta": "WhatsApp orders", "casilla": "We sell or take orders on WhatsApp", "si": "Yes", "no": "No" },
+      { "id": "datos", "tipo": "datos", "texto": "Tell me who you are, if you like", "ayuda": "It’s all optional. You can leave it blank and see your results.",
+        "campos": [
+          { "id": "nombre", "texto": "Name", "autocompletar": "name" },
+          { "id": "empresa", "texto": "Company", "autocompletar": "organization" },
+          { "id": "cargo", "texto": "Job title", "autocompletar": "organization-title" }
+        ],
+        "corta": "Timeline", "cuando": "When do you need it?",
+        "opciones": [ { "texto": "This month" }, { "texto": "In 1 to 3 months" }, { "texto": "Just exploring" } ] }
     ],
     "resultado": {
       "titulo": "Your results",
@@ -116,17 +183,16 @@
       "nivel": "Level {n} of 4",
       "calculo": "How it’s calculated",
       "calculo_texto": "You scored {p} out of 9: up to 3 for hours, 3 for updates and 3 for sharing the same numbers. If each team has its own numbers, the level is capped at 2. It’s my own scale, meant as a guide.",
+      "respuestas": "Your answers",
       "primero": "What I’d do first",
+      "aplicacion_titulo": "About your application",
+      "aplicacion": "An application is estimated by modules. Book 30 minutes and we’ll size it together.",
       "agendar": "See times and book",
       "whatsapp": "Send my results on WhatsApp",
+      "privacidad": "Your answers aren’t stored on this page. They only reach me if you send them on WhatsApp. The message is written in Spanish.",
       "agenda": "Book 30 minutes with Kenneth Guerra",
       "hora": "I work on Lima time, Peru (UTC−5).",
-      "nueva": "Open the calendar in a new tab",
-      "mensaje": "Hi Kenneth, I did the check-up on your website.",
-      "servicio": "Service",
-      "formato": "Work format",
-      "quitar": "Remove",
-      "horasmes": "Hours a month"
+      "nueva": "Open the calendar in a new tab"
     },
     "niveles": [
       { "hasta": 2, "nombre": "By hand", "que": "Every report is built from scratch.", "primero": "I’d pick the report that takes the most hours and connect it to its source." },

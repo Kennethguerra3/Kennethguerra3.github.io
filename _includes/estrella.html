@@ -1,7 +1,7 @@
 {%- comment -%}
   "Del desorden al tablero": las mismas doce ventas pasan de una hoja desordenada a un modelo y a un tablero. Los datos de ejemplo
   están en _data/hoja.json y suman 12 140. inicio.js coloca las piezas y las liga al scroll con animaciones del navegador, sin librerías.
-  Con las animaciones pausadas se ven cuatro cuadros fijos, uno debajo de otro. Sin JavaScript quedan los textos.
+  Se mueve siempre, al bajar la página. Sin JavaScript quedan los textos.
 {%- endcomment -%}
 {%- assign hoja = site.data.hoja[idioma] -%}
 <section class="estrella marca js-estrella" id="proceso" aria-labelledby="estrella-titulo">
@@ -24,7 +24,6 @@
           </div>
           <div class="estrella__mandos">
             <a href="#casos">{{ tx.estrella.saltar }}</a>
-            <button type="button" class="js-movimiento" data-pausar="{{ tx.pausar }}" data-activar="{{ tx.estrella.ver }}" hidden>{{ tx.pausar }}</button>
           </div>
         </div>
         <p class="solo-lector">{{ tx.estrella.descripcion }}</p>

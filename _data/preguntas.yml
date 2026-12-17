@@ -1,21 +1,28 @@
-# Preguntas frecuentes del inicio. Se publican todas, también en los datos para buscadores (FAQPage).
-# "validar" es lo que falta confirmar: sale marcado solo en local. Al confirmarlo, súmalo a la respuesta y borra esa línea.
-# Cada respuesta dice solo lo que ya es cierto, sin prometer lo pendiente.
-- pregunta: ¿Necesito licencias de Power BI?
-  respuesta: Para compartir tableros dentro de tu empresa, quien publica necesita Power BI Pro o Premium por usuario, y quien los ve, también. Si tu empresa tiene una capacidad de Fabric F64 o mayor, a quienes solo ven les basta la licencia gratuita. Lo revisamos en la primera llamada.
-  # Fuente: learn.microsoft.com/fabric/enterprise/licenses, revisada el 16/12/2026
-- pregunta: ¿Cómo cuidas mis datos? ¿Firmas un acuerdo de confidencialidad?
+# Preguntas frecuentes del inicio, hasta nueve. Las que se publican van también, iguales, en los datos para buscadores (FAQPage).
+#   validar  lo que falta confirmar: sale marcado solo en local. Al confirmarlo, borra esa línea.
+#   espera   true: la pregunta entera no se publica hasta confirmar lo de "validar". Al confirmarlo, borra las dos líneas.
+#   id       nombre para enlazar la respuesta desde otra.
+- pregunta: ¿Mi equipo necesita licencias de Power BI?
+  respuesta: Con StatDeck, tu equipo ve los reportes sin comprar una licencia por persona. Los reportes se publican en una capacidad que yo gestiono, y cada persona ve solo lo suyo según su rol, sede o vendedor.
+  validar: que los reportes se publican en una capacidad que gestionas y que nadie del equipo necesita licencia propia
+  espera: true
+- pregunta: ¿Tengo que instalar un gateway o un servidor?
+  respuesta: No. StatDeck conecta tu base de datos a Power BI en modo de solo lectura, sin el gateway de Microsoft.
+- pregunta: ¿Cómo cobras?
+  respuesta: "De tres formas, que se pueden combinar: implementación (pago único), servicio gestionado mensual y plataforma (plan mensual de StatDeck u otro producto). El precio exacto lo doy después de la llamada de 30 minutos."
+- pregunta: ¿Qué incluye el servicio integral?
+  id: servicio-integral
+  respuesta: Extracción de tus sistemas, modelo de datos, tableros y su mantenimiento, usuarios en StatDeck, clientes geolocalizados y, si haces reparto, el seguimiento de despachos.
+- pregunta: ¿Puedo contratar solo algo puntual?
+  respuesta: "Sí: un tablero, una conexión, geocodificar tu base de clientes o una revisión de lo que ya tienes."
+- pregunta: ¿Haces aplicaciones a medida?
+  respuesta: Sí. Primero vemos si alguno de mis productos ya lo resuelve (StatDeck, WaryPos, WabaOmni, Resumlo); si no, se estima por módulos.
+- pregunta: ¿Cómo cuidas mis datos? ¿Firmas NDA?
   respuesta: Antes de que compartas información acordamos por escrito qué datos se usan, dónde quedan y quién los ve. Si tu empresa tiene su propio acuerdo de confidencialidad, lo revisamos en la primera llamada.
   validar: que firmas acuerdos de confidencialidad y dónde guardas los datos
-- pregunta: ¿Cuánto tarda un tablero?
-  respuesta: Depende de cuántas fuentes haya que conectar y de qué tan ordenados estén los datos. Con eso claro, te doy una fecha de entrega antes de empezar.
+- pregunta: ¿Cuánto tarda?
+  respuesta: Depende de cuántas fuentes haya que conectar y de qué tan ordenados estén los datos. Con eso claro, te doy una fecha de entrega antes de empezar. Trabajo desde Lima y todo puede hacerse por videollamada.
   validar: plazo típico en semanas
-- pregunta: ¿Trabajas de forma remota?
-  respuesta: Sí. Estoy en Lima y las reuniones, los avances y la entrega pueden hacerse por videollamada. Si necesitas una visita a tu oficina, lo vemos en la primera llamada.
-  validar: si vas a oficinas en Lima y si viajas
-- pregunta: ¿Qué accesos necesitas para empezar?
-  respuesta: Acceso de lectura a los datos que usará el tablero y un espacio de trabajo de Power BI donde publicarlo. La lista exacta sale de la primera llamada.
-  validar: si aceptas empezar con una copia de los archivos
 - pregunta: ¿Qué pasa después de la entrega?
-  respuesta: El tablero queda con su actualización programada, así que los datos nuevos entran solos. Si más adelante necesitas cambios o vistas nuevas, está el soporte mensual.
+  respuesta: El tablero queda con su actualización programada, así que los datos nuevos entran solos. Si más adelante necesitas cambios o vistas nuevas, está el soporte mensual. Y si prefieres que me encargue de todo, mira qué incluye el <a href="#servicio-integral">servicio integral</a>.
   validar: si incluyes días de ajustes sin costo

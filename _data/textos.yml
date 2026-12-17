@@ -11,8 +11,6 @@ es:
   agendar_corto: Agendar
   arriba: Volver arriba
   accesos: Accesos rápidos
-  pausar: Pausar animaciones
-  activar: Activar animaciones
   enlaces: Todos mis enlaces
   whatsapp: Escríbeme por WhatsApp
   whatsapp_texto: Hola, Kenneth. Vi tu portafolio y quiero hacerte una consulta.
@@ -38,7 +36,6 @@ es:
   estrella:
     titulo: Del desorden al tablero
     saltar: Saltar a los casos
-    ver: Ver la animación
     pasos:
       - "Así suele llegar: tres versiones del mismo archivo y un total que no sale."
       - Cada dato encuentra su tabla. Zona, producto y fecha significan lo mismo para todos.
@@ -49,7 +46,7 @@ es:
     ejemplo: Datos de ejemplo
   casos:
     titulo: Casos que puedes abrir y usar
-    entrada: Son tableros de Power BI publicados. Entra, filtra y compruébalo.
+    entrada: Un tablero de Power BI con datos públicos y una simulación 3D con datos de muestra. Ábrelos y pruébalos aquí mismo.
     problema: Problema
     construi: Qué construí
     prueba: Comprobación
@@ -105,8 +102,6 @@ en:
   agendar_corto: Book
   arriba: Back to top
   accesos: Quick links
-  pausar: Pause animations
-  activar: Turn on animations
   enlaces: All my links
   whatsapp: Message me on WhatsApp
   whatsapp_texto: Hi Kenneth, I saw your portfolio and I have a question.
@@ -132,7 +127,6 @@ en:
   estrella:
     titulo: From spreadsheet chaos to dashboard
     saltar: Skip to the cases
-    ver: Play the animation
     pasos:
       - "How it usually arrives: three versions of the same file and a total that won’t add up."
       - Every value finds its table. Region, product and date mean the same thing to everyone.
@@ -143,7 +137,7 @@ en:
     ejemplo: Sample data
   casos:
     titulo: Case studies you can open and use
-    entrada: They’re live Power BI dashboards. Open them, filter them, see for yourself.
+    entrada: A Power BI dashboard built on public data and a 3D simulation with sample data. Open them and try them right here.
     problema: Problem
     construi: What I built
     prueba: How I checked it

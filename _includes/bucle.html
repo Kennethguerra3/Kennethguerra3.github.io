@@ -1,7 +1,7 @@
 {%- comment -%}
   Video corto de un caso, en bucle y sin sonido. Parámetro: caso.
   Arranca solo con la mitad a la vista y se pausa al salir (main.js). Sin "autoplay" en la etiqueta: ese atributo arranca antes
-  y no respeta a quien pide menos movimiento, que aquí ve la imagen fija y el botón.
+  de que la página termine de cargar.
 {%- endcomment -%}
 {%- assign c = include.caso -%}
 {%- assign ci = c.inicio[idioma] -%}
