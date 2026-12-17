@@ -27,8 +27,50 @@ embed: ""                     # enlace "Publicar en la web" de Power BI (https:/
 tapa: ""                      # opcional; captura del tablero que se ve antes de abrirlo, sin "-1366.webp" ni "-683.webp" (los dos anchos). Si falta, usa la portada
 proporcion: 1.7778            # ancho ÷ alto de la página del informe; 1.7778 es 16:9
 paginas: 1                    # páginas visibles del informe; con 2 o más aparece el botón "Cambiar de página"
+# carga_sola: true            # opcional; el tablero se carga al acercarse, sin pulsar "Abrir el tablero"
+tapa_alt: Qué se ve en la captura del tablero, para quien no la ve.
 leyenda: Qué se ve en el tablero o en el video.
 cita: Opcional. Una frase sobre lo más difícil o lo que más valoró el cliente.
+
+# Ficha. Lo que quede vacío no se muestra.
+tipo: Proyecto propio con datos públicos   # o "Proyecto para un cliente de <sector>"
+rol: Qué parte hiciste tú
+duracion:
+usuarios:
+
+# La página del caso sigue este orden. Escribe entre comillas lo que lleve dos puntos o, dentro de llaves { }, una coma.
+contexto:
+  - Cómo se trabajaba antes.
+problema_texto:
+  - Qué costaba, qué no se veía o qué se decidía a ciegas.
+solucion:
+  - Qué hiciste y qué puede hacer ahora quien lo usa.
+# Resultado: está arriba, en "impacto". Vacío, la sección no sale.
+bucle_transcripcion:          # qué pasa en el video corto
+  - texto: Qué se ve primero.
+video_transcripcion:          # obligatorio si hay "video"; "t" es el minuto
+  - { t: "0:00", texto: "Qué se ve al inicio." }
+# Opcional. Qué significa cada color. Íconos: bien, medio, alerta, critico, fuera, nada
+estados:
+  - nombre: Qué se mide
+    lista:
+      - { icono: bien, estado: "Al día", detalle: "Verde" }
+# Opcional. Lo mismo que muestra un gráfico o un 3D, en una tabla. Con cifras: true alinea los números a la derecha.
+tabla:
+  titulo: Nombre de la tabla
+  texto: De dónde sale.
+  columnas: [Años, Cantidad]
+  filas:
+    - ["2025", "0"]
+# Cómo comprobaste que está bien. Solo cifras reales.
+comprobacion:
+  texto:
+    - Contra qué lo comparaste.
+  datos:
+    - { cifra: "0", que: "qué cuenta esa cifra" }
+limites:
+  - Qué no hace o qué hay que saber antes de usarlo.
+
 # Opcional. Capturas de 1366 × 712 px en media/casos/<nombre>/, sin logos ni nombres del cliente.
 # La primera va a todo el ancho y las demás en pares.
 escenas:
@@ -38,18 +80,8 @@ escenas:
     alt: Qué se ve en la imagen, para quien no la ve.
     texto: Qué muestra y qué puede hacer quien la usa.
 pasos:
-  - titulo: Primer paso
-    texto: en qué consistió.
-  - titulo: Segundo paso
-    texto: en qué consistió.
+  - titulo: Primer paso.
+    texto: En qué consistió.
+  - titulo: Segundo paso.
+    texto: En qué consistió.
 ---
-
-Párrafo de contexto: qué pasaba antes y qué necesitaba el equipo.
-
-## Qué puede hacer quien lo usa
-
-Qué decisiones permite tomar el tablero.
-
-## Resultado
-
-Qué cambió después de usarlo.

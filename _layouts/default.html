@@ -20,5 +20,8 @@
 {%- if page.url == "/" or page.url == "/en/" %}
 <script src="{{ '/inicio.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 {%- endif %}
+{%- if page.url == "/khipu/" %}
+<script src="{{ '/khipu.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- endif %}
 </body>
 </html>

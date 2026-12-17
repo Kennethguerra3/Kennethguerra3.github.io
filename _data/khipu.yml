@@ -1,0 +1,35 @@
+# Página de Khipu (/khipu/). Los textos fijos están en khipu.html.
+
+# Por qué en español y desde cero: tres líneas (meta escrita en DISENO_INNOVACION.md y principios de VISION_KHIPU.md)
+porque:
+  - En español, porque ahí quiero que destaque. Busco la mejor calidad por cada MB de memoria.
+  - Desde cero, porque todo en él es propio. Los pesos, el tokenizador y el motor que lo corre.
+  - En un procesador común, para que usarlo no dependa de una tarjeta de video.
+
+# Bitácora: hitos con la fecha que consta en los archivos del proyecto (carpeta modelo_propio: automejora/BITACORA.jsonl,
+# salidas_97m_base/log_97m.txt y los commits del motor). "dia" es el número que se anuda.
+bitacora:
+  - { fecha: "2026-11-05", dia: 5, mes: noviembre, texto: Primer entrenamiento. }
+  - { fecha: "2026-11-09", dia: 9, mes: noviembre, texto: Termino la versión de 97 millones de parámetros. }
+  - { fecha: "2026-11-11", dia: 11, mes: noviembre, texto: Primera medición completa con pruebas fijas. }
+  - { fecha: "2026-11-17", dia: 17, mes: noviembre, texto: El motor en Rust da el mismo texto que el entrenamiento. }
+  - { fecha: "2026-11-24", dia: 24, mes: noviembre, texto: Termino la versión de 30 millones. }
+  - { fecha: "2026-12-03", dia: 3, mes: diciembre, texto: La de 30 millones pasa a ser la elegida. }
+  - { fecha: "2026-12-07", dia: 7, mes: diciembre, texto: "La comprimo a 4 bits, para que ocupe menos." }
+  - { fecha: "2026-12-16", dia: 16, mes: diciembre, texto: Queda definido el diseño de 320 millones. }
+
+# Lo que sigue no se muestra mientras esté vacío. Solo datos reales: los textos tal como los escribió el modelo.
+versiones: [30 M, 97 M]
+
+# Míralo escribir: tres ejemplos.
+#   - { pedido: "Lo que se le pidió", m30: "Respuesta de 30 M", m97: "Respuesta de 97 M" }
+ejemplos: []
+
+# Cómo lo mido: aciertos de cada versión, en el orden de "versiones", sobre el mismo total de preguntas.
+#   - { area: Matemática, total: 0, aciertos: [0, 0] }
+pruebas: []
+
+# Ficha técnica: un valor por versión.
+#   - { dato: Tokens de entrenamiento, valores: ["", ""] }
+#   Y también: Tokenizador, Contexto, Hardware, Tiempo de entrenamiento.
+ficha: []

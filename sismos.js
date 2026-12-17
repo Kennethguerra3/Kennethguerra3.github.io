@@ -304,6 +304,16 @@
       toque.x = e.clientX; toque.y = e.clientY;
       refrescar();
     });
+    // Con teclado: izquierda y derecha giran; arriba y abajo cambian la altura de la cámara
+    lienzo.addEventListener("keydown", (e) => {
+      const giro = { ArrowLeft: 0.12, ArrowRight: -0.12 }[e.key], alto = { ArrowUp: 0.08, ArrowDown: -0.08 }[e.key];
+      if (!giro && !alto) return;
+      e.preventDefault();
+      inercia = 0;
+      camara.giro += giro ?? 0;
+      camara.alto = Math.min(1.35, Math.max(0.12, camara.alto + (alto ?? 0)));
+      refrescar();
+    });
     const soltar = (e) => { if (toque && e.pointerId === toque.id) { toque = null; refrescar(); } };
     lienzo.addEventListener("pointerup", soltar);
     lienzo.addEventListener("pointercancel", soltar);

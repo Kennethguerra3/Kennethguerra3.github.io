@@ -21,13 +21,14 @@ Para ocultar un caso sin borrarlo, agrega `published: false` en su encabezado.
 - `_data/hoja.json`: los datos de ejemplo de "Del desorden al tablero", que suman 12 140.
 - `_data/diagnostico.json`: preguntas, puntos, niveles y "Lo primero que haría yo".
 - `inicio.js`: sectores, secuencia y diagnóstico. Solo se carga en el inicio.
-- `_casos/`: un archivo por caso.
-- `khipu.html`: la página del modelo Khipu, en `/khipu/`. El inicio solo muestra su tarjeta en Productos.
+- `_casos/`: un archivo por caso. `_layouts/caso.html` les da a todos la misma estructura: ficha, contexto, problema, solución, resultado, comprobación, cómo lo construí, límites y un cierre. Lo que esté vacío no se muestra.
+- `khipu.html`, `_data/khipu.yml` y `khipu.js`: la página del modelo Khipu, en `/khipu/`, con sus datos, la animación de los nudos y la lista de espera. "Míralo escribir", "Cómo lo mido" y "Ficha técnica" salen solas cuando `_data/khipu.yml` tiene `ejemplos`, `pruebas` y `ficha`. El inicio solo muestra su tarjeta en Productos.
 - `_data/productos.yml`, `_data/stack.yml`, `_data/testimonios.yml`, `_data/clientes.yml`, `_data/formatos.yml`, `_data/preguntas.yml` y `_data/trayectoria.yml`: productos, herramientas, citas, logos, plazo y precio de los formatos de trabajo, preguntas frecuentes y años de la línea de tiempo. Testimonios, logos y preguntas salen solo en español.
 - `_includes/asistente.html`: lanzador del asistente con IA, apagado (`asistente: false` en `_config.yml`). Lo que falta para encenderlo está en `docs/asistente.md`.
 - `_includes/datos-buscadores.html` y `llms.txt`: resumen del sitio para buscadores y asistentes de IA. Salen de los mismos datos que la página.
 - `_includes/flotantes.html`: el botón "volver arriba" y, en celular, la barra con "Agendar 30 minutos".
-- `docs/`: eventos que se miden, cómo activar Plausible, enlaces con UTM y especificación del asistente. No se publica.
+- `_includes/icono-estado.html` y `_includes/transcripcion.html`: el ícono que acompaña a cada color de estado y la descripción escrita de cada video.
+- `docs/`: eventos que se miden, cómo activar Plausible, enlaces con UTM y especificación del asistente y de la lista de espera de Khipu. No se publica.
 - `_layouts/` e `_includes/`: plantillas de las páginas y piezas reutilizables.
 - `404.html`: página de error.
 - `styles.css` y `main.js`: estilos, tema claro y oscuro, pausa de animaciones, videos, pantalla completa de los tableros y visor de imágenes.
@@ -47,7 +48,9 @@ Para ocultar un caso sin borrarlo, agrega `published: false` en su encabezado.
 Los huecos marcados entre corchetes se ven solo al trabajar en local y nunca se publican:
 
 - Comercios por departamento: prepara un CSV con las columnas `departamento,cantidad` y corre `python _herramientas/comercios_mapa.py comercios.csv`. Mientras falte, los puntos se reparten por igual en todo el país y la nota de cada departamento no muestra cantidad.
-- Impacto de cada caso: agrega `impacto` en su archivo de `_casos/`. Con él, la tarjeta dice "Resultado"; mientras falte, dice "Comprobación" y muestra `prueba`.
+- Khipu: ejemplos de cada versión, puntuaciones y ficha técnica en `_data/khipu.yml`, y la dirección de la lista de espera en `lista_espera_url` de `_config.yml` (`docs/lista-de-espera.md`).
+- Ficha de cada caso: `duracion` y `usuarios` en su archivo de `_casos/`.
+- Impacto de cada caso: agrega `impacto` en su archivo de `_casos/`. Con él, la tarjeta dice "Resultado" y la página del caso abre esa sección; mientras falte, la tarjeta dice "Comprobación" y muestra `prueba`.
 - Foto: guarda `img/kenneth.jpg` (vertical 4:5, 960 × 1200 px) y, para que cargue rápido, sus versiones `kenneth-960` y `kenneth-480` en `.avif` y `.webp`. Mientras falte, "Sobre mí" muestra solo el texto.
 - Testimonios: agrégalos en `_data/testimonios.yml`, con permiso de quien los dijo. Con la lista vacía, la sección no aparece.
 - Logos de clientes: agrégalos en `_data/clientes.yml`. Solo se publican los que llevan `permiso: true`.

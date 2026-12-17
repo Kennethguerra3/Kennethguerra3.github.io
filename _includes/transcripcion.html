@@ -1,0 +1,12 @@
+{%- comment -%} Transcripción breve de un video sin sonido. Parámetro: lineas, lista de { t, texto }; "t" es opcional. {%- endcomment -%}
+{%- if include.lineas %}
+<details class="transcripcion">
+  <summary>Qué se ve en el video</summary>
+  <p>El video no tiene sonido.</p>
+  <ol>
+    {%- for l in include.lineas %}
+    <li>{% if l.t %}<span>{{ l.t }}</span> {% endif %}{{ l.texto }}</li>
+    {%- endfor %}
+  </ol>
+</details>
+{%- endif -%}

@@ -83,7 +83,7 @@ es:
     whatsapp: Escribirme por WhatsApp
   quien:
     titulo: Vengo del negocio, no del código
-    formacion: Formación
+    linkedin: Trayectoria completa en LinkedIn
     retrato: Retrato de Kenneth Guerra, analista de BI en Lima
     lineas:
       - Empecé en 2010 como analista comercial en una distribuidora. Hoy hago tableros para operación y mantenimiento en minería.
@@ -91,7 +91,7 @@ es:
       - Entrego tableros que tu equipo entiende sin ayuda.
     cifra: comercios geocodificados
     linea: Línea de tiempo, de 2010 a 2026
-    hitos: [Analista comercial, WaryPos, StatDeck, Wharton y Python, Resumlo, Minería]
+    hitos: [Analista comercial, WaryPos, StatDeck, Proyectos en Python, Resumlo, Minería]
     ver: Ver herramientas
     ocultar: Ocultar herramientas
 en:
@@ -177,7 +177,7 @@ en:
     whatsapp: Message me on WhatsApp
   quien:
     titulo: I come from the business side, not from code
-    formacion: Education
+    linkedin: Full background on LinkedIn
     retrato: Portrait of Kenneth Guerra, BI analyst in Lima
     lineas:
       - I started in 2010 as a sales analyst at a distributor. Today I build dashboards for mining operations and maintenance.
@@ -185,6 +185,6 @@ en:
       - I deliver dashboards your team understands without help.
     cifra: retail outlets geocoded
     linea: Timeline, 2010 to 2026
-    hitos: [Sales analyst, WaryPos, StatDeck, Wharton and Python, Resumlo, Mining]
+    hitos: [Sales analyst, WaryPos, StatDeck, Python projects, Resumlo, Mining]
     ver: See my tools
     ocultar: Hide my tools

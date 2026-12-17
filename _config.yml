@@ -11,6 +11,8 @@ linkedin: https://www.linkedin.com/in/kennethguerras
 whatsapp: "51958304594"
 # Repositorio público de Khipu. Vacío, la página ofrece WhatsApp en lugar del enlace a GitHub
 khipu_repo:
+# Lista de espera de Khipu: dirección que recibe el formulario (docs/lista-de-espera.md). Vacía, el cierre ofrece WhatsApp
+lista_espera_url:
 # Asistente con IA (fase 2, ver docs/asistente.md). Con "true" y una dirección, reemplaza al botón de WhatsApp
 asistente: false
 asistente_url:

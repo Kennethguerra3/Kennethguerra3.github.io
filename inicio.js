@@ -420,6 +420,7 @@
     const alBajar = () => { if (!pedido && pintarViva) pedido = requestAnimationFrame(mover); };
 
     const montarViva = () => {
+      raiz.dataset.sec = "si"; // head.html la quita si este código tardó en llegar
       const ancho = cuerpo.clientWidth, alto = lienzo.clientHeight, clave = `${innerWidth}x${alto}`;
       if (clave === medida) return;
       medida = clave;
@@ -490,7 +491,32 @@
 
     const animada = () => raiz.dataset.sec !== "no";
     const montar = () => (animada() ? montarViva() : montarFija());
-    document.addEventListener("movimiento", () => { medida = ""; montar(); });
+    // "Ver la animación": la página avanza sola de un extremo a otro de la secuencia. Cualquier gesto de la persona la detiene
+    const DURA = 11000, GESTOS = ["wheel", "touchstart", "pointerdown", "keydown"];
+    let sola = 0;
+    const detener = () => {
+      cancelAnimationFrame(sola);
+      sola = 0;
+      GESTOS.forEach((g) => removeEventListener(g, detener));
+    };
+    const reproducir = () => {
+      detener();
+      let inicio;
+      const paso = (ahora) => {
+        inicio ??= ahora;
+        const u = Math.min(1, Math.max(0, (ahora - inicio - 400) / DURA)), arriba = pista.getBoundingClientRect().top + scrollY;
+        scrollTo({ top: arriba + u * (pista.offsetHeight - lienzo.offsetHeight), behavior: "instant" });
+        if (u < 1) sola = requestAnimationFrame(paso); else detener();
+      };
+      sola = requestAnimationFrame(paso);
+      GESTOS.forEach((g) => addEventListener(g, detener, { passive: true }));
+    };
+    document.addEventListener("movimiento", ({ detail }) => {
+      medida = "";
+      detener();
+      montar();
+      if (detail.reproducir) reproducir();
+    });
     addEventListener("scroll", alBajar, { passive: true });
     let espera;
     addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(montar, 120); });

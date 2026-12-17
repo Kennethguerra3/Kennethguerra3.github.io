@@ -5,90 +5,219 @@ description: Khipu es un modelo de lenguaje en español que Kenneth Guerra entre
 permalink: /khipu/
 ---
 {%- comment -%}
-  Khipu, el modelo de lenguaje propio (en desarrollo). Cada cuerda es un tamaño del modelo, en millones de parámetros y anudado en decimal.
-  Datos del proyecto (carpeta modelo_propio) al 10/12/2026: 29 807 520 parámetros (automejora/CAMPEON.json), 97 241 856 (salidas_97m_base/log_97m.txt)
-  y 320 000 000 previstos (PLAN_300M.md, sección 3). Motor: PLAN_MOTOR_RUST.md, cierre de la fase B. Primer entrenamiento: 5/11/2026.
-  Cuando el de 320 se entrene, quita la clase khipu__cuerda--prevista y cambia "Previsto".
+  Khipu, el modelo de lenguaje propio (en desarrollo). Los datos están en _data/khipu.yml.
+  Portada: cada cuerda es un tamaño del modelo, en millones de parámetros y anudado en decimal. 29 807 520 parámetros (automejora/CAMPEON.json),
+  97 241 856 (salidas_97m_base/log_97m.txt) y 320 000 000 previstos (PLAN_300M.md, sección 3). Cuando el de 320 se entrene, quita la clase
+  khipu__cuerda--prevista y cambia "Previsto". khipu.js ata los nudos uno a uno; sin JavaScript se ven todos.
+  Ejemplos, pruebas y ficha técnica salen solos cuando _data/khipu.yml tiene sus datos; mientras falten, no se muestran.
 {%- endcomment -%}
+{%- assign k = site.data.khipu -%}
+{%- if jekyll.environment == "development" %}{% assign previa = true %}{% else %}{% assign previa = false %}{% endif -%}
+<svg width="0" height="0" class="solo-lector" aria-hidden="true" focusable="false">
+  <defs><g id="nudo"><ellipse rx="10.5" ry="5.6"/><path d="M-4.600 -4.600q3.400 4 1.200 9M1.800 -5.300q3.400 4.600 1.200 10.300"/></g></defs>
+</svg>
+
 <section class="marca khipu-pagina" id="khipu" aria-labelledby="khipu-titulo">
   <div class="wrap khipu">
     <div class="khipu__texto">
       <p class="miga"><a href="{{ '/#productos' | relative_url }}">Productos</a></p>
-      <h1 id="khipu-titulo">Khipu, mi propio modelo de inteligencia artificial</h1>
-      <p class="entrada">Es un modelo de lenguaje en español que entreno desde cero, sin partir de otro. Está en desarrollo: todavía no es un producto.</p>
-      <ul class="khipu__puntos">
-        <li><h2>Aprende desde cero</h2><p>Ya entrené versiones de 30 y 97 millones de parámetros, los valores que el modelo ajusta al aprender. La siguiente está prevista en 320.</p></li>
-        <li><h2>Corre en un motor propio</h2><p>Está escrito en Rust, sin librerías externas. En las pruebas da el mismo texto que la versión con la que lo entreno.</p></li>
-        <li><h2>Crece solo si las pruebas mejoran</h2><p>Mido cada cambio en matemática, programación y DAX, el lenguaje de Power BI. Si empeora, lo descarto.</p></li>
-      </ul>
+      <h1 id="khipu-titulo">Khipu aprende español desde cero</h1>
+      <p class="entrada">Es mi propio modelo de inteligencia artificial: escribe en español y lo entreno sin partir de otro. Está en desarrollo, todavía no es un producto.</p>
+      <div class="acciones"><a class="btn" href="#contacto">Avísame cuando haya demo</a></div>
     </div>
-    <figure class="khipu__figura js-repite" data-dura="2600">
-      <svg class="khipu__dibujo" viewBox="0 0 340 408" role="img" aria-label="Khipu de tres cuerdas. La primera tiene 3 nudos en las decenas: 30 millones de parámetros, entrenado. La segunda, 9 en las decenas y 7 en las unidades: 97 millones, entrenado. La tercera, 3 en las centenas y 2 en las decenas: 320 millones, previsto.">
-        <path class="khipu__nivel" d="M76 80H336M76 168H336M76 270H336"/>
-        <g class="khipu__guia"><text x="0" y="85">Centenas</text><text x="0" y="173">Decenas</text><text x="0" y="275">Unidades</text></g>
+    <figure class="khipu__figura js-atar" data-espera="650" data-paso="125">
+      <svg class="khipu__dibujo" viewBox="0 0 420 464" role="img" aria-label="Khipu de tres cuerdas. La primera tiene 3 nudos en las decenas: 30 millones. La segunda, 9 en las decenas y 7 en las unidades: 97 millones. La tercera, dibujada solo con contorno, 3 en las centenas y 2 en las decenas: 320 millones.">
+        <path class="khipu__nivel" d="M0 138H412M0 290H412"/>
+        <g class="khipu__guia"><text x="0" y="117">Centenas</text><text x="0" y="233">Decenas</text><text x="0" y="367">Unidades</text></g>
         <g class="khipu__cuerda" style="--i:0">
-          <path class="khipu__hilo" d="M122 34C136 135.3 108 236.7 122 338"/><path class="khipu__torcido" d="M122 34C136 135.3 108 236.7 122 338"/><path class="khipu__fleco" d="M122 338l-5 11M122 338v12M122 338l5 11"/>
-          <g class="khipu__nudos">
-<ellipse cx="123.9" cy="157" rx="9" ry="4.6" transform="rotate(-14 123.9 157)"/>
-<ellipse cx="123.2" cy="168" rx="9" ry="4.6" transform="rotate(-14 123.2 168)"/>
-<ellipse cx="122.5" cy="179" rx="9" ry="4.6" transform="rotate(-14 122.5 179)"/>
-</g>
-          <path class="khipu__lazo" d="M115 30q7 12 14 0"/>
+          <path class="khipu__hilo" d="M150 40C166 175 134 311 150 446"/><path class="khipu__torcido" d="M150 40C166 175 134 311 150 446"/><path class="khipu__fleco" d="M150 446l-6 13M150 446v15M150 446l6 13"/>
+          <g transform="translate(151.6 215)"><use class="nudo" data-valor="10" href="#nudo"/></g>
+          <g transform="translate(150.9 228)"><use class="nudo" data-valor="10" href="#nudo"/></g>
+          <g transform="translate(150.1 241)"><use class="nudo" data-valor="10" href="#nudo"/></g>
+          <path class="khipu__lazo" d="M141 34q9 15 18 0"/>
         </g>
         <g class="khipu__cuerda" style="--i:1">
-          <path class="khipu__hilo" d="M208 34C193 135.3 223 236.7 208 338"/><path class="khipu__torcido" d="M208 34C193 135.3 223 236.7 208 338"/><path class="khipu__fleco" d="M208 338l-5 11M208 338v12M208 338l5 11"/>
-          <g class="khipu__nudos">
-<ellipse cx="204.2" cy="124" rx="9" ry="4.6" transform="rotate(-14 204.2 124)"/>
-<ellipse cx="204.7" cy="135" rx="9" ry="4.6" transform="rotate(-14 204.7 135)"/>
-<ellipse cx="205.2" cy="146" rx="9" ry="4.6" transform="rotate(-14 205.2 146)"/>
-<ellipse cx="205.9" cy="157" rx="9" ry="4.6" transform="rotate(-14 205.9 157)"/>
-<ellipse cx="206.7" cy="168" rx="9" ry="4.6" transform="rotate(-14 206.7 168)"/>
-<ellipse cx="207.5" cy="179" rx="9" ry="4.6" transform="rotate(-14 207.5 179)"/>
-<ellipse cx="208.3" cy="190" rx="9" ry="4.6" transform="rotate(-14 208.3 190)"/>
-<ellipse cx="209.1" cy="201" rx="9" ry="4.6" transform="rotate(-14 209.1 201)"/>
-<ellipse cx="209.9" cy="212" rx="9" ry="4.6" transform="rotate(-14 209.9 212)"/>
-<ellipse cx="211.9" cy="249" rx="8" ry="3.8" transform="rotate(-14 211.9 249)"/>
-<ellipse cx="212.1" cy="256" rx="8" ry="3.8" transform="rotate(-14 212.1 256)"/>
-<ellipse cx="212.2" cy="263" rx="8" ry="3.8" transform="rotate(-14 212.2 263)"/>
-<ellipse cx="212.3" cy="270" rx="8" ry="3.8" transform="rotate(-14 212.3 270)"/>
-<ellipse cx="212.3" cy="277" rx="8" ry="3.8" transform="rotate(-14 212.3 277)"/>
-<ellipse cx="212.2" cy="284" rx="8" ry="3.8" transform="rotate(-14 212.2 284)"/>
-<ellipse cx="212.1" cy="291" rx="8" ry="3.8" transform="rotate(-14 212.1 291)"/>
-</g>
-          <path class="khipu__lazo" d="M201 30q7 12 14 0"/>
+          <path class="khipu__hilo" d="M255 40C237 175 273 311 255 446"/><path class="khipu__torcido" d="M255 40C237 175 273 311 255 446"/><path class="khipu__fleco" d="M255 446l-6 13M255 446v15M255 446l6 13"/>
+          <g transform="translate(251.0 176)"><use class="nudo" data-valor="10" href="#nudo"/></g>
+          <g transform="translate(251.7 189)"><use class="nudo" data-valor="10" href="#nudo"/></g>
+          <g transform="translate(252.4 202)"><use class="nudo" data-valor="10" href="#nudo"/></g>
+          <g transform="translate(253.2 215)"><use class="nudo" data-valor="10" href="#nudo"/></g>
+          <g transform="translate(254.0 228)"><use class="nudo" data-valor="10" href="#nudo"/></g>
+          <g transform="translate(254.9 241)"><use class="nudo" data-valor="10" href="#nudo"/></g>
+          <g transform="translate(255.7 254)"><use class="nudo" data-valor="10" href="#nudo"/></g>
+          <g transform="translate(256.6 267)"><use class="nudo" data-valor="10" href="#nudo"/></g>
+          <g transform="translate(257.4 280)"><use class="nudo" data-valor="10" href="#nudo"/></g>
+          <g transform="translate(259.5 324.5)"><use class="nudo" data-valor="1" href="#nudo"/></g>
+          <g transform="translate(259.9 337)"><use class="nudo" data-valor="1" href="#nudo"/></g>
+          <g transform="translate(260.1 349.5)"><use class="nudo" data-valor="1" href="#nudo"/></g>
+          <g transform="translate(260.2 362)"><use class="nudo" data-valor="1" href="#nudo"/></g>
+          <g transform="translate(260.1 374.5)"><use class="nudo" data-valor="1" href="#nudo"/></g>
+          <g transform="translate(259.8 387)"><use class="nudo" data-valor="1" href="#nudo"/></g>
+          <g transform="translate(259.2 399.5)"><use class="nudo" data-valor="1" href="#nudo"/></g>
+          <path class="khipu__lazo" d="M246 34q9 15 18 0"/>
         </g>
         <g class="khipu__cuerda khipu__cuerda--prevista" style="--i:2">
-          <path class="khipu__hilo" d="M294 34C307 135.3 281 236.7 294 338"/><path class="khipu__torcido" d="M294 34C307 135.3 281 236.7 294 338"/><path class="khipu__fleco" d="M294 338l-5 11M294 338v12M294 338l5 11"/>
-          <g class="khipu__nudos">
-<ellipse cx="297" cy="68" rx="9" ry="5" transform="rotate(-14 297 68)"/>
-<ellipse cx="297.5" cy="80" rx="9" ry="5" transform="rotate(-14 297.5 80)"/>
-<ellipse cx="297.7" cy="92" rx="9" ry="5" transform="rotate(-14 297.7 92)"/>
-<ellipse cx="295.5" cy="162.5" rx="9" ry="4.6" transform="rotate(-14 295.5 162.5)"/>
-<ellipse cx="294.8" cy="173.5" rx="9" ry="4.6" transform="rotate(-14 294.8 173.5)"/>
-</g>
-          <path class="khipu__lazo" d="M287 30q7 12 14 0"/>
+          <path class="khipu__hilo" d="M360 40C375 175 345 311 360 446"/><path class="khipu__torcido" d="M360 40C375 175 345 311 360 446"/><path class="khipu__fleco" d="M360 446l-6 13M360 446v15M360 446l6 13"/>
+          <g transform="translate(363.9 97)"><use class="nudo" data-valor="100" href="#nudo"/></g>
+          <g transform="translate(364.2 112)"><use class="nudo" data-valor="100" href="#nudo"/></g>
+          <g transform="translate(364.3 127)"><use class="nudo" data-valor="100" href="#nudo"/></g>
+          <g transform="translate(361.2 221.5)"><use class="nudo" data-valor="10" href="#nudo"/></g>
+          <g transform="translate(360.5 234.5)"><use class="nudo" data-valor="10" href="#nudo"/></g>
+          <path class="khipu__lazo" d="M351 34q9 15 18 0"/>
         </g>
-        <path class="khipu__principal" d="M78 29C130 21 170 35 218 28S300 24 338 29"/>
-        <g class="khipu__valor"><text x="122" y="376">30 M</text><text x="208" y="376">97 M</text><text x="294" y="376">320 M</text></g>
-        <g class="khipu__estado"><text x="122" y="398">Entrenado</text><text x="208" y="398">Entrenado</text><text x="294" y="398">Previsto</text></g>
+        <path class="khipu__principal" d="M112 33C180 22 232 42 290 32S380 27 414 33"/>
       </svg>
-      <figcaption>El khipu es el registro inca de cuerdas y nudos. Aquí cada cuerda es un modelo, en millones de parámetros: cuenta los nudos de cada nivel. Sin nudos es cero.</figcaption>
+      <ol class="khipu__cuenta">
+        <li><strong><span class="js-cuenta">30</span> M</strong><span>Entrenado</span></li>
+        <li><strong><span class="js-cuenta">97</span> M</strong><span>Entrenado</span></li>
+        <li><strong><span class="js-cuenta">320</span> M</strong><span>Previsto</span></li>
+      </ol>
+      <figcaption>Un khipu guarda números en nudos, como lo hacían los incas. Cada cuerda es una versión del modelo, en millones de parámetros, los valores que ajusta al aprender.
+        <button class="btn btn--linea btn--chico js-atar-otra" type="button" hidden>Atar de nuevo</button>
+      </figcaption>
     </figure>
   </div>
 </section>
 
-<section class="seccion khipu-cierre" aria-labelledby="khipu-cierre-titulo">
+<section class="seccion" aria-labelledby="khipu-como">
   <div class="wrap">
-    <h2 id="khipu-cierre-titulo">¿Quieres ver cómo avanza?</h2>
-    {%- comment %} El enlace al repositorio sale cuando khipu_repo tiene una dirección en _config.yml, es decir, cuando sea público. {% endcomment %}
-    {%- if site.khipu_repo %}
-    <p class="entrada">El código y los avances están en GitHub.</p>
-    <div class="acciones"><a class="btn btn--linea" href="{{ site.khipu_repo }}" data-evento="khipu_github">Ver Khipu en GitHub</a></div>
-    {%- else %}
-    <p class="entrada">El código todavía no es público. Si te interesa el proyecto, escríbeme y te cuento en qué va.</p>
-    <div class="acciones"><a class="btn btn--linea" href="https://wa.me/{{ site.whatsapp }}?text={{ 'Hola, Kenneth. Vi la página de Khipu y quiero saber cómo avanza.' | url_encode }}" target="_blank" rel="noopener" data-evento="click_whatsapp" data-lugar="khipu">Preguntar por Khipu</a></div>
-    {%- endif %}
+    <h2 id="khipu-como">Crece solo si las pruebas mejoran</h2>
+    <ul class="khipu-puntos">
+      <li><h3>Mido cada cambio</h3><p>En matemática, programación y DAX, el lenguaje de Power BI. Si una versión sale peor que la anterior, la descarto.</p></li>
+      <li><h3>Corre en un motor propio</h3><p>Está escrito en Rust, sin librerías externas. En las pruebas da el mismo texto que la versión con la que lo entreno.</p></li>
+      <li><h3>Va por tamaños</h3><p>Ya entrené versiones de 30 y 97 millones de parámetros. La siguiente está prevista en 320.</p></li>
+    </ul>
   </div>
 </section>
 
-{% include contacto.html titulo="¿Y tus reportes?" texto="También hago tableros de Power BI. Cuéntame tu caso en 30 minutos; si no puedo ayudarte, te lo digo en la misma llamada." %}
+<section class="seccion seccion--2" aria-labelledby="khipu-porque">
+  <div class="wrap khipu-porque">
+    <h2 id="khipu-porque">Por qué en español y desde cero</h2>
+    <ul>
+      {%- for l in k.porque %}
+      <li>{{ l }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{%- if k.ejemplos.size > 0 or previa %}
+
+<section class="seccion" aria-labelledby="khipu-escribe">
+  <div class="wrap">
+    <h2 id="khipu-escribe">Míralo escribir</h2>
+    {%- if k.ejemplos.size > 0 %}
+    <p class="entrada">El mismo pedido a las dos versiones. Los textos salen tal como los escribió cada una, con sus errores.</p>
+    <ol class="escribe">
+      {%- for e in k.ejemplos %}
+      <li>
+        <h3><span class="solo-lector">Pedido: </span>{{ e.pedido }}</h3>
+        <div class="escribe__par">
+          <figure><figcaption>Khipu 30 M</figcaption><blockquote class="js-escribe">{{ e.m30 }}</blockquote></figure>
+          <figure><figcaption>Khipu 97 M</figcaption><blockquote class="js-escribe">{{ e.m97 }}</blockquote></figure>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+    {%- else %}
+    <p><mark class="pendiente">[VALIDAR: 3 pedidos con la respuesta real de 30 M y de 97 M, en _data/khipu.yml]</mark></p>
+    {%- endif %}
+  </div>
+</section>
+{%- endif %}
+
+{%- if k.pruebas.size > 0 or previa %}
+
+<section class="seccion seccion--2" aria-labelledby="khipu-mide">
+  <div class="wrap">
+    <h2 id="khipu-mide">Cómo lo mido</h2>
+    {%- if k.pruebas.size > 0 %}
+    <p class="entrada">Cada versión responde las mismas preguntas. Cuento solo las respuestas correctas.</p>
+    <div class="tabla-datos" role="region" aria-labelledby="khipu-mide" tabindex="0">
+      <table class="tabla--puntos">
+        <thead><tr><th scope="col">Prueba</th>{% for v in k.versiones %}<th scope="col">{{ v }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {%- for p in k.pruebas %}
+          <tr><th scope="row">{{ p.area }}</th>{% for a in p.aciertos %}{% assign parte = a | times: 100.0 | divided_by: p.total %}<td><span class="puntos" style="--p:{{ parte }}%" aria-hidden="true"></span>{{ a }} de {{ p.total }}</td>{% endfor %}</tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    {%- else %}
+    <p><mark class="pendiente">[VALIDAR: aciertos por versión en matemática, programación y DAX, en _data/khipu.yml]</mark></p>
+    {%- endif %}
+  </div>
+</section>
+{%- endif %}
+
+{%- if k.ficha.size > 0 or previa %}
+
+<section class="seccion" aria-labelledby="khipu-ficha">
+  <div class="wrap">
+    <h2 id="khipu-ficha">Ficha técnica</h2>
+    {%- if k.ficha.size > 0 %}
+    <div class="tabla-datos" role="region" aria-labelledby="khipu-ficha" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Dato</th>{% for v in k.versiones %}<th scope="col">{{ v }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {%- for f in k.ficha %}
+          <tr><th scope="row">{{ f.dato }}</th>{% for v in f.valores %}<td>{{ v }}</td>{% endfor %}</tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    {%- else %}
+    <p><mark class="pendiente">[VALIDAR: tokens de entrenamiento, tokenizador, contexto, hardware y tiempo, en _data/khipu.yml]</mark></p>
+    {%- endif %}
+  </div>
+</section>
+{%- endif %}
+
+<section class="seccion" aria-labelledby="khipu-bitacora">
+  <div class="wrap">
+    <h2 id="khipu-bitacora">Bitácora</h2>
+    <p class="entrada">Cada cuerda lleva anudado el día: arriba las decenas, abajo las unidades.</p>
+    <ol class="bitacora">
+      {%- for h in k.bitacora %}
+      {%- assign decenas = h.dia | divided_by: 10 %}{% assign unidades = h.dia | modulo: 10 %}
+      <li class="js-atar" data-espera="250" data-paso="90">
+        <svg viewBox="0 0 40 176" aria-hidden="true" focusable="false">
+          <g class="khipu__cuerda"><path class="khipu__hilo" d="M20 0V160"/><path class="khipu__torcido" d="M20 0V160"/><path class="khipu__fleco" d="M20 160l-5 11M20 160v13M20 160l5 11"/>
+          {%- if decenas > 0 %}{% for n in (1..decenas) %}<g transform="translate(20 {{ n | times: 13 | plus: 9 }})"><use class="nudo" data-valor="10" href="#nudo"/></g>{% endfor %}{% endif %}
+          {%- if unidades > 0 %}{% for n in (1..unidades) %}<g transform="translate(20 {{ n | times: 11 | plus: 47 }})"><use class="nudo" data-valor="1" href="#nudo"/></g>{% endfor %}{% endif %}</g>
+        </svg>
+        <div><h3><time datetime="{{ h.fecha }}"><span class="js-cuenta">{{ h.dia }}</span> de {{ h.mes }}</time></h3><p>{{ h.texto }}</p></div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="cierre marca seccion khipu-cierre" id="contacto" aria-labelledby="contacto-titulo">
+  <div class="wrap">
+    <h2 id="contacto-titulo">Avísame cuando haya demo</h2>
+    {%- comment %} El formulario sale cuando lista_espera_url tiene una dirección en _config.yml (docs/lista-de-espera.md). Mientras tanto, WhatsApp. {% endcomment %}
+    {%- if site.lista_espera_url %}
+    <p class="entrada">Deja tu correo y te escribo una sola vez, el día que puedas probarlo.</p>
+    <form class="espera js-espera-demo" action="{{ site.lista_espera_url }}" method="post" aria-labelledby="contacto-titulo" data-enviando="Enviando" data-listo="Listo. Te escribo cuando puedas probar la demo." data-falla="No se pudo guardar tu correo. Revisa tu conexión y vuelve a intentarlo.">
+      <div class="espera__campo">
+        <label for="correo">Tu correo</label>
+        <input id="correo" name="correo" type="email" required maxlength="254" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-invalid="false" data-error="correo-error">
+        <p class="espera__error" id="correo-error"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 22 20H2zM12 10v4M12 17h0"/></svg>Escribe un correo completo, por ejemplo nombre@empresa.com.</p>
+      </div>
+      <input type="hidden" name="origen" value="khipu">
+      <p hidden><input name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true"></p>
+      <button class="btn" type="submit">Avísame</button>
+      <p class="espera__nota">Solo lo uso para avisarte de la demo. Si luego prefieres que lo borre, me lo pides.</p>
+      <p class="espera__estado js-estado" role="status"></p>
+    </form>
+    {%- else %}
+    <p class="entrada">Escríbeme por WhatsApp y te aviso el día que puedas probarlo.</p>
+    <div class="acciones"><a class="btn" href="https://wa.me/{{ site.whatsapp }}?text={{ 'Hola, Kenneth. Avísame cuando haya una demo de Khipu.' | url_encode }}" target="_blank" rel="noopener" data-evento="click_whatsapp" data-lugar="khipu">Avisarme por WhatsApp</a></div>
+    {%- if previa %}
+    <p><mark class="pendiente">[FALTA lista_espera_url: con ella, aquí va el formulario del correo]</mark></p>
+    {%- endif %}
+    {%- endif %}
+    <p class="khipu-cierre__otra">{% if site.khipu_repo %}<a href="{{ site.khipu_repo }}" data-evento="khipu_github">Ver el código en GitHub</a>{% endif %}<a href="{{ '/#servicios' | relative_url }}">¿Buscas tableros de Power BI? Mira mis servicios</a></p>
+  </div>
+</section>

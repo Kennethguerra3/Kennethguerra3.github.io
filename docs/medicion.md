@@ -32,7 +32,9 @@ Los detalles de cada evento (por ejemplo, qué botón se usó) son propiedades p
 | `diag_complete` | Al ver el resultado | Ninguno |
 | `diag_book` | La primera vez que se abre la agenda desde el resultado | Ninguno |
 | `diag_whatsapp` | Al pulsar "Enviar mi diagnóstico por WhatsApp" | Ninguno |
-| `abrir_caso` | Al pulsar "Ver el caso" | `caso`: título del caso |
+| `lista_espera` | Al guardarse un correo en la lista de espera de Khipu. El correo no se envía a Plausible | `origen`: `khipu` |
+| `khipu_github` | Al pulsar "Ver el código en GitHub" en la página de Khipu | Ninguno |
+| `abrir_caso` | Al pulsar "Ver el caso", "Caso anterior" o "Siguiente caso" | `caso`: título del caso |
 | `play_mapa` | Al pulsar Reproducir o Repetir en un mapa | `mapa`: `sismos` o `comercios` |
 
 Para leer bien los datos:

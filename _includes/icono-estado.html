@@ -1,0 +1,11 @@
+{%- comment -%} Ícono de un estado: cada uno tiene su propia forma, para no depender del color. Parámetro: tipo (bien, medio, alerta, critico, fuera o nada). {%- endcomment -%}
+<svg class="estado estado--{{ include.tipo }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  {%- case include.tipo %}
+  {%- when "bien" %}<circle cx="12" cy="12" r="9"/><path d="M8 12.500 11 15.500 16 9.500"/>
+  {%- when "medio" %}<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+  {%- when "alerta" %}<path d="M12 3.500 21.500 20h-19zM12 10v4.500M12 17.300h0"/>
+  {%- when "critico" %}<path d="M8.300 3h7.400L21 8.300v7.400L15.700 21H8.300L3 15.700V8.300zM9 9l6 6M15 9l-6 6"/>
+  {%- when "fuera" %}<circle cx="12" cy="12" r="9"/><path d="M5.700 18.300 18.300 5.700"/>
+  {%- else %}<circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M8.500 12h7"/>
+  {%- endcase %}
+</svg>

@@ -88,11 +88,11 @@ document.addEventListener("click", (e) => {
   document.querySelectorAll("main > section").forEach((s) => ojo.observe(s));
 })();
 
-// Botones fijos: "Agendar" sale al pasar la portada y se va al llegar al cierre, que ya tiene el suyo;
+// Botones fijos: "Agendar" sale al pasar la portada y se va al llegar al cierre, que ya tiene el suyo. En Khipu no sale;
 // "Volver arriba" sale desde la mitad del recorrido.
 (() => {
   const barra = document.querySelector(".js-barra"), arriba = document.querySelector(".js-arriba"), mitad = document.querySelector(".js-mitad");
-  const portada = document.querySelector(".portada, .ficha > header, .khipu"), cierre = document.querySelector("#contacto");
+  const portada = document.querySelector(".portada, .ficha"), cierre = document.querySelector("#contacto");
   if (!("IntersectionObserver" in window) || !barra) return;
   let paso = false, fin = false, enEstrella = false;
   const ver = () => { barra.classList.toggle("se-ve", paso && !fin && !enEstrella); arriba.classList.toggle("en-cierre", fin); };
@@ -125,9 +125,9 @@ const quieto = () => document.documentElement.dataset.mov === "no" || !("Interse
       try { localStorage.setItem("animaciones", raiz.mov); } catch {}
       if (!activar) document.querySelectorAll(".is-repite").forEach((el) => { el.classList.remove("is-repite", "en-espera"); el.classList.add("ya-visto"); });
       rotular();
-      document.dispatchEvent(new CustomEvent("movimiento", { detail: { activar } }));
-      // La página cambia de alto: el botón usado sigue en su sitio, y el de la secuencia lleva a su comienzo
+      // La página cambia de alto: el botón usado sigue en su sitio, y el de la secuencia lleva a su comienzo y la reproduce (inicio.js)
       const seccion = b.closest(".js-estrella");
+      document.dispatchEvent(new CustomEvent("movimiento", { detail: { activar, reproducir: activar && Boolean(seccion) } }));
       if (seccion) seccion.scrollIntoView({ behavior: "instant" });
       else scrollBy({ top: b.getBoundingClientRect().top - antes, behavior: "instant" });
       b.focus({ preventScroll: true });
@@ -289,7 +289,12 @@ document.querySelectorAll(".js-sismos").forEach((seccion) => {
 
 // Videos de los casos: arrancan solos con la mitad a la vista y se pausan al salir, salvo con las
 // animaciones pausadas o con ahorro de datos. Si los pausa con su botón, no vuelven a arrancar solos.
+// Esperan a que la página termine de cargar: descifrar el video a la vez traba un celular lento. Con el botón arrancan al instante.
 (() => {
+  const cargada = new Promise((sigue) => {
+    const luego = () => setTimeout(sigue, 1200);
+    if (document.readyState === "complete") luego(); else addEventListener("load", luego, { once: true });
+  });
   const ahorro = Boolean(navigator.connection?.saveData);
   document.querySelectorAll(".js-video").forEach((video) => {
     const boton = video.parentElement.querySelector(".js-video-toggle");
@@ -314,8 +319,8 @@ document.querySelectorAll(".js-sismos").forEach((seccion) => {
     if (!("IntersectionObserver" in window)) return;
     new IntersectionObserver((entradas) => {
       visto = entradas.at(-1).intersectionRatio >= 0.5;
-      if (visto && !manual) andar();
-      else if (!visto && !video.paused) video.pause();
+      if (visto) cargada.then(() => { if (visto && !manual) andar(); });
+      else if (!video.paused) video.pause();
     }, { threshold: [0, 0.5] }).observe(video);
   });
 })();
@@ -354,10 +359,26 @@ document.querySelectorAll(".js-cine").forEach((marco) => {
     espera.after(tablero);
     tapa.hidden = true;
   };
+
+  // carga_sola: el tablero llega al acercarse. Mientras nadie lo toca, un velo deja que la rueda del mouse siga bajando la página
+  const velo = marco.querySelector(".js-cine-velo");
+  const usar = () => { if (velo) velo.hidden = true; };
+  if (velo && "IntersectionObserver" in window) {
+    velo.addEventListener("click", () => { usar(); tablero.focus({ preventScroll: true }); });
+    const ojo = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      ojo.disconnect();
+      if (tablero) return;
+      cargar();
+      velo.hidden = false;
+    }, { rootMargin: "400px 0px" });
+    ojo.observe(marco);
+  }
   tapa.addEventListener("click", (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     cargar();
+    usar();
     tablero.focus({ preventScroll: true });
   });
 
@@ -379,6 +400,7 @@ document.querySelectorAll(".js-cine").forEach((marco) => {
   abrir.addEventListener("click", async () => {
     altura = window.scrollY;
     cargar();
+    usar();
     try {
       await marco.requestFullscreen();
     } catch {
@@ -398,6 +420,7 @@ document.querySelectorAll(".js-cine").forEach((marco) => {
     b.hidden = false;
     b.addEventListener("click", () => {
       cargar();
+      usar();
       verBarra(!marco.classList.contains("con-barra"));
       // Fuera de la pantalla completa la barra sale debajo del tablero: se trae a la vista.
       if (marco.matches(".con-barra:not(.is-cine)") && marco.getBoundingClientRect().bottom > innerHeight) marco.scrollIntoView({ block: "end" });

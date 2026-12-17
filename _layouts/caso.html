@@ -1,110 +1,106 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  Estructura común de un caso: ficha, contexto, problema, solución, resultado, comprobación, cómo lo construí y límites.
+  Todo sale de la cabecera del archivo en _casos/ (ver PLANTILLA-CASO.md). Lo que está vacío no se muestra; en la vista previa
+  ("development") sale su marcador.
+{%- endcomment -%}
 {%- assign casos = site.casos | sort: "orden" -%}
-<article>
-  <div class="ficha">
-    <header class="wrap">
+{%- if jekyll.environment == "development" %}{% assign previa = true %}{% else %}{% assign previa = false %}{% endif -%}
+<article class="estudio">
+  <header class="ficha marca">
+    <div class="wrap">
       <p class="miga"><a href="{{ '/#casos' | relative_url }}">Todos los casos</a></p>
-      <div class="ficha__intro">
-        <h1>{{ page.title }}</h1>
-        <p class="entrada">{{ page.resumen }}</p>
+      <div class="ficha__intro{% if page.bucle %} ficha__intro--video{% endif %}">
+        <div class="ficha__titulo">
+          <h1>{{ page.title }}</h1>
+          <p class="entrada">{{ page.resumen }}</p>
+        </div>
+        {%- if page.bucle %}
+        <figure class="ficha__video">
+          {% include bucle.html caso=page %}
+          {% include transcripcion.html lineas=page.bucle_transcripcion %}
+        </figure>
+        {%- endif %}
       </div>
       <dl class="ficha__meta">
-        <div><dt>Sector</dt><dd>{{ page.sector }}</dd></div>
+        <div><dt>Tipo de proyecto</dt><dd>{{ page.tipo }}</dd></div>
+        <div><dt>Mi rol</dt><dd>{{ page.rol }}</dd></div>
+        {%- if page.duracion or previa %}
+        <div><dt>Duración</dt><dd>{% if page.duracion %}{{ page.duracion }}{% else %}<mark class="pendiente">[VALIDAR]</mark>{% endif %}</dd></div>
+        {%- endif %}
+        {%- if page.usuarios or previa %}
+        <div><dt>Usuarios</dt><dd>{% if page.usuarios %}{{ page.usuarios }}{% else %}<mark class="pendiente">[VALIDAR]</mark>{% endif %}</dd></div>
+        {%- endif %}
         <div><dt>Herramientas</dt><dd>{{ page.herramientas | join: ", " }}</dd></div>
-        <div><dt>Formato</dt><dd>{% if page.embed.size > 0 %}Tablero interactivo{% else %}Video del tablero{% endif %}</dd></div>
       </dl>
-    </header>
-
-    <figure class="screen wrap{% if page.embed.size > 0 %} screen--tablero{% endif %}" style="--proporcion: {{ page.proporcion | default: 1.7778 }}">
-      {% include media.html caso=page interactivo=true %}
-      {%- if page.leyenda %}<figcaption>{{ page.leyenda }}{% if page.embed.size > 0 %} Ábrelo para filtrarlo y navegarlo aquí mismo.{% endif %}</figcaption>{% endif %}
-    </figure>
-  </div>
+    </div>
+  </header>
 
   <div class="seccion">
-    <div class="wrap relato">
-      <div class="prose">
-        {{ content }}
-      </div>
-      {%- if page.pasos %}
-      <section class="pasos" aria-labelledby="pasos-titulo">
-        <h2 id="pasos-titulo">Cómo lo construí</h2>
-        <ol>
-          {%- for paso in page.pasos %}
-          <li><strong>{{ paso.titulo }}</strong> {{ paso.texto }}</li>
-          {%- endfor %}
-        </ol>
+    <div class="wrap antes">
+      <section aria-labelledby="contexto">
+        <h2 id="contexto">Contexto</h2>
+        {%- for p in page.contexto %}
+        <p>{{ p }}</p>
+        {%- endfor %}
       </section>
-      {%- endif %}
+      <section aria-labelledby="problema">
+        <h2 id="problema">Problema</h2>
+        {%- for p in page.problema_texto %}
+        <p>{{ p }}</p>
+        {%- endfor %}
+      </section>
     </div>
   </div>
 
-  {%- if page.cita %}
-  <div class="seccion seccion--2">
-    <p class="wrap"><span class="cita">{{ page.cita }}</span></p>
-  </div>
-  {%- endif %}
+  <section class="seccion seccion--2 solucion" aria-labelledby="solucion">
+    <div class="wrap solucion__texto">
+      <h2 id="solucion">Solución</h2>
+      <div class="prosa">
+        {%- for p in page.solucion %}
+        <p>{{ p }}</p>
+        {%- endfor %}
+      </div>
+    </div>
+    <figure class="screen wrap{% if page.embed.size > 0 %} screen--tablero{% endif %}" id="tablero" style="--proporcion: {{ page.proporcion | default: 1.7778 }}">
+      {% include media.html caso=page interactivo=true %}
+      {%- if page.leyenda %}<figcaption>{{ page.leyenda }}{% if page.embed.size > 0 %} {% if page.carga_sola %}Puedes filtrarlo y recorrerlo aquí mismo.{% else %}Ábrelo para filtrarlo y navegarlo aquí mismo.{% endif %}{% endif %}</figcaption>{% endif %}
+    </figure>
 
-  {%- if page.embed.size > 0 and page.video %}
-  <section class="seccion grabacion" aria-labelledby="video-titulo">
-    <div class="wrap">
-      <h2 id="video-titulo">Recorrido en video</h2>
+    {%- if page.embed.size > 0 and page.video %}
+    <div class="wrap bloque">
+      <h3 id="video-titulo">Recorrido en video</h3>
       <figure class="screen">
         {% include media.html caso=page interactivo=false %}
         <figcaption>La simulación grabada en Power BI Desktop.</figcaption>
       </figure>
+      {% include transcripcion.html lineas=page.video_transcripcion %}
     </div>
-  </section>
-  {%- endif %}
+    {%- endif %}
 
-  {%- if page.mapa_sismos %}
-  <section class="seccion" aria-labelledby="mapa-titulo">
-    <div class="wrap mapa-caso">
-      <div class="mapa-caso__texto">
-        <h2 id="mapa-titulo">Los sismos del Perú, año por año</h2>
-        <p class="entrada">El mapa avanza solo de 1960 a 2026. Después puedes mover el año, filtrar por magnitud y ver el detalle de cada zona.</p>
-        <figure>
-          {% include bucle.html caso=page %}
-          <figcaption>La misma historia en 3D, grabada en el tablero de Power BI.</figcaption>
-        </figure>
-      </div>
-      {% include panel-sismos.html %}
-    </div>
-  </section>
-  {%- endif %}
-
-  {%- if page.escena3d %}
-  {%- comment %} El mapa 3D (sismos.js) se descarga recién al acercarse a esta sección; antes solo está la imagen fija. {% endcomment %}
-  <section class="sismos marca js-sismos" aria-labelledby="sismos-titulo" data-sismos="{{ '/media/inicio/sismos.bin' | relative_url }}" data-codigo="{{ '/sismos.js' | relative_url }}?v={{ site.time | date: '%s' }}">
-    <div class="wrap sismos__cuerpo">
-      <div class="sismos__texto">
-        <h2 id="sismos-titulo">Prueba los datos en 3D</h2>
-        <p class="entrada">Cada punto es un sismo del catálogo del tablero, bajo el lugar y a la profundidad donde ocurrió. Arrastra el mapa para girarlo.</p>
-        <p class="clave"><span class="clave__hondo">De la superficie a más de 600 km de profundidad</span> <span class="clave__grande">Magnitud 7 o más</span></p>
-      </div>
-      <div class="sismos__escena">
-        <img class="sismos__fija" src="{{ '/media/inicio/sismos.jpg' | relative_url }}" alt="" width="1200" height="800" loading="lazy" decoding="async">
-        <canvas role="img" aria-label="Mapa 3D del Perú con los sismos registrados desde 1960, cada uno a la profundidad donde ocurrió"></canvas>
-      </div>
-      <div class="tiempo">
-        <p class="tiempo__dato"><strong class="js-sismos-rotulo">1960 a 2026</strong> <span class="js-sismos-texto">25 949 sismos registrados.</span></p>
-        <button class="btn btn--linea btn--chico js-sismos-play" type="button">Reproducir</button>
-        <div class="tiempo__pista">
-          <div class="tiempo__barras js-sismos-barras" aria-hidden="true"></div>
-          <input class="js-sismos-anio" type="range" min="1960" max="2026" value="2026" step="1" aria-label="Año de los sismos">
+    {%- if page.estados %}
+    <div class="wrap bloque">
+      <h3>Qué significa cada color</h3>
+      <div class="estados">
+        {%- for g in page.estados %}
+        <div>
+          <h4>{{ g.nombre }}</h4>
+          <ul>
+            {%- for e in g.lista %}
+            <li>{% include icono-estado.html tipo=e.icono %}<span><strong>{{ e.estado }}</strong>{{ e.detalle }}</span></li>
+            {%- endfor %}
+          </ul>
         </div>
-        <p class="tiempo__nota">Cada barra es un año. Antes de 2020 casi solo figuran los de magnitud 4,5 o más.</p>
+        {%- endfor %}
       </div>
     </div>
-  </section>
-  {%- endif %}
+    {%- endif %}
 
-  {%- if page.escenas %}
-  <section class="seccion" aria-labelledby="escenas">
-    <div class="wrap">
-      <h2 id="escenas">El tablero por dentro</h2>
+    {%- if page.escenas %}
+    <div class="wrap bloque">
+      <h3 id="escenas">El tablero por dentro</h3>
       <div class="escenas">
         {%- for e in page.escenas %}
         <figure class="escena">
@@ -121,24 +117,130 @@ layout: default
         <button class="cine__btn js-visor-despues" type="button">Siguiente</button>
         <button class="cine__btn js-visor-cerrar" type="button">Cerrar</button>
       </div>
-      <img class="visor__img" alt="">
+      <img class="visor__img" alt="Captura ampliada">
     </dialog>
+    {%- endif %}
+
+    {%- if page.tabla or page.mapa_sismos %}
+    <div class="wrap bloque{% if page.mapa_sismos %} mapa-caso{% endif %}">
+      {%- if page.mapa_sismos %}{% include panel-sismos.html %}{% endif %}
+      {%- if page.tabla %}
+      <div class="mapa-caso__texto">
+        <h3 id="tabla-titulo">{{ page.tabla.titulo }}</h3>
+        <p>{{ page.tabla.texto }}</p>
+        <div class="tabla-datos" role="region" aria-labelledby="tabla-titulo" tabindex="0">
+          <table{% if page.tabla.cifras %} class="tabla--cifras"{% endif %}>
+            <thead><tr>{% for c in page.tabla.columnas %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+            <tbody>
+              {%- for f in page.tabla.filas %}
+              <tr>{% for c in f %}{% if forloop.first %}<th scope="row">{{ c }}</th>{% else %}<td>{{ c }}</td>{% endif %}{% endfor %}</tr>
+              {%- endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {%- endif %}
+    </div>
+    {%- endif %}
+  </section>
+
+  {%- if page.escena3d %}
+  {%- comment %} El mapa 3D (sismos.js) se descarga recién al acercarse a esta sección; antes solo está la imagen fija. {% endcomment %}
+  <section class="sismos marca js-sismos" aria-labelledby="sismos-titulo" data-sismos="{{ '/media/inicio/sismos.bin' | relative_url }}" data-codigo="{{ '/sismos.js' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <div class="wrap sismos__cuerpo">
+      <div class="sismos__texto">
+        <h3 id="sismos-titulo">Prueba los datos en 3D</h3>
+        <p class="entrada">Cada punto es un sismo del catálogo del tablero, bajo el lugar y a la profundidad donde ocurrió. Arrastra el mapa para girarlo o usa las flechas del teclado. Los mismos datos están en la <a href="#tabla-titulo">tabla por década</a>.</p>
+        <p class="clave"><span class="clave__hondo">De la superficie a más de 600 km de profundidad</span> <span class="clave__grande">Magnitud 7 o más</span></p>
+      </div>
+      <div class="sismos__escena">
+        <img class="sismos__fija" src="{{ '/media/inicio/sismos.jpg' | relative_url }}" alt="Mapa 3D del Perú con los sismos desde 1960 como puntos bajo el suelo. Los de la costa son poco profundos y los de la selva llegan a más de 600 km." width="1200" height="800" loading="lazy" decoding="async">
+        <canvas role="img" tabindex="0" aria-label="Mapa 3D del Perú con los sismos registrados desde 1960, cada uno a la profundidad donde ocurrió. Con las flechas del teclado gira"></canvas>
+      </div>
+      <div class="tiempo">
+        <p class="tiempo__dato"><strong class="js-sismos-rotulo">1960 a 2026</strong> <span class="js-sismos-texto">25 949 sismos registrados.</span></p>
+        <button class="btn btn--linea btn--chico js-sismos-play" type="button">Reproducir</button>
+        <div class="tiempo__pista">
+          <div class="tiempo__barras js-sismos-barras" aria-hidden="true"></div>
+          <input class="js-sismos-anio" type="range" min="1960" max="2026" value="2026" step="1" aria-label="Año de los sismos">
+        </div>
+        <p class="tiempo__nota">Cada barra es un año. Antes de 2020 casi solo figuran los de magnitud 4,5 o más.</p>
+      </div>
+    </div>
   </section>
   {%- endif %}
 
-  {%- assign otros = casos | where_exp: "c", "c.url != page.url" -%}
-  {%- if otros.size > 0 %}
-  <section class="seccion seccion--2" aria-labelledby="otros-casos">
-    <div class="wrap">
-    <h2 id="otros-casos">{% if otros.size == 1 %}Otro caso{% else %}Otros casos{% endif %}</h2>
-    <div class="casos">
-      {%- for c in otros limit: 4 %}
-      {% include case-card.html caso=c %}
-      {%- endfor %}
-    </div>
+  {%- if page.impacto or previa %}
+  <section class="seccion" aria-labelledby="resultado">
+    <div class="wrap apartado">
+      <h2 id="resultado">Resultado</h2>
+      {%- if page.impacto %}
+      <p class="resultado">{{ page.impacto }}</p>
+      {%- else %}
+      <p><mark class="pendiente">[IMPACTO]</mark></p>
+      {%- endif %}
     </div>
   </section>
   {%- endif %}
+
+  <section class="seccion" aria-labelledby="comprobacion">
+    <div class="wrap apartado">
+      <h2 id="comprobacion">Comprobación</h2>
+      <div class="prosa">
+        {%- for p in page.comprobacion.texto %}
+        <p>{{ p }}</p>
+        {%- endfor %}
+      </div>
+    </div>
+    <ul class="wrap datos">
+      {%- for d in page.comprobacion.datos %}
+      <li><strong>{{ d.cifra }}</strong><span>{{ d.que }}</span></li>
+      {%- endfor %}
+    </ul>
+    {%- if page.cita %}
+    <p class="wrap"><span class="cita">{{ page.cita }}</span></p>
+    {%- endif %}
+  </section>
+
+  {%- if page.pasos %}
+  <section class="seccion seccion--2" aria-labelledby="pasos-titulo">
+    <div class="wrap apartado pasos">
+      <h2 id="pasos-titulo">Cómo lo construí</h2>
+      <ol>
+        {%- for paso in page.pasos %}
+        <li><strong>{{ paso.titulo }}</strong> {{ paso.texto }}</li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </section>
+  {%- endif %}
+
+  <section class="seccion" aria-labelledby="limites">
+    <div class="wrap apartado">
+      <h2 id="limites">Límites</h2>
+      <ul class="limites">
+        {%- for l in page.limites %}
+        <li>{{ l }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
 
   {% include contacto.html titulo="¿Quieres algo así con tus datos?" texto="Cuéntame qué necesitas ver y con qué datos cuentas. En 30 minutos vemos si encaja." %}
+
+  {%- comment %} Anterior y siguiente según "orden". En los extremos solo sale el lado que existe. {% endcomment %}
+  {%- for c in casos %}
+    {%- if c.url == page.url %}{% assign aqui = forloop.index0 %}{% endif %}
+  {%- endfor %}
+  {%- assign previo = aqui | minus: 1 %}{% assign proximo = aqui | plus: 1 %}
+  <nav class="marca vecinos" aria-label="Otros casos">
+    <div class="wrap">
+      {%- if aqui > 0 %}{% assign v = casos[previo] %}
+      <a class="vecinos__antes" href="{{ v.url | relative_url }}" data-evento="abrir_caso" data-caso="{{ v.title | escape }}"><span>← Caso anterior</span><strong>{{ v.title }}</strong></a>
+      {%- endif %}
+      {%- if proximo < casos.size %}{% assign v = casos[proximo] %}
+      <a class="vecinos__despues" href="{{ v.url | relative_url }}" data-evento="abrir_caso" data-caso="{{ v.title | escape }}"><span>Siguiente caso →</span><strong>{{ v.title }}</strong></a>
+      {%- endif %}
+    </div>
+  </nav>
 </article>

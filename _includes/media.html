@@ -1,7 +1,9 @@
 {%- comment -%}
   Muestra el medio de un caso: el tablero de Power BI embebido si hay enlace
   y se pidió la versión interactiva; si no, el video; si no, la portada.
-  El tablero pesa unos 7 MB: primero se ve su captura (tapa) y main.js lo carga al tocarla. Sin JavaScript, la captura abre Power BI.
+  El tablero pesa unos 7 MB: primero se ve su captura (tapa) y main.js lo carga al tocarla o, con carga_sola: true, al acercarse
+  a esta parte de la página. Así cargado, el primer clic lo activa: antes, la rueda del mouse baja la página y no mueve el mapa.
+  Sin JavaScript, la captura abre Power BI.
   Parámetros: caso (obligatorio), interactivo (true/false).
 {%- endcomment -%}
 {%- assign c = include.caso -%}
@@ -19,16 +21,19 @@
   </button>
 </div>
 {%- comment %} Sin allowfullscreen a propósito: la pantalla completa de Power BI deja barras blancas. {% endcomment %}
-<div class="screen__frame screen__frame--embed js-cine">
+<div class="screen__frame screen__frame--embed js-cine"{% if c.carga_sola %} data-sola{% endif %}>
   <div class="cine__pagina">
     {%- if c.tapa %}
-    <img class="cine__captura" src="{{ c.tapa | append: '-1366.webp' | relative_url }}" srcset="{{ c.tapa | append: '-683.webp' | relative_url }} 683w, {{ c.tapa | append: '-1366.webp' | relative_url }} 1366w" sizes="(max-width: 640px) 100vw, 90vw" width="1366" height="768" alt="" fetchpriority="high">
+    <img class="cine__captura" src="{{ c.tapa | append: '-1366.webp' | relative_url }}" srcset="{{ c.tapa | append: '-683.webp' | relative_url }} 683w, {{ c.tapa | append: '-1366.webp' | relative_url }} 1366w" sizes="(max-width: 640px) 100vw, 90vw" width="1366" height="768" alt="{{ c.tapa_alt | default: c.leyenda | escape }}" loading="lazy" decoding="async">
     {%- else %}
-    <img class="cine__captura" src="{{ c.portada | relative_url }}" alt="" fetchpriority="high">
+    <img class="cine__captura" src="{{ c.portada | relative_url }}" alt="{{ c.tapa_alt | default: c.leyenda | escape }}" loading="lazy" decoding="async">
     {%- endif %}
     <a class="cine__tapa js-cine-tapa" href="{{ c.embed }}" aria-label="Abrir el tablero: {{ c.title | escape }}"><span class="btn">Abrir el tablero</span></a>
     <p class="cine__espera js-cine-espera" role="status"></p>
-    <template><iframe class="screen__embed" title="Tablero de Power BI: {{ c.title | escape }}" src="{{ c.embed }}"></iframe></template>
+    <template><iframe class="screen__embed" title="Tablero de Power BI: {{ c.title | escape }}" src="{{ c.embed }}" loading="lazy"></iframe></template>
+    {%- if c.carga_sola %}
+    <button class="cine__velo js-cine-velo" type="button" hidden><span class="btn">Usar el tablero</span></button>
+    {%- endif %}
   </div>
   <div class="cine__controles">
     {%- if c.paginas > 1 %}
@@ -55,6 +60,6 @@
 </div>
 {%- elsif c.portada -%}
 <div class="screen__frame">
-  <img class="screen__img" src="{{ c.portada | relative_url }}" alt="" loading="lazy">
+  <img class="screen__img" src="{{ c.portada | relative_url }}" alt="{{ c.tapa_alt | default: c.leyenda | escape }}" loading="lazy">
 </div>
 {%- endif -%}

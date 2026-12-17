@@ -20,6 +20,12 @@
   const raiz = document.documentElement.dataset;
   raiz.mov = elegido === "no" ? "no" : "si";
   raiz.sec = elegido ?? (matchMedia("(prefers-reduced-motion: reduce)").matches ? "no" : "si");
+  // Si inicio.js tarda o no llega, la secuencia no deja un hueco de tres pantallas: queda en su versión corta, con título,
+  // textos y botones. Al llegar, inicio.js la vuelve a abrir.
+  setTimeout(() => {
+    const escena = document.querySelector(".js-escena-viva");
+    if (raiz.sec === "si" && escena && !escena.classList.contains("esta-lista")) delete raiz.sec;
+  }, 3000);
 })();
 try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("tema") ?? "light dark"; } catch {}
 </script>
@@ -44,6 +50,9 @@ try { document.querySelector('meta[name="color-scheme"]').content = localStorage
 <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}?v=2">
 <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
 <link rel="preload" href="{{ '/fuentes/geist.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+{%- if page.layout == "caso" and page.bucle %}
+<link rel="preload" href="{{ page.bucle | replace: '.mp4', '-960.webp' | relative_url }}" as="image" type="image/webp" fetchpriority="high">
+{%- endif %}
 <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {%- if site.plausible %}
 {%- comment %} Visitas y eventos, sin cookies. Los eventos están en docs/medicion.md. {% endcomment %}
