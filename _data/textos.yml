@@ -21,7 +21,7 @@ es:
     cerrar: Cerrar
   portada:
     titulo: Tu operación ya tiene los datos. Yo hago que se entiendan de un vistazo.
-    soy: Soy Kenneth Guerra, analista de BI en Lima.
+    soy: "Soy Kenneth Guerra: datos, BI y software para empresas."
     prueba: 230 000 comercios geocodificados. BI desde 2010 en minería, FMCG, retail y distribución.
   mapa:
     cifra: "230 000"
@@ -34,7 +34,7 @@ es:
     lectura_real: Mapa del Perú con 230 puntos agrupados por departamento. Cada punto representa 1 000 comercios
     teclado: Departamentos, de norte a sur. Recórrelos con las flechas
   estrella:
-    titulo: Del desorden al tablero
+    titulo: Del desorden al dashboard
     saltar: Saltar a los casos
     pasos:
       - "Así suele llegar: tres versiones del mismo archivo y un total que no sale."
@@ -42,11 +42,11 @@ es:
       - El total cuadra, se lee de un vistazo y se actualiza solo.
     firma: Esto es lo que hago.
     abrir: Abrir un caso
-    descripcion: "Ejemplo con datos ficticios: doce ventas de una hoja de Excel desordenada, con fechas y zonas escritas de varias maneras y un total en error, pasan a un modelo de datos y terminan en un tablero que suma S/ 12 140."
+    descripcion: "Ejemplo con datos ficticios: doce ventas de una hoja de Excel desordenada, con fechas y zonas escritas de varias maneras y un total en error, pasan a un modelo de datos y terminan en un dashboard que suma S/ 12 140."
     ejemplo: Datos de ejemplo
   casos:
     titulo: Casos que puedes abrir y usar
-    entrada: Un tablero de Power BI con datos públicos y una simulación 3D con datos de muestra. Ábrelos y pruébalos aquí mismo.
+    entrada: Un dashboard de Power BI con datos públicos y una simulación 3D con datos de muestra. Ábrelos y pruébalos aquí mismo.
     problema: Problema
     construi: Qué construí
     prueba: Comprobación
@@ -55,22 +55,22 @@ es:
     pausar: Pausar el video
     reproducir: Reproducir el video
   servicios:
-    titulo: Primero la decisión, después el tablero
+    titulo: Primero la decisión, después el dashboard
     quiero: Quiero esto
     lista:
-      - { id: tablero-nuevo, dibujo: barras, titulo: Tableros que se actualizan solos, texto: "Tu equipo deja de armar el mismo reporte cada semana. Conecto SAP HANA, SQL Server, Excel y APIs." }
+      - { id: tablero-nuevo, dibujo: barras, titulo: Dashboards que se actualizan solos, texto: "Tu equipo deja de armar el mismo reporte cada semana. Conecto SAP HANA, SQL Server, Excel y APIs." }
       - { id: analitica-comercial, dibujo: lineas, titulo: Analítica comercial, texto: "Qué se vende, dónde y cuánto reponer. Sell-in, sell-out, precios e inventario en un solo modelo." }
       - { id: mapas, dibujo: zonas, titulo: Inteligencia territorial, texto: "Clientes en el mapa, zonas por potencial y rutas de venta para todo el país." }
-      - { id: visual-a-medida, dibujo: bloques, titulo: Visualizaciones a medida, texto: "Una planta, una flota o un territorio en 3D, con las mismas reglas de tu tablero." }
+      - { id: visual-a-medida, dibujo: bloques, titulo: Visualizaciones a medida, texto: "Una planta, una flota o un territorio en 3D, con las mismas reglas de tu dashboard." }
   formatos:
     titulo: Tú decides cuánto me necesitas
     plazo: Plazo típico
     quiero: Me interesa
     desde: Desde S/
     lista:
-      - { titulo: Proyecto cerrado, texto: "Un tablero nuevo de punta a punta: diagnóstico, modelo, tablero y actualización programada." }
-      - { titulo: Soporte mensual, texto: "Tus tableros al día, con mantenimiento y vistas nuevas." }
-      - { titulo: Capacitación a tu equipo, texto: "Sesiones prácticas para que tu equipo use y mantenga sus propios tableros." }
+      - { titulo: Proyecto cerrado, texto: "Un dashboard nuevo de punta a punta: diagnóstico, modelo, dashboard y actualización programada." }
+      - { titulo: Soporte mensual, texto: "Tus dashboards al día, con mantenimiento y vistas nuevas." }
+      - { titulo: Capacitación a tu equipo, texto: "Sesiones prácticas para que tu equipo use y mantenga sus propios dashboards." }
   productos:
     titulo: Si la herramienta no existe, la construyo
     khipu: "En desarrollo: Khipu, un modelo de lenguaje en español que entreno desde cero."
@@ -81,11 +81,11 @@ es:
   quien:
     titulo: Vengo del negocio, no del código
     linkedin: Trayectoria completa en LinkedIn
-    retrato: Retrato de Kenneth Guerra, analista de BI en Lima
+    retrato: Retrato de Kenneth Guerra
     lineas:
-      - Empecé en 2010 como analista comercial en una distribuidora. Hoy hago tableros para operación y mantenimiento en minería.
+      - Empecé en 2010 como analista comercial en una distribuidora. Hoy hago dashboards para operación y mantenimiento en minería.
       - Junto en un solo modelo lo que está repartido entre sistemas y archivos de Excel.
-      - Entrego tableros que tu equipo entiende sin ayuda.
+      - Entrego dashboards que tu equipo entiende sin ayuda.
     cifra: comercios geocodificados
     linea: Línea de tiempo, de 2010 a 2026
     hitos: [Analista comercial, WaryPos, StatDeck, Proyectos en Python, Resumlo, Minería]
@@ -112,7 +112,7 @@ en:
     cerrar: Close
   portada:
     titulo: Your operation already has the data. I make it clear at a glance.
-    soy: I’m Kenneth Guerra, a BI analyst in Lima, Peru.
+    soy: "I’m Kenneth Guerra: data, BI and software for businesses."
     prueba: 230,000 retail outlets geocoded. In BI since 2010 across mining, FMCG, retail and distribution.
   mapa:
     cifra: "230,000"
@@ -172,7 +172,7 @@ en:
   quien:
     titulo: I come from the business side, not from code
     linkedin: Full background on LinkedIn
-    retrato: Portrait of Kenneth Guerra, BI analyst in Lima
+    retrato: Portrait of Kenneth Guerra
     lineas:
       - I started in 2010 as a sales analyst at a distributor. Today I build dashboards for mining operations and maintenance.
       - I bring what’s scattered across systems and Excel files into a single model.

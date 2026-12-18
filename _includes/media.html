@@ -1,14 +1,14 @@
 {%- comment -%}
-  Muestra el medio de un caso: el tablero de Power BI embebido si hay enlace
+  Muestra el medio de un caso: el dashboard de Power BI embebido si hay enlace
   y se pidió la versión interactiva; si no, el video; si no, la portada.
-  El tablero pesa unos 7 MB: primero se ve su captura (tapa) y main.js lo carga al tocarla o, con carga_sola: true, al acercarse
+  El dashboard pesa unos 7 MB: primero se ve su captura (tapa) y main.js lo carga al tocarla o, con carga_sola: true, al acercarse
   a esta parte de la página. Así cargado, el primer clic lo activa: antes, la rueda del mouse baja la página y no mueve el mapa.
   Sin JavaScript, la captura abre Power BI.
   Con "demo" en lugar de "embed", el marco muestra una página propia del sitio (la simulación con datos de muestra), aislada con sandbox.
   Parámetros: caso (obligatorio), interactivo (true/false).
 {%- endcomment -%}
 {%- assign c = include.caso -%}
-{%- if c.demo %}{% assign abre = c.demo | relative_url %}{% assign cosa = "la simulación" %}{% else %}{% assign abre = c.embed %}{% assign cosa = "el tablero" %}{% endif -%}
+{%- if c.demo %}{% assign abre = c.demo | relative_url %}{% assign cosa = "la simulación" %}{% else %}{% assign abre = c.embed %}{% assign cosa = "el dashboard" %}{% endif -%}
 {%- if abre.size > 0 and include.interactivo -%}
 <div class="cine-abrir">
   {%- if c.paginas > 1 %}
@@ -40,7 +40,7 @@
     {%- if c.demo %}
     <template><iframe class="screen__embed" title="Simulación 3D con datos de muestra: {{ c.title | escape }}" src="{{ abre }}" sandbox="allow-scripts"></iframe></template>
     {%- else %}
-    <template><iframe class="screen__embed" title="Tablero de Power BI: {{ c.title | escape }}" src="{{ c.embed }}" loading="lazy"></iframe></template>
+    <template><iframe class="screen__embed" title="Dashboard de Power BI: {{ c.title | escape }}" src="{{ c.embed }}" loading="lazy"></iframe></template>
     {%- endif %}
     {%- if c.carga_sola %}
     <button class="cine__velo js-cine-velo" type="button" hidden><span class="btn">Usar {{ cosa }}</span></button>
@@ -60,7 +60,7 @@
   </div>
 </div>
 {%- unless c.demo %}
-<p class="cine__aviso js-cine-aviso" hidden>El tablero está tardando más de lo normal. <a href="{{ c.embed }}">Ábrelo directamente en Power BI</a>.</p>
+<p class="cine__aviso js-cine-aviso" hidden>El dashboard está tardando más de lo normal. <a href="{{ c.embed }}">Ábrelo directamente en Power BI</a>.</p>
 {%- endunless %}
 {%- elsif c.video -%}
 <div class="screen__frame">

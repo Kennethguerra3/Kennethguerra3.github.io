@@ -12,9 +12,9 @@
   respuesta: "De tres formas, que se pueden combinar: implementación (pago único), servicio gestionado mensual y plataforma (plan mensual de StatDeck u otro producto). El precio exacto lo doy después de la llamada de 30 minutos."
 - pregunta: ¿Qué incluye el servicio integral?
   id: servicio-integral
-  respuesta: Extracción de tus sistemas, modelo de datos, tableros y su mantenimiento, usuarios en StatDeck, clientes geolocalizados y, si haces reparto, el seguimiento de despachos.
+  respuesta: Extracción de tus sistemas, modelo de datos, dashboards y su mantenimiento, usuarios en StatDeck, clientes geolocalizados y, si haces reparto, el seguimiento de despachos.
 - pregunta: ¿Puedo contratar solo algo puntual?
-  respuesta: "Sí: un tablero, una conexión, geocodificar tu base de clientes o una revisión de lo que ya tienes."
+  respuesta: "Sí: un dashboard, una conexión, geocodificar tu base de clientes o una revisión de lo que ya tienes."
 - pregunta: ¿Haces aplicaciones a medida?
   respuesta: Sí. Primero vemos si alguno de mis productos ya lo resuelve (StatDeck, WaryPos, WabaOmni, Resumlo); si no, se estima por módulos.
 - pregunta: ¿Cómo cuidas mis datos? ¿Firmas NDA?
@@ -24,5 +24,5 @@
   respuesta: Depende de cuántas fuentes haya que conectar y de qué tan ordenados estén los datos. Con eso claro, te doy una fecha de entrega antes de empezar. Trabajo desde Lima y todo puede hacerse por videollamada.
   validar: plazo típico en semanas
 - pregunta: ¿Qué pasa después de la entrega?
-  respuesta: El tablero queda con su actualización programada, así que los datos nuevos entran solos. Si más adelante necesitas cambios o vistas nuevas, está el soporte mensual. Y si prefieres que me encargue de todo, mira qué incluye el <a href="#servicio-integral">servicio integral</a>.
+  respuesta: El dashboard queda con su actualización programada, así que los datos nuevos entran solos. Si más adelante necesitas cambios o vistas nuevas, está el soporte mensual. Y si prefieres que me encargue de todo, mira qué incluye el <a href="#servicio-integral">servicio integral</a>.
   validar: si incluyes días de ajustes sin costo

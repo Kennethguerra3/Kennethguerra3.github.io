@@ -22,10 +22,10 @@
   texto: Registro el dominio de mi plataforma para profesionales.
 - anio: 2026
   titulo: Empiezo en minería
-  texto: Tableros en Power BI para operación y mantenimiento.
+  texto: Dashboards en Power BI para operación y mantenimiento.
 
 # Hitos que ya no se muestran (se quitaron para dejar seis):
-# - 2018, Tableros con SQL y Power BI: indicadores de precios, demanda e inventarios.
+# - 2018, Dashboards con SQL y Power BI: indicadores de precios, demanda e inventarios.
 # - 2026, enero y febrero, Plantillas en Railway: SQL Server, Tailscale, SFTP, Plex y MySQL (fecha de cada repositorio).
 # - 2026, agosto, WabaOmni: registro del dominio (RDAP).
 # - 2026, noviembre, Khipu: primer entrenamiento, 5/11/2026.

@@ -4,7 +4,7 @@
     "aviso": "Datos de ejemplo",
     "lista": [
       { "id": "todos", "nombre": "Todos",
-        "entrada": "Construyo tableros en Power BI, modelos de datos y mapas para gerentes de operaciones y comerciales.",
+        "entrada": "Construyo dashboards en Power BI, modelos de datos y mapas para gerentes de operaciones y comerciales.",
         "boton": "Diagnosticar mis reportes", "casos": ["Minería", "Riesgos y clima"] },
       { "id": "mineria", "nombre": "Minería",
         "entrada": "Qué equipos están en estado crítico y cuál conviene revisar primero.",

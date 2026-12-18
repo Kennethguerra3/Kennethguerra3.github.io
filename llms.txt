@@ -37,4 +37,4 @@ Agenda una llamada de 30 minutos: {{ site.agenda }} (hora de Lima, Perú, UTC−
 
 ## Para tener en cuenta
 - Las cifras de la portada por sector y de la secuencia de la hoja de Excel son de ejemplo. No son resultados de clientes.
-- El tablero de sismos del Perú no predice cuándo ni dónde ocurrirá un sismo. Los avisos oficiales son del IGP.
+- El dashboard de sismos del Perú no predice cuándo ni dónde ocurrirá un sismo. Los avisos oficiales son del IGP.

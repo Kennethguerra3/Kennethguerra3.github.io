@@ -10,8 +10,8 @@
     "preguntas": [
       { "id": "necesito", "corta": "Necesitas", "texto": "¿Qué necesitas?",
         "opciones": [
-          { "texto": "Que se encarguen de todo (datos, tableros y plataforma)", "valor": "integral" },
-          { "texto": "Un tablero o proyecto puntual", "valor": "puntual", "formato": "proyecto" },
+          { "texto": "Que se encarguen de todo (datos, dashboards y plataforma)", "valor": "integral" },
+          { "texto": "Un dashboard o proyecto puntual", "valor": "puntual", "formato": "proyecto" },
           { "texto": "Mantener lo que ya tengo", "valor": "mantener", "formato": "soporte" },
           { "texto": "Una aplicación a medida", "valor": "aplicacion" },
           { "texto": "Todavía no lo sé", "valor": "no_se" }
@@ -97,7 +97,7 @@
       { "hasta": 2, "nombre": "A mano", "que": "Cada reporte se arma desde cero.", "primero": "Elegiría el reporte que más horas consume y lo conectaría a su fuente." },
       { "hasta": 5, "nombre": "Por partes", "que": "Hay reportes estables, pero los números se discuten.", "primero": "Acordaría con tus áreas los cinco indicadores que más usan, con una sola fórmula para cada uno." },
       { "hasta": 7, "nombre": "Conectado", "que": "Los datos comparten modelo, pero todavía hay trabajo manual.", "primero": "Programaría la actualización y pondría un aviso para cuando falle una fuente." },
-      { "hasta": 9, "nombre": "Al día", "que": "Los tableros se actualizan solos y todos miran lo mismo.", "primero": "Buscaría la siguiente decisión importante que todavía se toma sin datos." }
+      { "hasta": 9, "nombre": "Al día", "que": "Los dashboards se actualizan solos y todos miran lo mismo.", "primero": "Buscaría la siguiente decisión importante que todavía se toma sin datos." }
     ]
   },
   "en": {

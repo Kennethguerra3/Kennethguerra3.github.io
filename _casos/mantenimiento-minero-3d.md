@@ -2,16 +2,16 @@
 title: Mantenimiento minero en 3D
 orden: 1
 sector: Minería
-resumen: Un visual propio de Power BI que recorre en 3D la flota, la planta concentradora y las bombas de mina con los mismos datos y reglas DAX del tablero, y simula qué equipo pasa a crítico.
+resumen: Un visual propio de Power BI que recorre en 3D la flota, la planta concentradora y las bombas de mina con los mismos datos y reglas DAX del dashboard, y simula qué equipo pasa a crítico.
 prueba: Comparé 150 componentes, 148 puntos de medición y 11 bombas con el modelo, sin diferencias.
-problema: El tablero de mantenimiento tenía los indicadores, pero no dejaba ver la operación de un vistazo, con cada equipo en su lugar y en qué condición está.
-construi: Un visual propio de Power BI que recorre en 3D la flota, la planta y las bombas de mina, con los mismos datos y reglas del tablero. También simula qué equipo pasaría a crítico.
+problema: El dashboard de mantenimiento tenía los indicadores, pero no dejaba ver la operación de un vistazo, con cada equipo en su lugar y en qué condición está.
+construi: Un visual propio de Power BI que recorre en 3D la flota, la planta y las bombas de mina, con los mismos datos y reglas del dashboard. También simula qué equipo pasaría a crítico.
 bucle: /media/casos/mantenimiento-minero-3d/bucle.mp4
 bucle_titulo: flota minera en 3D, con datos de muestra
 bucle_descripcion: La cámara recorre una flota de perforadoras y un cargador en 3D, se acerca a un equipo y se abre su ficha con la vida útil del componente. Los datos son de muestra.
 inicio:
   es:
-    problema: El tablero tenía los indicadores, pero no mostraba cada equipo en su lugar ni en qué condición estaba.
+    problema: El dashboard tenía los indicadores, pero no mostraba cada equipo en su lugar ni en qué condición estaba.
     construi: Un visual propio de Power BI que recorre en 3D la flota, la planta y las bombas, y simula qué equipo pasaría a crítico.
     prueba: 150 componentes, 148 puntos de medición y 11 bombas comparados con el modelo, sin diferencias.
   en:
@@ -39,8 +39,8 @@ usuarios:
 # Resultado: qué cambió en el negocio. Vacío no se muestra.
 impacto:
 contexto:
-  - Un tablero de Power BI ya reunía los indicadores de mantenimiento de la flota, la planta concentradora y las bombas de mina.
-  - El tablero sigue siendo el lugar del análisis. Faltaba una forma de entregar lo mismo a quien necesita ver la operación de un vistazo.
+  - Un dashboard de Power BI ya reunía los indicadores de mantenimiento de la flota, la planta concentradora y las bombas de mina.
+  - El dashboard sigue siendo el lugar del análisis. Faltaba una forma de entregar lo mismo a quien necesita ver la operación de un vistazo.
 problema_texto:
   - Los indicadores no dejaban ver la operación de un vistazo, con cada equipo en su lugar y en qué condición está.
   - Power BI no trae un visual que dibuje escenas en 3D. HTML Content muestra HTML, pero no ejecuta JavaScript, y Deneb dibuja gráficos en 2D.
@@ -89,18 +89,18 @@ tabla:
 comprobacion:
   texto:
     - Si la escena y el reporte dicen cosas distintas, nadie confía en ninguno de los dos.
-    - Por eso copié las reglas del DAX del tablero y comparé, registro por registro, lo que entrega cada medida con los datos de la escena. No hubo diferencias.
+    - Por eso copié las reglas del DAX del dashboard y comparé, registro por registro, lo que entrega cada medida con los datos de la escena. No hubo diferencias.
     - Estas cifras son del proyecto original. La simulación de esta página usa otros datos, inventados.
   datos:
     - { cifra: "150", que: componentes }
     - { cifra: "148", que: puntos de medición }
     - { cifra: "84", que: filas de resumen }
     - { cifra: "11", que: bombas }
-cita: Lo difícil no fue el 3D, sino lograr que dijera exactamente lo mismo que el tablero.
+cita: Lo difícil no fue el 3D, sino lograr que dijera exactamente lo mismo que el dashboard.
 pasos:
   - titulo: Preparé los datos en DAX.
     texto: Cinco medidas entregan las filas de cada tabla en JSON, ya filtradas por la página.
-  - titulo: Pasé a JavaScript cada regla del tablero.
+  - titulo: Pasé a JavaScript cada regla del dashboard.
     texto: Vida útil por horómetro, límites de vibración por punto y tolerancias de vibración, temperatura y caudal de las bombas.
   - titulo: Armé las escenas con three.js.
     texto: Con figuras simples, sin cargar archivos de modelos 3D.

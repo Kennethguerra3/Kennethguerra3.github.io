@@ -4989,11 +4989,11 @@ void main() {
       ${I("m-temp","Límite de temperatura (°C)",0,150,1,W.temp)}
       ${I("m-caudal","Caudal mínimo (L/s)",0,400,5,W.caudal)}
       ${I("m-inc","Incremento de vibración",-30,100,1,W.inc)}
-      <button class="btn sec" id="m-reset">Volver a los valores del tablero</button>
+      <button class="btn sec" id="m-reset">Volver a los valores del dashboard</button>
       <div id="m-datos"></div></div>`;let X=b=>i.panel.querySelector("#"+b),ee=(b,P)=>X(b).addEventListener("input",z=>{W[P]=+z.target.value,me()});ee("m-vib","vib"),ee("m-temp","temp"),ee("m-caudal","caudal"),ee("m-inc","inc"),X("m-reset").addEventListener("click",()=>{Object.assign(W,{...es,inc:0}),X("m-vib").value=W.vib,X("m-temp").value=W.temp,X("m-caudal").value=W.caudal,X("m-inc").value=0,me()}),X("m-raiz").addEventListener("click",b=>{let P=b.target.closest("li[data-id]");if(P){let z=r.find(q=>q.id===P.dataset.id);z&&i.seleccionar(z)}})}function $e(){let I=ae=>i.panel.querySelector("#"+ae);if(!I("m-vib-v"))return;I("m-vib-v").textContent=ft(W.vib,1),I("m-temp-v").textContent=ft(W.temp,0),I("m-caudal-v").textContent=ft(W.caudal,0),I("m-inc-v").textContent=(W.inc>0?"+":"")+W.inc+" %";let X=r.filter(ae=>ae.tipo==="bomba"),ee=X.filter(ae=>ae.evalTablero.fuera),b=X.filter(ae=>ae.evalSim.fuera),P=X.filter(ae=>ae.evalSim.sinMedicion).length,z=r.filter(ae=>ae.tipo!=="bomba"),q={};z.forEach(ae=>{q[ae.cond]=(q[ae.cond]||0)+1});let K=b.length-ee.length;I("m-datos").innerHTML=`
       <div class="kpis">
-        <div class="kpi"><span>Fuera de tolerancia (tablero)</span><b style="color:${on(yt.rojo)}">${ee.length}</b><small>${zr.vib} mm/s · ${zr.temp} °C · ${zr.caudal} L/s</small></div>
-        <div class="kpi"><span>En la simulación</span><b style="color:${on(yt.rojo)}">${b.length}</b><small>${K?`<em class="${K>0?"sube":"baja"}">${K>0?"+":""}${K}</em> respecto del tablero`:"igual que el tablero"}</small></div>
+        <div class="kpi"><span>Fuera de tolerancia (dashboard)</span><b style="color:${on(yt.rojo)}">${ee.length}</b><small>${zr.vib} mm/s · ${zr.temp} °C · ${zr.caudal} L/s</small></div>
+        <div class="kpi"><span>En la simulación</span><b style="color:${on(yt.rojo)}">${b.length}</b><small>${K?`<em class="${K>0?"sube":"baja"}">${K>0?"+":""}${K}</em> respecto del dashboard`:"igual que el dashboard"}</small></div>
       </div>
       <ul class="lista">${b.length?b.map(ae=>`<li class="click" data-id="${De(ae.id)}"><span class="punto" style="background:${on(yt.rojo)}"></span><span class="txt"><b>${De(ae.nombre)}</b><small>${De(ae.evalSim.motivos.join(" · "))}</small></span></li>`).join(""):'<li class="vacio">Ninguna bomba fuera de tolerancia.</li>'}</ul>
       <div class="nota">${P} de ${X.length} bombas sin vibración, temperatura ni caudal: no se pueden evaluar.</div>
@@ -5006,7 +5006,7 @@ void main() {
           ${$c("Temperatura",ee.Temperatura,"°C",W.temp,Math.max(W.temp*1.4,(ee.Temperatura||0)*1.1,1),{dec:1,fmt:ft})}
           ${$c("Caudal",ee.Caudal,"L/s",W.caudal,Math.max(W.caudal*1.8,(ee.Caudal||0)*1.1,1),{minimo:!0,dec:0,fmt:ft})}
         </div>
-        ${b.fuera?`<div class="aviso rojo">Tablero: ${De(b.motivos.join(" · "))}</div>`:""}
+        ${b.fuera?`<div class="aviso rojo">Dashboard: ${De(b.motivos.join(" · "))}</div>`:""}
         ${P.fuera&&P.motivos.join()!==b.motivos.join()?`<div class="aviso rojo">Simulación: ${De(P.motivos.join(" · "))}</div>`:""}
         ${P.sinMedicion?'<div class="aviso">Sin vibración, temperatura ni caudal en la semana: no se puede evaluar.</div>':""}
         ${Is([["Tipo",De(ee.Tipo??"sin dato")],["Última medición",Jt(ee["Fecha ultima medicion"])],["Medida en la semana",ee["Medida en la semana"]?"Sí":"No"],["Condición en el resumen de vibraciones",I.resumen?Ni(I.resumen.condicion):"no figura"]])}

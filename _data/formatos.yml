@@ -6,26 +6,26 @@
 - titulo: Proyecto cerrado
   id: proyecto
   dibujo: cerrado
-  para: Equipos que necesitan un tablero nuevo, de punta a punta.
+  para: Equipos que necesitan un dashboard nuevo, de punta a punta.
   incluye:
     - Diagnóstico y modelo de datos
-    - Tablero en Power BI
+    - Dashboard en Power BI
     - Actualización programada
   plazo:
   desde:
 - titulo: Soporte mensual
   id: soporte
   dibujo: mensual
-  para: Empresas que ya tienen tableros y quieren que sigan al día.
+  para: Empresas que ya tienen dashboards y quieren que sigan al día.
   incluye:
-    - Mantenimiento de los tableros
+    - Mantenimiento de los dashboards
     - Vistas nuevas
   plazo:
   desde:
 - titulo: Capacitación a tu equipo
   id: capacitacion
   dibujo: sesiones
-  para: Equipos que quieren usar y mantener sus propios tableros.
+  para: Equipos que quieren usar y mantener sus propios dashboards.
   incluye:
     - Sesiones prácticas en Power BI
     - Ejercicios para tu equipo

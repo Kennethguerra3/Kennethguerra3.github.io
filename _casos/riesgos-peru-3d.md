@@ -2,10 +2,10 @@
 title: Riesgos del Perú en 3D
 orden: 2
 sector: Riesgos y clima
-resumen: ¿Dónde tembló? ¿Cuánto se calentó el mar? ¿Dónde hay alerta de lluvia o más dengue? Un solo tablero de Power BI lo responde sobre un mapa 3D del Perú, con la fuente y la fecha de los datos a la vista.
+resumen: ¿Dónde tembló? ¿Cuánto se calentó el mar? ¿Dónde hay alerta de lluvia o más dengue? Un solo dashboard de Power BI lo responde sobre un mapa 3D del Perú, con la fuente y la fecha de los datos a la vista.
 prueba: Más de 25 900 sismos desde 1960, 47 medidas en DAX y cuatro actualizaciones programadas al día.
 problema: La información de riesgos del Perú está repartida. Los sismos en el IGP, la lluvia en el SENAMHI, el dengue en el MINSA y la temperatura del mar en la NOAA.
-construi: Un solo tablero de Power BI sobre un mapa 3D. Muestra la fuente y la fecha de cada dato, y avisa cuando una fuente falla.
+construi: Un solo dashboard de Power BI sobre un mapa 3D. Muestra la fuente y la fecha de cada dato, y avisa cuando una fuente falla.
 bucle: /media/casos/riesgos-peru-3d/bucle.mp4
 bucle_titulo: sismos del Perú desde 1960
 bucle_descripcion: Mapa 3D del Perú donde aparecen, año por año desde 1960, los sismos registrados. Se concentran a lo largo de la costa, junto a la fosa Perú-Chile.
@@ -14,7 +14,7 @@ escena3d: true
 inicio:
   es:
     problema: Sismos, lluvias, dengue y temperatura del mar, cada uno en una institución distinta.
-    construi: Un solo tablero sobre un mapa 3D, con la fuente y la fecha de cada dato.
+    construi: Un solo dashboard sobre un mapa 3D, con la fuente y la fecha de cada dato.
     prueba: Más de 25 900 sismos desde 1960 y cuatro actualizaciones programadas al día.
   en:
     titulo: Peru’s natural hazards in 3D
@@ -28,11 +28,11 @@ portada: /media/casos/riesgos-peru-3d/portada.jpg
 embed: "https://app.powerbi.com/view?r=eyJrIjoiZTdhZTY2ZWEtNzVjYy00YTQ3LTg3NjktZmQ0ZjRhYzUzMDBlIiwidCI6IjJhZTA0YzQ4LTVjMmQtNGU1Yy04YWFhLTNjZjU0ZGQ5NDIzOSIsImMiOjR9"
 tapa: /media/casos/riesgos-peru-3d/tablero
 paginas: 4
-# El tablero se carga solo al acercarse a esa parte de la página
+# El dashboard se carga solo al acercarse a esa parte de la página
 carga_sola: true
-tapa_alt: Página de sismos del tablero. Mapa 3D del Perú con los sismos de los últimos 12 meses en verde, amarillo y rojo según su magnitud, la fosa frente a la costa y filtros por departamento, provincia y distrito.
-leyenda: El tablero publicado en Power BI, con sus cuatro páginas (Sismos, El Niño, Lluvias y dengue, y Salud de fuentes).
-cita: Un sismo no se puede predecir. Por eso el tablero habla de probabilidades y deja claro qué es un dato medido, qué es un cálculo y qué es un esquema.
+tapa_alt: Página de sismos del dashboard. Mapa 3D del Perú con los sismos de los últimos 12 meses en verde, amarillo y rojo según su magnitud, la fosa frente a la costa y filtros por departamento, provincia y distrito.
+leyenda: El dashboard publicado en Power BI, con sus cuatro páginas (Sismos, El Niño, Lluvias y dengue, y Salud de fuentes).
+cita: Un sismo no se puede predecir. Por eso el dashboard habla de probabilidades y deja claro qué es un dato medido, qué es un cálculo y qué es un esquema.
 escenas:
   - titulo: Pronóstico de sismos
     imagen: /media/casos/riesgos-peru-3d/pronostico.jpg
@@ -63,7 +63,7 @@ pasos:
   - titulo: Reuní las fuentes con Python.
     texto: Un proceso en la nube descarga los datos del IGP, USGS, NOAA, SENAMHI, MINSA y otras fuentes, los limpia y registra si cada una respondió.
   - titulo: Los guardé en una sola base.
-    texto: PostgreSQL, con una API de solo lectura que alimenta el tablero.
+    texto: PostgreSQL, con una API de solo lectura que alimenta el dashboard.
   - titulo: Modelé los datos en Power BI.
     texto: Con Power Query y 47 medidas en DAX.
   - titulo: Programé el mapa en 3D.
@@ -85,9 +85,9 @@ problema_texto:
   - Cada fuente tiene su página, su formato y su horario. Para saber qué pasa en un departamento hay que entrar a todas.
   - A muchas empresas les ocurre igual. Cambia los sismos por pedidos, los distritos por zonas de venta y las instituciones por tus sistemas.
 solucion:
-  - Junté todo en un tablero de Power BI que se recorre como un mapa. Giras, te acercas, eliges tu departamento, provincia o distrito y ves qué pasó, qué está pasando y qué se puede esperar.
+  - Junté todo en un dashboard de Power BI que se recorre como un mapa. Giras, te acercas, eliges tu departamento, provincia o distrito y ves qué pasó, qué está pasando y qué se puede esperar.
   - Reúne más de 25 900 sismos registrados desde 1960. Con un botón los ves aparecer día a día o año por año, justo donde ocurrieron.
-  - Cada fuente muestra si está al día, atrasada o caída. Un tablero que esconde sus errores es peor que no tener tablero.
+  - Cada fuente muestra si está al día, atrasada o caída. Un dashboard que esconde sus errores es peor que no tener dashboard.
 bucle_transcripcion:
   - texto: Un mapa 3D del Perú gira despacio mientras aparecen los sismos, año por año desde 1960.
   - texto: Cada sismo fuerte deja un aro blanco, más ancho cuanto mayor es su magnitud.
@@ -120,7 +120,7 @@ tabla:
 # Precisión del pronóstico: peru-riesgo-3d, web/docs/ANALISIS_PRECISION_PRONOSTICO.md, secciones 5 y 6 (sismos principales, sin réplicas)
 comprobacion:
   texto:
-    - El tablero calcula qué tan posible es un sismo según la fuerza, el plazo y el departamento. Para saber si sirve, lo puse a anticipar años que no conocía y lo comparé con los sismos que sí ocurrieron.
+    - El dashboard calcula qué tan posible es un sismo según la fuerza, el plazo y el departamento. Para saber si sirve, lo puse a anticipar años que no conocía y lo comparé con los sismos que sí ocurrieron.
     - También probé si la Luna, las mareas, El Niño o la actividad solar mejoraban el resultado. No lo mejoraron, así que no están.
   datos:
     - { cifra: "53 %", que: "de los sismos de magnitud 5 o más de 2005 a 2018 cayó en el 10 % del mapa que el cálculo marcó como más probable" }
@@ -129,7 +129,7 @@ comprobacion:
 limites:
   - Esto no predice cuándo ni dónde ocurrirá un sismo. Nadie puede decir el día ni el lugar exactos.
   - El cálculo ubica mejor dónde que cuántos. De 2005 a 2018 esperaba 524 sismos de magnitud 5 o más, sin contar réplicas, y ocurrieron 684.
-  - Lo que es solo un esquema, como las flechas de los vientos, lleva en el tablero el aviso de que no es un dato medido.
+  - Lo que es solo un esquema, como las flechas de los vientos, lleva en el dashboard el aviso de que no es un dato medido.
   - Es información referencial. No reemplaza las alertas oficiales del IGP, el SENAMHI ni el INDECI.
-  - Las capturas son de diciembre de 2026. El tablero muestra los datos más recientes.
+  - Las capturas son de diciembre de 2026. El dashboard muestra los datos más recientes.
 ---

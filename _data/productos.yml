@@ -2,7 +2,7 @@
 - nombre: StatDeck
   url: https://statdeck.lat/
   categoria: BI y logística
-  es: Rutas, entregas y telemetría en un tablero.
+  es: Rutas, entregas y telemetría en un dashboard.
   en: Routes, deliveries and telemetry on one dashboard.
   imagen: /media/productos/statdeck.webp
   logo: /media/productos/logo-statdeck.png

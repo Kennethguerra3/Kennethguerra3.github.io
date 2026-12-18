@@ -1,6 +1,6 @@
 # kennethguerra3.github.io
 
-Portafolio de Kenneth Guerra, analista de Business Intelligence e inteligencia comercial en Lima. Se publica con GitHub Pages en https://kennethguerra3.github.io.
+Portafolio de Kenneth Guerra: datos, BI y software para empresas. Se publica con GitHub Pages en https://kennethguerra3.github.io.
 
 GitHub Pages compila el sitio con Jekyll al subir cambios a `main`; no hay que instalar nada.
 
